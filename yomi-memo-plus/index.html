@@ -46,9 +46,14 @@
         <button class="button mode" id="track" data-mode="track" data-icon="track" aria-pressed="true" aria-controls="settings" aria-expanded="false">トラッカー</button>
         <button class="button mode" id="write" data-mode="mark" data-icon="mark" aria-pressed="false" aria-controls="ink-panel" aria-expanded="false">書く</button>
         <button class="button mode" data-mode="erase" data-icon="erase" aria-pressed="false">消しゴム</button>
-        <button class="button mode" data-mode="note" data-icon="note" aria-pressed="false">メモ</button>
+        <details id="note-menu" class="action-menu note-menu">
+          <summary class="button mode" id="note-toggle" data-icon="note">メモ</summary>
+          <div class="action-popover" role="group" aria-label="メモの操作">
+            <button class="button" id="note-mode" aria-pressed="false">メモをかく</button>
+            <button class="button" id="notes-open" aria-haspopup="dialog">メモ一覧</button>
+          </div>
+        </details>
         <button class="button mode" data-mode="lasso" data-icon="lasso" aria-pressed="false">投げ縄</button>
-        <button class="button mode" id="notes-open" data-icon="list" aria-haspopup="dialog">メモ一覧</button>
       </div>
       <div class="tool-actions">
         <button class="button history" id="undo" data-icon="undo" aria-label="元に戻す" title="元に戻す" disabled></button>
@@ -115,7 +120,7 @@
       </section>
       <section id="ink-panel" class="settings ink-panel" aria-labelledby="ink-title" hidden>
         <div class="panel-head">
-          <h2 id="ink-title">ペン・マーカー</h2>
+          <h2 id="ink-title"><button type="button" class="button settings-drag" id="ink-drag" aria-label="ペン・マーカー調整カードを移動"><span class="settings-grip" data-icon="move">移動</span><span>ペン・マーカー</span></button></h2>
           <button class="button" id="ink-close" data-icon="close" aria-label="ペン・マーカーの設定を閉じる"></button>
         </div>
         <div class="ink-kinds" role="group" aria-label="書く道具">
@@ -179,12 +184,17 @@
           <button class="button" id="jump-open" data-icon="file" aria-haspopup="dialog">ページ移動</button>
         </div>
       </div>
-      <div class="bookmark-actions" aria-label="読み上げ・保存・しおり" role="group">
+      <div class="bookmark-actions" aria-label="読み上げ・書き出し・しおり" role="group">
         <button type="button" class="button" id="read-open" data-icon="play" aria-controls="read-panel" aria-expanded="false"><span id="read-open-label">読み上げ</span></button>
-        <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>保存</button>
-        <button class="button" id="set-bookmark"><img class="app-icon" src="./app-icon.png" alt="" width="22" height="22"><span id="set-bookmark-label">しおりを付ける</span></button>
-        <button class="button primary" id="goto-bookmark" disabled><span>しおりへ戻る</span><small id="bookmark-info" hidden></small></button>
-        <button class="button danger" id="clear-bookmark" aria-haspopup="dialog" disabled>しおりを外す</button>
+        <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>書き出し</button>
+        <details id="bookmark-menu" class="action-menu bookmark-menu">
+          <summary class="button" id="bookmark-toggle"><img class="app-icon" src="./app-icon.png" alt="" width="22" height="22">しおり</summary>
+          <div class="action-popover" role="group" aria-label="しおりの操作">
+            <button class="button" id="set-bookmark"><span id="set-bookmark-label">しおりをつける</span></button>
+            <button class="button" id="goto-bookmark" disabled><span>しおりへもどる</span><small id="bookmark-info" hidden></small></button>
+            <button class="button danger" id="clear-bookmark" aria-haspopup="dialog" disabled>しおりをはずす</button>
+          </div>
+        </details>
       </div>
     </footer>
   </main>
@@ -205,19 +215,26 @@
 
   <dialog id="save-reading-dialog" aria-labelledby="save-reading-title">
     <form id="save-reading-form">
-      <h2 id="save-reading-title">保存</h2>
+      <h2 id="save-reading-title">書き出し</h2>
       <label class="save-field">ファイル名<input type="text" id="save-reading-name" maxlength="120" autocomplete="off" required></label>
       <label class="save-field">保存形式
         <select id="save-reading-format">
-          <option value="pdf">検索可能PDF</option>
-          <option value="txt">テキスト（.txt）</option>
+          <option value="pdf">PDF</option>
+          <option value="txt">本文のみ（.txt）</option>
         </select>
       </label>
+      <fieldset id="save-reading-content" class="save-content">
+        <legend>PDFに含める内容</legend>
+        <label><input type="radio" name="save-reading-include" value="marks">書き込みだけ</label>
+        <label><input type="radio" name="save-reading-include" value="ocr">OCRだけ</label>
+        <label><input type="radio" name="save-reading-include" id="save-reading-both" value="both" checked>両方</label>
+      </fieldset>
       <label class="save-scope" id="save-reading-scope"><input type="checkbox" id="save-reading-current">現在のページだけ</label>
+      <p class="save-hint">本棚には自動保存されます。</p>
       <p id="save-reading-status" role="status" hidden></p>
       <div class="dialog-actions">
         <button type="button" class="button" id="save-reading-close">閉じる</button>
-        <button type="submit" class="button primary" id="save-reading-go">保存</button>
+        <button type="submit" class="button primary" id="save-reading-go">書き出し</button>
         <a class="button primary" id="save-reading-download" download hidden>ダウンロード</a>
       </div>
     </form>

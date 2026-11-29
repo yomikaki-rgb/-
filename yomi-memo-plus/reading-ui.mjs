@@ -4,12 +4,13 @@ import { onScreen } from './geometry.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
 import { exportReading, readingFilename } from './reading-export.mjs';
 
-export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr,bookTitle,redraw,notify}) {
+export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,confirmOcr,bookTitle,redraw,notify}) {
   const $=id=>document.getElementById(id);
   const panel=$('read-panel'), open=$('read-open'), play=$('read-play');
   const speed=$('read-speed'), highlight=$('reading-line');
   const saveDialog=$('save-reading-dialog'), saveStatus=$('save-reading-status');
   const saveLink=$('save-reading-download');
+  const saveFormat=$('save-reading-format'), saveContent=$('save-reading-content');
   const readProgress=$('read-progress'), readProgressBar=$('read-progress-bar'), readPercent=$('read-percent');
   let saveJob=null;
   let current=null, selected=0, playing=null, editing=false, job=null, message='', progress=0;
@@ -191,7 +192,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
     saveStatus.hidden=!text;
   }
   function setSaving(busy) {
-    for (const id of ['save-reading-name','save-reading-format','save-reading-current','save-reading-go']) {
+    for (const id of ['save-reading-name','save-reading-format','save-reading-current','save-reading-go','save-reading-content']) {
       $(id).disabled=busy;
     }
     $('save-reading-close').textContent=busy ? '中止' : '閉じる';
@@ -205,11 +206,15 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
     $('save-reading-name').readOnly=false;
     $('save-reading-format').disabled=false;
     $('save-reading-current').disabled=false;
+    saveContent.disabled=false;
   }
   $('save-reading-open').onclick=()=>{
     if (!current || job || editing) return;
     clearDownload();
     $('save-reading-name').value=readingFilename(bookTitle()) || '読み取った資料';
+    saveFormat.value='pdf';
+    saveContent.hidden=false;
+    $('save-reading-both').checked=true;
     $('save-reading-current').checked=false;
     $('save-reading-scope').hidden=current.source.count<2;
     saveMessage('');
@@ -226,22 +231,25 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
   saveDialog.addEventListener('close',()=>{
     if (!saveDialog.open) clearDownload();
   });
+  saveFormat.onchange=()=>{ saveContent.hidden=saveFormat.value!=='pdf'; };
   $('save-reading-form').onsubmit=async event=>{
     event.preventDefault();
     if (!current || saveJob) return;
     const {source,id,page}=current;
-    const format=$('save-reading-format').value;
+    const format=saveFormat.value;
+    const include=saveContent.querySelector('input:checked').value;
     const title=readingFilename($('save-reading-name').value);
     if (!title) { $('save-reading-name').focus(); return; }
     const number=$('save-reading-current').checked ? page : undefined;
     const controller=new AbortController();
     saveJob=controller;
     setSaving(true);
-    saveMessage('保存の準備中…');
+    saveMessage('書き出しの準備中…');
     try {
-      const blob=await exportReading({source,number,format,title,signal:controller.signal,
+      const blob=await exportReading({source,number,format,include,title,signal:controller.signal,
         readPage:n=>pageReading(source,id,n),
-        onProgress:(n,count)=>saveMessage(n+' / '+count+'ページを保存中…')
+        readMarks:n=>readMarks(id,n),
+        onProgress:(n,count)=>saveMessage(n+' / '+count+'ページを書き出し中…')
       });
       saveLink.href=URL.createObjectURL(blob);
       saveLink.download=title+'.'+format;
@@ -249,7 +257,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
       $('save-reading-go').hidden=true;
       saveMessage('');
     } catch (error) {
-      saveMessage(controller.signal.aborted ? '保存を中止しました。' : error.message || 'ファイルを保存できませんでした。');
+      saveMessage(controller.signal.aborted ? '書き出しを中止しました。' : error.message || 'ファイルを書き出せませんでした。');
     } finally {
       saveJob=null;
       setSaving(false);
@@ -257,6 +265,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
       $('save-reading-name').readOnly=ready;
       $('save-reading-format').disabled=ready;
       $('save-reading-current').disabled=ready;
+      saveContent.disabled=ready;
     }
   };
 

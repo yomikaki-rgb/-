@@ -50,6 +50,10 @@ function strokePath(points, rotation, w, h) {
   return path;
 }
 
+export function paintExportStroke(ctx,stroke,w,h) {
+  drawStroke(ctx,stroke,0,w,h,strokePath(stroke.points,0,w,h));
+}
+
 export class PageRenderer {
   constructor(canvas, getState, updateNotes, onError) {
     this.canvas = canvas;

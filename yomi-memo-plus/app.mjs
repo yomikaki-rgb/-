@@ -45,11 +45,13 @@ const narrowRail=matchMedia('(max-width:759px), (max-width:1100px) and (orientat
 
 for (const node of all('[data-icon]')) node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
 wireSettingsCard($('stage'),$('settings'),$('settings-drag'));
+wireSettingsCard($('stage'),$('ink-panel'),$('ink-drag'));
 const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso}),showNotes,(_error,label)=>{
   if (label==='base') pageMessage('このページを表示できませんでした。');
 });
 const reading=wireReading({
   bookTitle:()=>book?.name,
+  readMarks:(id,page)=>(book?.id===id ? itemsFor(page) : null) ?? loadMarks(id,page),
   pickedMode:()=>setMode('read'),
   leaveMode:()=>setMode('track'),
   readSaved:(id,page)=>{
@@ -243,7 +245,9 @@ function refreshPageControls() {
   $('swipe-direction').setAttribute('aria-label',vertical ?
     'ページ送りは上下。左右に切り替える' : 'ページ送りは左右。上下に切り替える');
   const mark=book.bookmark;
-  $('set-bookmark-label').textContent=mark ? 'しおりを更新' : 'しおりを付ける';
+  $('bookmark-toggle').toggleAttribute('data-bookmarked',Boolean(mark));
+  $('bookmark-toggle').setAttribute('aria-label',mark ? 'しおり、'+mark.page+'ページ' : 'しおり');
+  $('set-bookmark-label').textContent=mark ? 'しおりをつけなおす' : 'しおりをつける';
   $('bookmark-info').hidden=!mark;
   $('bookmark-info').textContent=mark ? mark.page+'ページ' : '';
   $('goto-bookmark').disabled=$('clear-bookmark').disabled=!mark;
@@ -254,6 +258,8 @@ function refreshPageControls() {
 function refreshTools() {
   $('stage').dataset.mode=mode;
   for (const button of all('[data-mode].mode')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  $('note-toggle').toggleAttribute('data-active',mode==='note');
+  $('note-mode').setAttribute('aria-pressed',String(mode==='note'));
   $('undo').disabled=!undo.length || loading || historyBusy;
   $('redo').disabled=!redo.length || loading || historyBusy;
   refreshInk();
@@ -808,7 +814,8 @@ function closeNote() {
   noteDraft=null;
   $('note-sheet').style.transform='';
   setNoteEditing(false);
-  document.querySelector('[data-mode].mode[aria-pressed="true"]')?.focus({preventScroll:true});
+  const tool=mode==='note' ? $('note-toggle') : document.querySelector('[data-mode].mode[aria-pressed="true"]');
+  tool?.focus({preventScroll:true});
   renderer.invalidate();
 }
 $('note-editor').onsubmit=event=>{
@@ -989,7 +996,14 @@ function jumpToNote(note) {
   goTo(note.page,next,note.at);
 }
 
-$('notes-open').onclick=openNotesList;
+$('note-mode').onclick=()=>{
+  closeToolMenu($('note-menu'),true);
+  setMode('note');
+};
+$('notes-open').onclick=()=>{
+  closeToolMenu($('note-menu'),true);
+  openNotesList();
+};
 $('notes-close').onclick=()=>$('notes-dialog').close();
 $('notes-dialog').addEventListener('close',()=>{
   if ($('notes-dialog').open) return;
@@ -1080,6 +1094,7 @@ async function closeBook() {
   cancelGesture();
   reading.reset();
   reading.visible(false);
+  for (const menu of all('.action-menu[open]')) closeToolMenu(menu);
   const idle=renderer.clear();
   clearTimeout(highlightTimer);
   highlightedNote=highlightTimer=null;
@@ -1271,8 +1286,18 @@ $('progress').onchange=event=>{
   $('seek-value').hidden=true;
   goTo(Number(event.target.value));
 };
+function closeToolMenu(menu,restoreFocus=false) {
+  menu.open=false;
+  if (restoreFocus) menu.querySelector('summary').focus({preventScroll:true});
+}
+document.addEventListener('pointerdown',event=>{
+  for (const menu of all('.action-menu[open]')) {
+    if (!menu.contains(event.target)) closeToolMenu(menu);
+  }
+});
 $('set-bookmark').onclick=()=>{
   if (!book || !view || loading || !renderer.base) return;
+  closeToolMenu($('bookmark-menu'),true);
   if (mode!=='track' || !view.tracker.visible || (view.tracker.opacity===0 && view.tracker.shape!=='lens')) {
     setMode('track');
     setTracker({visible:true,...(view.tracker.opacity===0 ? {opacity:TRACK_DEFAULT.opacity} : {})});
@@ -1289,13 +1314,14 @@ $('set-bookmark').onclick=()=>{
   queuePosition(false,0);
   refreshPageControls();
   renderer.invalidate();
-  notify(hadBookmark ? 'しおりを更新しました' : 'しおりを付けました');
+  notify(hadBookmark ? 'しおりをつけなおしました' : 'しおりをつけました');
 };
 $('clear-bookmark').onclick=()=>{
   if (!book?.bookmark || hasModal()) return;
+  closeToolMenu($('bookmark-menu'),true);
   const id=book.id;
   showDialog({
-    title:'しおり '+book.bookmark.page+'ページ',body:'このしおりを外しますか？',ok:'外す',
+    title:'しおり '+book.bookmark.page+'ページ',body:'このしおりをはずしますか？',ok:'はずす',
     onAction:()=>{
       closeDialog('done');
       if (book?.id!==id) return;
@@ -1303,13 +1329,14 @@ $('clear-bookmark').onclick=()=>{
       queuePosition(false,0);
       refreshPageControls();
       renderer.invalidate();
-      $('set-bookmark').focus({preventScroll:true});
-      notify('しおりを外しました');
+      $('bookmark-toggle').focus({preventScroll:true});
+      notify('しおりをはずしました');
     }
   });
 };
 $('goto-bookmark').onclick=()=>{
   if (!book?.bookmark) return;
+  closeToolMenu($('bookmark-menu'),true);
   const {at,...saved}=book.bookmark;
   if (railOverlay()) toggleRail(false);
   toggleSettings(false);
@@ -1364,7 +1391,9 @@ document.addEventListener('keydown',event=>{
   }
   if (!book || hasModal() || event.target.matches('input,textarea,select')) return;
   if (event.key==='Escape') {
-    if (lasso) lassoCancel();
+    const menu=event.target.closest('.action-menu[open]') || document.querySelector('.action-menu[open]');
+    if (menu) closeToolMenu(menu,true);
+    else if (lasso) lassoCancel();
     else if (reading.isOpen()) setMode('track');
     else if (!$('ink-panel').hidden) toggleInk(false);
     else if (!$('settings').hidden) toggleSettings(false);

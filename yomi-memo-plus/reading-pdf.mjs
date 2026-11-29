@@ -56,7 +56,7 @@ export async function createReadingPdf(title) {
       const sheet=await pdf.embedPng(new Uint8Array(image));
       page.drawImage(sheet,{x:0,y:0,width,height});
       await sheet.embed();
-      page.node.setFontDictionary(alias,font);
+      if (lines.length) page.node.setFontDictionary(alias,font);
       for (const line of lines) {
         const chars=Array.from(line.text.replace(/[\u0000-\u001f\u007f]/g,' ').trim());
         if (!chars.length) continue;
@@ -80,9 +80,11 @@ export async function createReadingPdf(title) {
     },
     async save(metadata) {
       context.assign(toUnicode,context.flateStream(unicodeMap(glyphs)));
-      await pdf.attach(metadata,'pitatto-reader-session.json',{
-        mimeType:'application/json',description:'読み上げの再編集用データ'
-      });
+      if (metadata) {
+        await pdf.attach(metadata,'pitatto-reader-session.json',{
+          mimeType:'application/json',description:'読み上げの再編集用データ'
+        });
+      }
       return pdf.save();
     }
   };
