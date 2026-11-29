@@ -208,23 +208,25 @@
         </div>
         <div class="reader-progress">
           <div class="seek"><input type="range" id="progress" min="1" step="1" aria-label="ページを移動"><output id="seek-value" for="progress" hidden></output></div>
-          <button class="button" id="swipe-direction" title="ページ送りの向き"><span aria-hidden="true" id="swipe-symbol">↔</span><span id="swipe-label">左右</span></button>
+          <button type="button" class="button" id="swipe-direction" title="ページ送りの向き"><span aria-hidden="true" id="swipe-symbol">↔</span><span class="compact-label">ページ送り：</span><span id="swipe-label">左右</span></button>
         </div>
         <div class="page-actions">
-          <button class="button" id="rail-toggle" data-icon="list" aria-controls="page-rail" aria-expanded="false">ページ一覧</button>
-          <button class="button" id="jump-open" data-icon="file" aria-haspopup="dialog">ページ移動</button>
+          <button class="button" id="rail-toggle" data-icon="list" aria-label="ページ一覧" title="ページ一覧" aria-controls="page-rail" aria-expanded="false"><span class="footer-label">ページ一覧</span></button>
+          <button class="button" id="jump-open" data-icon="file" aria-label="ページ移動" title="ページ移動" aria-haspopup="dialog"><span class="footer-label">ページ移動</span></button>
+          <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>書き出し</button>
+          <details id="bookmark-menu" class="action-menu bookmark-menu">
+            <summary class="button" id="bookmark-toggle" data-icon="bookmark" aria-label="しおり" title="しおり"><span class="footer-label">しおり</span></summary>
+            <div class="action-popover" role="group" aria-label="しおりの操作">
+              <button class="button" id="set-bookmark"><span id="set-bookmark-label">しおりをつける</span></button>
+              <button class="button" id="goto-bookmark" disabled><span>しおりへもどる</span><small id="bookmark-info" hidden></small></button>
+              <button class="button danger" id="clear-bookmark" aria-haspopup="dialog" disabled>しおりをはずす</button>
+            </div>
+          </details>
+          <details id="page-more" class="action-menu" hidden>
+            <summary class="button" aria-label="その他のページ操作" title="その他のページ操作"><span aria-hidden="true">…</span></summary>
+            <div id="page-more-actions" class="action-popover" role="group" aria-label="その他のページ操作"></div>
+          </details>
         </div>
-      </div>
-      <div class="bookmark-actions" aria-label="書き出し・しおり" role="group">
-        <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>書き出し</button>
-        <details id="bookmark-menu" class="action-menu bookmark-menu">
-          <summary class="button" id="bookmark-toggle" data-icon="bookmark">しおり</summary>
-          <div class="action-popover" role="group" aria-label="しおりの操作">
-            <button class="button" id="set-bookmark"><span id="set-bookmark-label">しおりをつける</span></button>
-            <button class="button" id="goto-bookmark" disabled><span>しおりへもどる</span><small id="bookmark-info" hidden></small></button>
-            <button class="button danger" id="clear-bookmark" aria-haspopup="dialog" disabled>しおりをはずす</button>
-          </div>
-        </details>
       </div>
     </footer>
   </main>

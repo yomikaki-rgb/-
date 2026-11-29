@@ -1566,6 +1566,50 @@ function closeToolMenu(menu,restoreFocus=false) {
   menu.open=false;
   if (restoreFocus) menu.querySelector('summary').focus({preventScroll:true});
 }
+const condensedFooter=matchMedia('(max-width:740px)');
+const condensedSeek=matchMedia('(max-width:460px)');
+const pageMore=$('page-more');
+const pageMoreActions=$('page-more-actions');
+const footerProgress=document.querySelector('.reader-progress');
+const footerSeek=footerProgress.querySelector('.seek');
+function syncFooter() {
+  const compact=condensedFooter.matches;
+  const foldSeek=condensedSeek.matches;
+  const focused=document.activeElement;
+  const exportButton=$('save-reading-open');
+  const direction=$('swipe-direction');
+  const menuToggle=pageMore.querySelector('summary');
+  if (compact) pageMore.hidden=false;
+  if (foldSeek && footerSeek.parentElement!==pageMoreActions) pageMoreActions.prepend(footerSeek);
+  if (!foldSeek && footerSeek.parentElement!==footerProgress) footerProgress.prepend(footerSeek);
+  footerProgress.hidden=foldSeek;
+  if (compact && direction.parentElement!==pageMoreActions) pageMoreActions.append(exportButton,direction);
+  if (!compact) {
+    if (direction.parentElement!==footerProgress) {
+      footerProgress.append(direction);
+      $('bookmark-menu').before(exportButton);
+    }
+    closeToolMenu(pageMore);
+    pageMore.hidden=true;
+  }
+  if (focused===menuToggle && !compact) $('bookmark-toggle').focus({preventScroll:true});
+  else if ([exportButton,direction,$('progress')].includes(focused) && document.activeElement!==focused) {
+    const target=pageMore.contains(focused) && !pageMore.open ? menuToggle : focused;
+    target.focus({preventScroll:true});
+  }
+}
+condensedFooter.addEventListener('change',syncFooter);
+condensedSeek.addEventListener('change',syncFooter);
+syncFooter();
+pageMoreActions.addEventListener('click',event=>{
+  if (event.target.closest('button')) closeToolMenu(pageMore,true);
+},true);
+for (const menu of all('.action-menu')) {
+  menu.querySelector('summary').addEventListener('click',()=>{
+    if (menu.open) return;
+    for (const other of all('.action-menu[open]')) closeToolMenu(other);
+  });
+}
 document.addEventListener('pointerdown',event=>{
   for (const menu of all('.action-menu[open]')) {
     if (!menu.contains(event.target)) closeToolMenu(menu);

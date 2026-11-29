@@ -1,6 +1,6 @@
 const SCOPE = new URL('./',self.location.href);
 const PREFIX = 'yomimemo-plus-shell-' + SCOPE.pathname + '-';
-const NAME = PREFIX + 'v23';
+const NAME = PREFIX + 'v24';
 const SHELL = [
   './','./index.html','./style.css','./app.mjs','./geometry.mjs','./source.mjs','./storage.mjs',
   './render.mjs','./gestures.mjs','./icons.mjs','./manifest.webmanifest','./yomimemo-192-v2.png','./yomimemo-512-v2.png',
