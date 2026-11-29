@@ -879,12 +879,12 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
     visibleTop+4,Math.max(visibleTop+4,visibleBottom-toolsHeight-4)))+'px';
   scheduleNoteCaret();
 }
+const noteDirectionButtons=all('[data-note-direction]');
 function refreshNoteDirection() {
   const vertical=noteDraft.direction==='vertical';
-  const direction=$('note-direction');
-  direction.textContent=vertical ? '縦書き' : '横書き';
-  direction.setAttribute('aria-label',vertical ? 'メモを横書きにする' : 'メモを縦書きにする');
-  direction.setAttribute('aria-pressed',String(vertical));
+  for (const button of noteDirectionButtons) {
+    button.setAttribute('aria-pressed',String(button.dataset.noteDirection===noteDraft.direction));
+  }
   $('note-resize').setAttribute('aria-label',vertical ? 'メモの高さを調整' : 'メモの幅を調整');
   refreshNoteStyle();
 }
@@ -1005,17 +1005,19 @@ $('note-editor').onsubmit=event=>{
       existing.at.every((n,i)=>n===at[i])) return;
   applyEdit(existing||null,{type:'note',id:existing?.id||uid(),at,text,size,color,direction,length},page);
 };
-$('note-direction').onpointerdown=event=>{
-  if (document.activeElement===$('note-text')) event.preventDefault();
-};
-$('note-direction').onclick=()=>{
-  if (noteDrag) return;
-  noteDraft.direction=noteDraft.direction==='vertical' ? 'horizontal' : 'vertical';
-  preferredNoteDirection=noteDraft.direction;
-  try { localStorage.setItem(noteDirectionKey,preferredNoteDirection); }
-  catch (_error) { /* Keep the preference for this session. */ }
-  refreshNoteDirection();
-};
+for (const button of noteDirectionButtons) {
+  button.onpointerdown=event=>{
+    if (document.activeElement===$('note-text')) event.preventDefault();
+  };
+  button.onclick=()=>{
+    const direction=button.dataset.noteDirection;
+    if (!noteDraft || noteDrag || noteDraft.direction===direction) return;
+    noteDraft.direction=preferredNoteDirection=direction;
+    try { localStorage.setItem(noteDirectionKey,preferredNoteDirection); }
+    catch (_error) { /* Keep the preference for this session. */ }
+    refreshNoteDirection();
+  };
+}
 $('note-size').oninput=event=>{
   preferredNoteSize=noteDraft.size=noteSize(Number(event.target.value));
   try { localStorage.setItem(noteSizeKey,preferredNoteSize); }

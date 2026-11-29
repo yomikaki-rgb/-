@@ -112,7 +112,10 @@
             </div>
             <div class="note-setting">
               <span>向き</span>
-              <button type="button" id="note-direction" class="button" aria-label="メモを縦書きにする" aria-pressed="false">横書き</button>
+              <div class="note-direction-options" role="group" aria-label="向き">
+                <button type="button" class="button" data-note-direction="vertical" aria-pressed="false">縦書き</button>
+                <button type="button" class="button" data-note-direction="horizontal" aria-pressed="true">横書き</button>
+              </div>
               <button type="button" id="note-delete" class="button danger" data-icon="trash" aria-label="メモを削除" hidden></button>
             </div>
           </div>
