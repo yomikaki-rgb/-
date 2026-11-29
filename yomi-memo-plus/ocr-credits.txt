@@ -2,13 +2,15 @@
 
 文字認識部分は提供された「きくページ」から移植しました。
 
-NDLOCR-Lite Web（Copyright © 2025 Yuta Hashimoto）を改変して使用しています。
+NDLOCR-Lite — 国立国会図書館（NDL Lab）
+https://github.com/ndl-lab/ndlocr-lite
+ライセンス CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+NDLOCR-Lite Web — Copyright © 2025 Yuta Hashimoto
 https://github.com/yuta1984/ndlocrlite-web
 ライセンス CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-改変内容：文字認識部分を独立した Worker として組み込み、結果を紙面に対応する座標に変換しています。
-
-モデル・文字セット：国立国会図書館 NDLOCR-Lite（DEIM / PARSeq）に由来します。
-https://github.com/ndl-lab/ndlocr-lite
+国立国会図書館の NDLOCR-Lite をブラウザ向けに移植・改変したもので、文字認識モデルは再学習した版を使用しています。
+よみメモ＋ではこの文字認識部分を独立した Worker に組み込み、紙面に対応する座標への変換と進捗表示を加えています。
 
 ONNX Runtime Web v1.30.0
 Copyright (c) Microsoft Corporation. All rights reserved.

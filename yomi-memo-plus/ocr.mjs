@@ -6,6 +6,14 @@ const status={
   text_recognition:'文字を読み取り中',reading_order:'読み順を整理中',
   generating_output:'読み上げを準備中'
 };
+const recognizing=new Set(['layout_detection','text_recognition','reading_order','generating_output']);
+
+export function ocrProgressFraction(stage,value) {
+  if (!Number.isFinite(value)) return null;
+  const fraction=Math.max(0,Math.min(1,value));
+  // Reserve the start of a page for setup. Worker progress restarts at layout detection.
+  return recognizing.has(stage) ? .2+.8*fraction : .2*fraction;
+}
 
 export async function pageRaster(source,number,signal) {
   signal?.throwIfAborted();
@@ -64,7 +72,10 @@ export async function recognizePage(worker,source,number,signal,onProgress) {
     };
     refreshTimeout();
     worker.onmessage=({data})=>{
-      if (data.type==='OCR_PROGRESS') { refreshTimeout(); onProgress(status[data.stage] || '文字認識中'); }
+      if (data.type==='OCR_PROGRESS') {
+        refreshTimeout();
+        onProgress(status[data.stage] || '文字認識中',ocrProgressFraction(data.stage,data.progress));
+      }
       if (data.type==='OCR_COMPLETE') {
         try {
           const ordered=[...data.textBlocks].sort((a,b)=>a.readingOrder-b.readingOrder);

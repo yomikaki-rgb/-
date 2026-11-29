@@ -10,8 +10,9 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
   const speed=$('read-speed'), highlight=$('reading-line');
   const saveDialog=$('save-reading-dialog'), saveStatus=$('save-reading-status');
   const saveLink=$('save-reading-download');
+  const readProgress=$('read-progress'), readProgressBar=$('read-progress-bar'), readPercent=$('read-percent');
   let saveJob=null;
-  let current=null, selected=0, playing=null, editing=false, job=null, message='';
+  let current=null, selected=0, playing=null, editing=false, job=null, message='', progress=0;
   const reader=new ReadAloud(window.speechSynthesis,window.SpeechSynthesisUtterance,(index,error)=>{
     playing=index;
     if (error) { message=error; if (panel.hidden) notify(error); }
@@ -42,8 +43,14 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
     $('read-cancel').hidden=!job;
     $('save-reading-open').disabled=!ready || Boolean(job) || editing;
     const status=$('read-status');
-    status.textContent=message;
+    if (status.textContent!==message) status.textContent=message;
     status.hidden=!message;
+    readProgress.hidden=!job;
+    if (job) {
+      readProgressBar.value=progress;
+      const percent=Math.floor(progress*100)+'%';
+      if (readPercent.textContent!==percent) readPercent.textContent=percent;
+    }
   }
   function visible(show) {
     panel.hidden=!show;
@@ -125,6 +132,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
     const batch=pageCount>1;
     const stillOpen=()=>job===controller && current?.id===entry.id && current.source===entry.source;
     job=controller;
+    progress=0;
     reader.stop();
     message='文字認識を準備中…';
     update();
@@ -133,12 +141,17 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,confirmOcr
       worker=createOcrWorker();
       for (let n=0;n<pageCount;n++) {
         const page=batch ? n+1 : entry.page;
-        const result=await recognizePage(worker,entry.source,page,controller.signal,status=>{
+        message=(batch ? page+'/'+pageCount+'ページ　' : '')+'文字認識を準備中…';
+        update();
+        const result=await recognizePage(worker,entry.source,page,controller.signal,(status,fraction)=>{
           if (!stillOpen()) return;
+          if (fraction!==null) progress=Math.max(progress,(n+Math.min(.99,fraction))/pageCount);
           message=(batch ? page+'/'+pageCount+'ページ　' : '')+status;
           update();
         });
         if (!stillOpen()) return;
+        progress=(n+1)/pageCount;
+        update();
         if (!result.lines.length) {
           const previous=await pageReading(entry.source,entry.id,page);
           if (!stillOpen()) return;

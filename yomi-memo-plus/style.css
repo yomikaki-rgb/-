@@ -53,6 +53,8 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 #kiku-fallback { margin-inline-start:auto; }
 #kiku-frame { flex:1; width:100%; min-height:0; border:0; border-radius:7px; }
 .section-title h1 { font-size:clamp(1.7rem,4.5vw,2.15rem); letter-spacing:.035em; }
+.library-credits { margin-top:16px; font-size:.8rem; }
+.library-credits a { display:inline-flex; min-height:44px; align-items:center; color:var(--muted); }
 .empty { border:1px dashed #9ebbb7; border-radius:15px; min-height:250px; display:grid; place-content:center; justify-items:center; gap:8px; padding:24px 12px; text-align:center; background:#fbfdfd; }
 .empty h2 { font-size:1.05rem; }
 .empty p { color:var(--muted); font-size:.875rem; }
@@ -149,6 +151,9 @@ input[type="range"] { accent-color:var(--accent); height:44px; min-width:0; widt
 .read-speed,.read-options { display:flex; align-items:center; gap:6px; }
 .read-options { flex-wrap:wrap; }
 #read-status { margin:6px 0 0; font-size:.85rem; color:var(--muted); }
+.read-progress { display:flex; align-items:center; gap:8px; margin-top:5px; }
+.read-progress progress { flex:1; min-width:0; height:12px; accent-color:var(--accent); }
+.read-progress span { min-width:4ch; text-align:right; font-size:.8rem; font-variant-numeric:tabular-nums; color:var(--muted); }
 .save-field { display:grid; gap:5px; margin-block:10px; }
 .save-field input,.save-field select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink); font:inherit; }
 .save-scope { display:flex; gap:6px; align-items:center; }
