@@ -107,7 +107,7 @@ for (const event of ['selectstart','contextmenu','dragstart']) {
   });
 }
 document.addEventListener('selectionchange',()=>{
-  if (reader.hidden) return;
+  if (reader.hidden || document.activeElement===$('note-text')) return;
   const selection=document.getSelection();
   if (selection && !selection.isCollapsed &&
       ![selection.anchorNode,selection.focusNode].every(node=>$('note-text').contains(node)) &&
@@ -789,11 +789,13 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   noteDraft.displayLength=inlineSize;
   noteDraft.resizeLimit=resizeLimit;
   box.toggleAttribute('data-vertical',vertical);
-  const scroll=vertical ? input.scrollLeft : input.scrollTop;
+  const measure=$('note-measure');
+  measure.hidden=!vertical;
+  const scroll=input.scrollTop;
   input.style.color=$('note-color').value;
-  const blockSize=sizeNoteText(input,vertical,pixels,inlineSize,vertical ? visibleWidth : visibleHeight);
-  if (vertical) input.scrollLeft=scroll;
-  else input.scrollTop=scroll;
+  const blockSize=sizeNoteText(input,vertical,pixels,inlineSize,vertical ? visibleWidth : visibleHeight,
+    vertical ? measure : input);
+  if (!vertical) input.scrollTop=scroll;
   const width=vertical ? blockSize : inlineSize;
   const height=vertical ? inlineSize : blockSize;
   const x=vertical ? anchorX-width : anchorX;
@@ -810,9 +812,11 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   Object.assign(box.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
   const toolsHeight=toolbar.offsetHeight;
   const above=top-toolsHeight-6;
-  toolbar.style.left=clamp(left,4,Math.max(4,stage.width-toolbar.offsetWidth-4))+'px';
-  toolbar.style.top=clamp(above>=visibleTop+4 ? above : top+height+grip+6,
-    visibleTop+4,Math.max(visibleTop+4,visibleBottom-toolsHeight-4))+'px';
+  const toolLeft=vertical ? anchorX+offset[0]-toolbar.offsetWidth : left;
+  const [fixedLeft,fixedTop]=noteDraft.sizeDrag?.position || [];
+  toolbar.style.left=(fixedLeft ?? clamp(toolLeft,4,Math.max(4,stage.width-toolbar.offsetWidth-4)))+'px';
+  toolbar.style.top=(fixedTop ?? clamp(above>=visibleTop+4 ? above : top+height+grip+6,
+    visibleTop+4,Math.max(visibleTop+4,visibleBottom-toolsHeight-4)))+'px';
 }
 function refreshNoteDirection() {
   const vertical=noteDraft.direction==='vertical';
@@ -874,7 +878,10 @@ $('note-editor').onsubmit=event=>{
   const {existing,page,at,size,direction,length}=noteDraft;
   const color=$('note-color').value;
   closeNote();
-  if (!text.trim()) return;
+  if (!text.trim()) {
+    if (existing) applyEdit(existing,null,page);
+    return;
+  }
   if (existing?.text===text && noteSize(existing.size)===size && noteColor(existing.color)===color &&
       noteDirection(existing.direction)===direction && noteLength(existing.length)===length &&
       existing.at.every((n,i)=>n===at[i])) return;
@@ -896,11 +903,22 @@ $('note-size').oninput=event=>{
   noteDraft.size=noteSize(Number(event.target.value));
   refreshNoteStyle();
 };
+$('note-size').addEventListener('pointerdown',event=>{
+  if (noteDraft?.direction!=='vertical') return;
+  const toolbar=$('note-tools');
+  noteDraft.sizeDrag={id:event.pointerId,position:[toolbar.offsetLeft,toolbar.offsetTop]};
+});
+for (const event of ['pointerup','pointercancel']) document.addEventListener(event,action=>{
+  if (noteDraft?.sizeDrag?.id!==action.pointerId) return;
+  noteDraft.sizeDrag=null;
+  refreshNoteStyle();
+});
 $('note-color').oninput=()=>refreshNoteStyle();
-$('note-text').onfocus=()=>{
+function enableNoteText() {
   $('note-text').readOnly=false;
   $('note-box').removeAttribute('data-move-surface');
-};
+}
+$('note-text').onfocus=enableNoteText;
 $('note-text').oninput=()=>refreshNoteStyle();
 $('note-delete').onclick=()=>{
   const {existing,page}=noteDraft;
@@ -955,7 +973,10 @@ function wireNoteDrag(control,resize) {
     }
     noteDrag=null;
     refreshNoteStyle();
-    if (!resize && released && !moved) $('note-text').focus({preventScroll:true});
+    if (!resize && released && !moved) {
+      enableNoteText();
+      $('note-text').focus({preventScroll:true});
+    }
   };
   control.onkeydown=event=>{
     const step=event.shiftKey ? 10 : 2;
@@ -967,7 +988,10 @@ function wireNoteDrag(control,resize) {
     adjust({...noteDraft,cam,rotation:view.rotation},...delta);
   };
   if (!resize) control.onclick=event=>{
-    if (event.detail===0) $('note-text').focus({preventScroll:true});
+    if (event.detail===0) {
+      enableNoteText();
+      $('note-text').focus({preventScroll:true});
+    }
   };
 }
 wireNoteDrag($('note-drag'),false);

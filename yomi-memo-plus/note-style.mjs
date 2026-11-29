@@ -8,7 +8,7 @@ export const notePixels = (value,cam) => noteSize(value)*Math.min(cam.w,cam.h);
 export const noteDirection = value => value==='vertical' ? 'vertical' : 'horizontal';
 export const noteLength = value => Number.isFinite(value) ? clamp(value,.04,2) : null;
 
-export function sizeNoteText(input,vertical,pixels,inlineSize,maxBlock) {
+export function sizeNoteText(input,vertical,pixels,inlineSize,maxBlock,measure=input) {
   // Use the same metrics for editing and saved vertical text. A 16px
   // logical font also prevents Safari from zooming on input focus.
   const font=Math.max(16,pixels), scale=pixels/font;
@@ -16,9 +16,14 @@ export function sizeNoteText(input,vertical,pixels,inlineSize,maxBlock) {
   const blockDimension=vertical ? 'width' : 'height';
   input.style.fontSize=font+'px';
   input.style[inlineDimension]=inlineSize/scale+'px';
-  input.style[blockDimension]=font*1.25+'px';
   input.style.transform=scale<1 ? 'scale('+scale+')' : '';
-  const measured=(vertical ? input.scrollWidth : input.scrollHeight)*scale;
+  if (measure!==input) {
+    measure.value=input.value;
+    measure.style.fontSize=input.style.fontSize;
+    measure.style[inlineDimension]=input.style[inlineDimension];
+  }
+  measure.style[blockDimension]=font*1.25+'px';
+  const measured=(vertical ? measure.scrollWidth : measure.scrollHeight)*scale;
   const blockSize=clamp(measured,pixels*1.25,maxBlock);
   input.style[blockDimension]=blockSize/scale+'px';
   return blockSize;
