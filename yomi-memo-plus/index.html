@@ -9,6 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./yomimemo-tab-v2.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="./yomimemo-tab-v3.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="./yomimemo-touch-v2.png">
   <link rel="stylesheet" href="./style.css">
   <title>よみメモ＋</title>
@@ -266,6 +267,20 @@
     </div>
   </dialog>
   <section id="notes-print" hidden aria-hidden="true"></section>
+
+  <dialog id="rename-book" aria-labelledby="rename-book-title">
+    <form id="rename-book-form">
+      <h2 id="rename-book-title">タイトルを変更</h2>
+      <label class="save-field">本のタイトル
+        <input id="rename-book-name" type="text" autocomplete="off" required autofocus>
+      </label>
+      <p id="rename-book-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="rename-book-cancel" class="button">キャンセル</button>
+        <button type="submit" id="rename-book-save" class="button primary">保存</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="dialog" aria-labelledby="dialog-title">
     <form id="dialog-form">

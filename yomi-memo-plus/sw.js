@@ -1,13 +1,13 @@
 const SCOPE = new URL('./',self.location.href);
 const PREFIX = 'yomimemo-plus-shell-' + SCOPE.pathname + '-';
-const NAME = PREFIX + 'v17';
+const NAME = PREFIX + 'v18';
 const SHELL = [
   './','./index.html','./style.css','./app.mjs','./geometry.mjs','./source.mjs','./storage.mjs',
   './render.mjs','./gestures.mjs','./icons.mjs','./manifest.webmanifest','./yomimemo-192-v2.png','./yomimemo-512-v2.png',
   './page-rail.mjs','./note-export.mjs','./note-style.mjs','./settings-card.mjs','./vertical-pages.mjs','./lasso.mjs',
   './reading.mjs','./reading-ui.mjs','./reading-export.mjs','./reading-pdf.mjs','./reading-marks.mjs','./ocr.mjs','./ocr-worker.js','./ocr-credits.txt',
   './kiku-frame.html','./kiku-frame.css','./kiku-frame.mjs','./kiku-workflow.mjs','./kiku-workflow.css','./kiku-speech.mjs',
-  './yomimemo-icon-v2.png','./yomimemo-tab-v2.png','./yomimemo-touch-v2.png','./yomimemo-maskable-512-v2.png',
+  './yomimemo-icon-v2.png','./yomimemo-tab-v2.png','./yomimemo-tab-v3.ico','./yomimemo-touch-v2.png','./yomimemo-maskable-512-v2.png',
   './vendor/pdf.mjs','./vendor/pdf.worker.mjs','./asset-list.json'
 ];
 self.addEventListener('install',event=>{

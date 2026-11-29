@@ -9,6 +9,7 @@ const paths = {
   down:'<path d="m5 9 7 7 7-7"/>',
   track:'<path d="M3 7h18M3 17h18"/><rect x="2" y="9.5" width="20" height="5" rx="1"/>',
   mark:'<path d="m8 16-4-4L15 2l5 5L10 17zm0 0-5 4h8l2-2M3 22h14"/>',
+  edit:'<path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/>',
   erase:'<path d="m4 11 8-8a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-8 8H9l-5-5a3 3 0 0 1 0-4zm4-4 9 9m-4 4h9"/>',
   note:'<path d="M4 4h16v11l-5 5H4zm11 16v-5h5M8 9h8m-8 4h5"/>',
   bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',

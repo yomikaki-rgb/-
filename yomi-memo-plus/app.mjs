@@ -1183,6 +1183,7 @@ function renderShelf() {
   for (const item of sorted) {
     const row=document.createElement('li');
     row.className='book';
+    row.dataset.bookId=item.id;
     const open=document.createElement('button');
     open.type='button';
     open.className='book-open';
@@ -1200,16 +1201,67 @@ function renderShelf() {
     detail.append(title,pages);
     open.append(art,detail);
     open.onclick=()=>openBook(item.id);
+    const rename=document.createElement('button');
+    rename.type='button';
+    rename.className='button book-rename';
+    rename.innerHTML=icon('edit');
+    rename.setAttribute('aria-label',item.name+'のタイトルを変更');
+    rename.setAttribute('aria-haspopup','dialog');
+    rename.title='タイトルを変更';
+    rename.onclick=()=>editBookTitle(item);
     const remove=document.createElement('button');
     remove.className='button danger';
     remove.innerHTML=icon('trash');
     remove.setAttribute('aria-label',item.name+'を本棚から削除');
     remove.title='本棚から削除';
     remove.onclick=()=>confirmDelete(item);
-    row.append(open,remove);
+    row.append(open,rename,remove);
     $('books').append(row);
   }
 }
+const renameDialog=$('rename-book'), renameField=$('rename-book-name');
+const renameSave=$('rename-book-save'), renameCancel=$('rename-book-cancel'), renameError=$('rename-book-error');
+let renameTarget=null;
+function editBookTitle(item) {
+  if (opening || importing || deleting || renameDialog.open) return;
+  renameTarget=item;
+  renameField.value=item.name;
+  renameField.setCustomValidity('');
+  renameError.hidden=true;
+  renameDialog.showModal();
+  renameField.select();
+}
+renameCancel.onclick=()=>renameDialog.close();
+renameDialog.addEventListener('cancel',event=>{ if (renameSave.disabled) event.preventDefault(); });
+renameField.oninput=()=>renameField.setCustomValidity('');
+$('rename-book-form').onsubmit=async event=>{
+  event.preventDefault();
+  if (!renameTarget || renameSave.disabled) return;
+  const {id,name:previous}=renameTarget;
+  const name=renameField.value.trim();
+  if (!name) {
+    renameField.setCustomValidity('本のタイトルを入力してください。');
+    renameField.reportValidity();
+    return;
+  }
+  if (previous===name) { renameDialog.close(); return; }
+  renameSave.disabled=renameCancel.disabled=renameField.disabled=true;
+  renameError.hidden=true;
+  try {
+    const changed=await db.renameBook(id,name);
+    books=changed ? books.map(item=>item.id===id ? {...item,name} : item) : books.filter(item=>item.id!==id);
+    renameDialog.close();
+    renderShelf();
+    const row=all('.book').find(node=>node.dataset.bookId===id);
+    (row?.querySelector('.book-rename') || $('add')).focus({preventScroll:true});
+    notify(changed ? 'タイトルを変更しました' : '本棚にこの本がありません');
+  } catch (error) {
+    renameError.textContent=db.storageMessage(error);
+    renameError.hidden=false;
+  } finally {
+    renameSave.disabled=renameCancel.disabled=renameField.disabled=false;
+  }
+};
 async function openBook(id) {
   if (opening || importing || deleting || source) return;
   const item=books.find(candidate=>candidate.id===id);

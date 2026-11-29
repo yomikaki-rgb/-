@@ -107,8 +107,25 @@ export function addBook(book,blob) {
     tx.objectStore('originals').add(blob,book.id);
   });
 }
+async function updateBook(id,update) {
+  let changed=false;
+  await write(['books'],tx=>{
+    const store=tx.objectStore('books');
+    const get=store.get(id);
+    get.onsuccess=()=>{
+      if (!get.result) return;
+      store.put(update(get.result));
+      changed=true;
+    };
+  });
+  return changed;
+}
 export function saveBook(book) {
-  return write(['books'],tx => tx.objectStore('books').put(book));
+  return updateBook(book.id,current=>({...current,last:book.last,
+    bookmark:book.bookmark,swipeAxis:book.swipeAxis,updated:Math.max(current.updated ?? 0,book.updated ?? 0)}));
+}
+export function renameBook(id,name) {
+  return updateBook(id,current=>({...current,name}));
 }
 export function saveTracker(tracker) {
   return write(['settings'],tx => tx.objectStore('settings').put(tracker,'tracker'));
