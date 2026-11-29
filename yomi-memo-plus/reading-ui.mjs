@@ -7,9 +7,10 @@ import { exportReading, readingFilename } from './reading-export.mjs';
 const highlightColors=[['青緑','#009eb6'],['黄色','#c79d00'],['オレンジ','#d77916'],['赤','#cf4545'],
   ['ピンク','#cc4b91'],['紫','#8852bd'],['青','#387cce'],['水色','#35a8cf'],['緑','#31965f'],['灰色','#72828e']];
 
-export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,confirmOcr,bookTitle,redraw,notify}) {
+export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,bookTitle,redraw,notify}) {
   const $=id=>document.getElementById(id);
   const panel=$('read-panel'), open=$('read-open'), play=$('read-play');
+  const openLabel=$('read-open-label'), settings=$('read-settings');
   const speed=$('read-speed'), highlight=$('reading-line');
   const saveDialog=$('save-reading-dialog'), saveStatus=$('save-reading-status');
   const saveLink=$('save-reading-download');
@@ -62,6 +63,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     const hasLines=Boolean(current?.lines?.length);
     const ready=Array.isArray(current?.lines);
     play.textContent=playing===null ? '先頭から' : '停止';
+    openLabel.textContent=playing===null ? '読み上げ' : '停止';
     play.disabled=!hasLines || Boolean(job) || !window.speechSynthesis;
     $('read-edit').hidden=!ready;
     $('read-edit').disabled=editing || Boolean(job);
@@ -82,7 +84,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   }
   function visible(show) {
     panel.hidden=!show;
-    open.setAttribute('aria-expanded',String(show));
+    settings.setAttribute('aria-expanded',String(show));
     update();
   }
   function start(index) {
@@ -91,16 +93,23 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     if (!reader.begin(current.lines,index,Number(speed.value),current.width,current.height)) {
       message='端末内の読み上げ音声が見つかりません。';
       update();
+      if (panel.hidden) notify(message);
+      return false;
     }
+    return true;
   }
   open.onclick=()=>{
-    if (!panel.hidden) { visible(false); leaveMode(); return; }
+    visible(false);
+    if (playing!==null) { reader.stop(); return; }
     window.speechSynthesis?.getVoices();
-    pickedMode();
-    visible(true);
+    pickMode();
   };
-  $('read-close').onclick=()=>{ visible(false); leaveMode(); open.focus({preventScroll:true}); };
-  play.onclick=()=>playing===null ? start(0) : reader.stop();
+  settings.onclick=()=>visible(panel.hidden);
+  $('read-close').onclick=()=>{ visible(false); settings.focus({preventScroll:true}); };
+  play.onclick=()=>{
+    if (playing!==null) reader.stop();
+    else if (start(0)) visible(false);
+  };
   speed.onchange=()=>{
     try { localStorage.setItem(speedKey,speed.value); } catch (_error) { /* The current rate still applies. */ }
     if (playing!==null) start(playing);
@@ -336,7 +345,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     tap(target,at) {
       if (target.number!==current?.page || !current.lines?.length) return;
       const index=closestReadingLine(current.lines,at,target.cam);
-      if (index>=0) start(index);
+      if (index>=0 && start(index)) visible(false);
     },
     draw(rows,rotation) {
       const row=rows.find(({number})=>number===current?.page);

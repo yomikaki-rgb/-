@@ -46,11 +46,11 @@
         <button class="button mode" id="track" data-mode="track" data-icon="track" aria-pressed="true" aria-controls="settings" aria-expanded="false">トラッカー</button>
         <button class="button mode" id="write" data-mode="mark" data-icon="mark" aria-pressed="false" aria-controls="ink-panel" aria-expanded="false">書く</button>
         <button class="button mode" data-mode="erase" data-icon="erase" aria-pressed="false">消しゴム</button>
+        <button class="button mode" data-mode="lasso" data-icon="lasso" aria-pressed="false">投げ縄</button>
         <div class="note-controls" role="group" aria-label="メモの操作">
           <button class="button mode" id="note-mode" data-mode="note" data-icon="note" aria-pressed="false">メモ</button>
           <button class="button" id="notes-open" data-icon="down" aria-label="メモ一覧" title="メモ一覧" aria-haspopup="dialog"></button>
         </div>
-        <button class="button mode" data-mode="lasso" data-icon="lasso" aria-pressed="false">投げ縄</button>
       </div>
       <div class="tool-actions">
         <button class="button history" id="undo" data-icon="undo" aria-label="元に戻す" title="元に戻す" disabled></button>
@@ -58,7 +58,10 @@
       </div>
       <div class="head-actions" role="group" aria-label="ページ表示">
         <button class="button" id="zoom-out" data-icon="minus" aria-label="縮小" title="縮小"></button>
-        <button type="button" class="button" id="read-open" data-icon="play" aria-controls="read-panel" aria-expanded="false">読み上げ</button>
+        <div class="read-controls" role="group" aria-label="読み上げ">
+          <button type="button" class="button" id="read-open" data-icon="play" aria-pressed="false"><span id="read-open-label">読み上げ</span></button>
+          <button type="button" class="button" id="read-settings" data-icon="down" aria-label="読み上げ設定" title="読み上げ設定" aria-controls="read-panel" aria-expanded="false"></button>
+        </div>
         <button class="button" id="fit" title="ページ全体を表示">全体表示</button>
         <button class="button" id="zoom-in" data-icon="plus" aria-label="拡大" title="拡大"></button>
         <button class="button" id="rotate-page" data-icon="rotate" aria-label="ページを回転" title="ページを回転"></button>
@@ -98,6 +101,7 @@
         </div>
       </form>
       <div id="page-state" class="page-state" role="status" hidden></div>
+      <button type="button" class="button danger lasso-delete" id="lasso-delete" data-icon="trash" hidden>選択を削除</button>
       <section id="read-panel" class="settings read-panel" aria-label="読み上げ" hidden>
         <div class="panel-head">
           <button type="button" id="read-play" class="button primary">先頭から</button>
@@ -109,7 +113,7 @@
           <div id="read-colors" class="palette" role="group" aria-label="ハイライトの色"></div>
         </div>
         <div class="read-options">
-          <button type="button" class="button" id="read-edit" hidden>文字・読み順</button>
+          <button type="button" class="button" id="read-edit" hidden>読み順・読み方</button>
           <button type="button" class="button" id="read-ocr" hidden>文字認識</button>
           <button type="button" class="button" id="read-ocr-all" hidden>全ページを読み取り直す</button>
           <button type="button" class="button" id="read-cancel" hidden>中止</button>
@@ -243,7 +247,7 @@
       <button type="button" class="button" id="kiku-fallback" hidden>写真を選ぶ</button>
       <button type="button" class="button" id="kiku-close" data-icon="close" aria-label="閉じる"></button>
     </div>
-    <iframe id="kiku-frame" title="撮影・文字と読み順" allow="camera 'self'"></iframe>
+    <iframe id="kiku-frame" title="撮影・読み順・読み方" allow="camera 'self'"></iframe>
   </dialog>
   <dialog id="notes-dialog" class="notes-dialog" aria-labelledby="notes-title">
     <div class="panel-head">

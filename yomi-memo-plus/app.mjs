@@ -56,8 +56,7 @@ const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,p
 const reading=wireReading({
   bookTitle:()=>book?.name,
   readMarks:(id,page)=>(book?.id===id ? itemsFor(page) : null) ?? loadMarks(id,page),
-  pickedMode:()=>setMode('read'),
-  leaveMode:()=>setMode('track'),
+  pickMode:()=>setMode(mode==='read' ? 'track' : 'read'),
   readSaved:(id,page)=>{
     const key='reading/'+id+'/'+page;
     const local=pending.get(key) || (activeWrite?.key===key ? activeWrite : null) || failed.get(key);
@@ -97,6 +96,7 @@ const cancelGesture=wireGestures($('stage'),renderer,{
 });
 $('stage').addEventListener('pointerdown',event=>{
   if (event.target===renderer.canvas && !$('ink-panel').hidden) toggleInk(false);
+  if (reading.isOpen() && (event.target===renderer.canvas || event.target.closest('.note-icon'))) reading.visible(false);
 },{capture:true});
 const reader=$('reader');
 for (const event of ['selectstart','contextmenu','dragstart']) {
@@ -261,6 +261,7 @@ function refreshPageControls() {
 }
 function refreshTools() {
   $('stage').dataset.mode=mode;
+  $('read-open').setAttribute('aria-pressed',String(mode==='read'));
   for (const button of all('[data-mode].mode')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
   $('undo').disabled=!undo.length || loading || historyBusy;
   $('redo').disabled=!redo.length || loading || historyBusy;
@@ -321,14 +322,17 @@ function showNotes(cam,state,stackRows) {
     if (button.textContent!==note.text) button.firstElementChild.textContent=note.text;
     button.style.left=point[0]+'px';
     button.style.top=point[1]+'px';
-    button.style.fontSize=pixels+'px';
-    button.style.color=noteColor(note.color);
     const vertical=noteDirection(note.direction)==='vertical';
+    const font=vertical ? Math.max(16,pixels) : pixels;
+    const scale=pixels/font;
+    button.style.fontSize=font+'px';
+    button.style.color=noteColor(note.color);
+    button.style.setProperty('--note-scale',scale);
     button.toggleAttribute('data-vertical',vertical);
     const axis=vertical ? 1 : 0;
     const edge=vertical ? row.cam.y+row.cam.h : row.cam.x+row.cam.w;
-    button.style.setProperty('--note-length',noteInlineSize(note.length,pixels,edge-point[axis],
-      Math.min(row.cam.w,row.cam.h),renderer.size[axis])+'px');
+    const length=noteInlineSize(note.length,pixels,edge-point[axis],Math.min(row.cam.w,row.cam.h),renderer.size[axis]);
+    button.style.setProperty('--note-length',length/scale+'px');
     const beyondSide=vertical ? point[0]<0 : point[0]>renderer.size[0];
     button.hidden=noteDraft?.existing?.id===note.id || beyondSide || point[1]>renderer.size[1];
     button.tabIndex=['mark','erase','lasso'].includes(state.mode) ? -1 : 0;
@@ -530,12 +534,14 @@ function applyEdit(before,after,page=view?.page) {
 function lassoCancel() {
   if (!lasso) return;
   lasso=null;
+  $('lasso-delete').hidden=true;
   renderer.invalidate();
 }
 function lassoStart(target,anchor) {
   if (lasso?.page===target.number && lasso.selected?.length && insideLasso(anchor,lasso.path)) {
     return {target,anchor,selection:lasso};
   }
+  $('lasso-delete').hidden=true;
   lasso={page:target.number,path:[anchor]};
   renderer.invalidate();
   return {target,anchor,path:lasso.path};
@@ -563,6 +569,7 @@ function lassoFinish(session) {
       recordUndo({page:target.number,beforeGroup:selection.selected,afterGroup:lasso.selected});
     }
     delete lasso.preview;
+    delete lasso.moved;
     return;
   }
   if (path.length<3) { lassoCancel(); return; }
@@ -575,8 +582,17 @@ function lassoFinish(session) {
   });
   if (!selected.length) { lassoCancel(); return; }
   lasso={page:target.number,path,selected};
+  $('lasso-delete').hidden=false;
   renderer.invalidate();
 }
+const deleteLasso=$('lasso-delete');
+deleteLasso.onclick=()=>{
+  if (!lasso?.selected?.length || lasso.preview || !book || loading || historyBusy) return;
+  const {page,selected}=lasso;
+  lassoCancel();
+  applyErasure(new Map([[page,new Set(selected.map(item=>item.id))]]));
+  document.querySelector('[data-mode="lasso"]').focus({preventScroll:true});
+};
 function replaceLassoItems(page,replacements) {
   const byId=new Map(replacements.map(item=>[item.id,item]));
   updatePageItems(page,itemsFor(page).map(item=>byId.get(item.id)||item));
@@ -595,13 +611,13 @@ function applyErasure(byPage) {
     if (!current) continue;
     const removed=[];
     const remaining=current.filter((item,index)=>{
-      if (item.type!=='stroke' || !ids.has(item.id)) return true;
+      if (!ids.has(item.id)) return true;
       removed.push({item,index});
       return false;
     });
     if (!removed.length) continue;
     erasures.push({page,removed});
-    updatePageItems(page,remaining);
+    updatePageItems(page,remaining,removed.some(({item})=>item.type==='note'));
   }
   if (erasures.length) recordUndo({erasures});
 }
@@ -613,7 +629,7 @@ async function applyEraseHistory(action,reverse,id,currentSource) {
     const ids=new Set(removed.map(entry=>entry.item.id));
     const next=current.filter(item=>!ids.has(item.id));
     if (reverse) for (const {item,index} of removed) next.splice(index,0,item);
-    updatePageItems(page,next);
+    updatePageItems(page,next,removed.some(({item})=>item.type==='note'));
   });
   return true;
 }
@@ -827,11 +843,11 @@ function closeNote() {
 $('note-editor').onsubmit=event=>{
   event.preventDefault();
   if (!noteDraft) return;
-  const text=$('note-text').value.trim();
+  const text=$('note-text').value;
   const {existing,page,at,size,direction,length}=noteDraft;
   const color=$('note-color').value;
   closeNote();
-  if (!text) return;
+  if (!text.trim()) return;
   if (existing?.text===text && noteSize(existing.size)===size && noteColor(existing.color)===color &&
       noteDirection(existing.direction)===direction && noteLength(existing.length)===length &&
       existing.at.every((n,i)=>n===at[i])) return;
@@ -1415,7 +1431,7 @@ document.addEventListener('keydown',event=>{
     const menu=event.target.closest('.action-menu[open]') || document.querySelector('.action-menu[open]');
     if (menu) closeToolMenu(menu,true);
     else if (lasso) lassoCancel();
-    else if (reading.isOpen()) setMode('track');
+    else if (reading.isOpen()) reading.visible(false);
     else if (!$('ink-panel').hidden) toggleInk(false);
     else if (!$('settings').hidden) toggleSettings(false);
     else if (rail.open) toggleRail(false,true);

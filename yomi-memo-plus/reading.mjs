@@ -62,7 +62,7 @@ export function applyReadingRules(lines,rules) {
 }
 
 export function closestReadingLine(lines,[x,y],cam) {
-  let best=24, selected=-1;
+  let best=Infinity, selected=-1;
   lines.forEach(({rect},index)=>{
     const dx=Math.max(rect[0]-x,0,x-rect[2])*cam.w;
     const dy=Math.max(rect[1]-y,0,y-rect[3])*cam.h;
