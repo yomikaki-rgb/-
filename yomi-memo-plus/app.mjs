@@ -39,6 +39,12 @@ let saving=null, activeWrite=null, saveTimer;
 const noteNodes=new Map();
 let noteDraft=null;
 let noteDrag=null;
+let noteCaretFrame=0, noteComposing=false;
+const noteCaretLayout=$('note-caret-layout');
+const beforeNoteCaret=document.createTextNode('');
+const afterNoteCaret=document.createTextNode('');
+const noteCaretAnchor=document.createElement('span');
+noteCaretLayout.append(beforeNoteCaret,noteCaretAnchor,afterNoteCaret);
 const noteDirectionKey='yomimemo-plus/note-direction';
 let preferredNoteDirection='horizontal';
 try { preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey)); }
@@ -107,7 +113,8 @@ for (const event of ['selectstart','contextmenu','dragstart']) {
   });
 }
 document.addEventListener('selectionchange',()=>{
-  if (reader.hidden || document.activeElement===$('note-text')) return;
+  if (reader.hidden) return;
+  if (document.activeElement===$('note-text')) { scheduleNoteCaret(); return; }
   const selection=document.getSelection();
   if (selection && !selection.isCollapsed &&
       ![selection.anchorNode,selection.focusNode].every(node=>$('note-text').contains(node)) &&
@@ -765,6 +772,40 @@ function noteCamera(page) {
   if (renderer.stack) return renderer.stackRows().find(row=>row.number===page)?.cam;
   return page===view.page ? renderer.cam : null;
 }
+function scheduleNoteCaret() {
+  if (noteCaretFrame) return;
+  noteCaretFrame=requestAnimationFrame(()=>{
+    noteCaretFrame=0;
+    const input=$('note-text'), box=$('note-box'), caret=$('note-caret');
+    const show=noteDraft?.direction==='vertical' && document.activeElement===input &&
+      !input.readOnly && !noteComposing && input.selectionStart===input.selectionEnd;
+    noteCaretLayout.hidden=!show;
+    caret.hidden=true;
+    box.removeAttribute('data-drawn-caret');
+    if (!show) return;
+    const position=input.selectionStart;
+    beforeNoteCaret.data=input.value.slice(0,position);
+    afterNoteCaret.data=input.value.slice(position);
+    for (const property of ['fontSize','width','height','transform']) {
+      noteCaretLayout.style[property]=input.style[property];
+    }
+    noteCaretLayout.scrollLeft=input.scrollLeft;
+    noteCaretLayout.scrollTop=input.scrollTop;
+    const target=noteCaretAnchor.getBoundingClientRect();
+    const bounds=box.getBoundingClientRect();
+    if (!target.width || target.right<=bounds.left || target.left>=bounds.right ||
+        target.top<bounds.top-1 || target.top>bounds.bottom+1) return;
+    const length=Math.min(target.width,bounds.width);
+    const thickness=Math.max(1.5,length*.1);
+    Object.assign(caret.style,{
+      left:clamp(target.left-bounds.left,0,bounds.width-length)+'px',
+      top:clamp(target.top-bounds.top-thickness/2,0,Math.max(0,bounds.height-thickness))+'px',
+      width:length+'px',height:thickness+'px',color:input.style.color
+    });
+    caret.hidden=false;
+    box.setAttribute('data-drawn-caret','');
+  });
+}
 function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   if (!cam) return;
   const stage=$('stage').getBoundingClientRect();
@@ -817,6 +858,7 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   toolbar.style.left=(fixedLeft ?? clamp(toolLeft,4,Math.max(4,stage.width-toolbar.offsetWidth-4)))+'px';
   toolbar.style.top=(fixedTop ?? clamp(above>=visibleTop+4 ? above : top+height+grip+6,
     visibleTop+4,Math.max(visibleTop+4,visibleBottom-toolsHeight-4)))+'px';
+  scheduleNoteCaret();
 }
 function refreshNoteDirection() {
   const vertical=noteDraft.direction==='vertical';
@@ -866,9 +908,11 @@ function openNote(id,at,page=view?.page) {
 function closeNote() {
   noteDrag=null;
   noteDraft=null;
+  noteComposing=false;
   $('note-sheet').style.transform='';
   setNoteEditing(false);
   document.querySelector('[data-mode].mode[aria-pressed="true"]')?.focus({preventScroll:true});
+  scheduleNoteCaret();
   renderer.invalidate();
 }
 $('note-editor').onsubmit=event=>{
@@ -918,7 +962,13 @@ function enableNoteText() {
   $('note-text').readOnly=false;
   $('note-box').removeAttribute('data-move-surface');
 }
-$('note-text').onfocus=enableNoteText;
+$('note-text').onfocus=()=>{ enableNoteText(); scheduleNoteCaret(); };
+$('note-text').onblur=scheduleNoteCaret;
+$('note-text').onselect=scheduleNoteCaret;
+$('note-text').onscroll=scheduleNoteCaret;
+$('note-text').onkeyup=scheduleNoteCaret;
+$('note-text').oncompositionstart=()=>{ noteComposing=true; scheduleNoteCaret(); };
+$('note-text').oncompositionend=()=>{ noteComposing=false; scheduleNoteCaret(); };
 $('note-text').oninput=()=>refreshNoteStyle();
 $('note-delete').onclick=()=>{
   const {existing,page}=noteDraft;

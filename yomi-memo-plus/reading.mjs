@@ -78,26 +78,18 @@ export class ReadAloud {
     this.utterance=utterance;
     this.onChange=onChange;
     this.session=null;
-    this.lastUsed=0;
-    this.needsReset=false;
   }
   begin(lines,index,rate,width,height) {
     const active=Boolean(this.session);
-    const stale=this.needsReset || (this.lastUsed && Date.now()-this.lastUsed>=30_000) ||
-      this.engine?.speaking || this.engine?.pending || this.engine?.paused;
+    const stale=this.engine?.speaking || this.engine?.pending || this.engine?.paused;
     this.stop();
     if (!active && stale) this.resetEngine();
-    this.needsReset=false;
-    this.lastUsed=Date.now();
     const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
     if (!voices.length) return false;
     const phrases=kikuSpeech(toKikuBlocks(lines,width,height),false,index,false);
-    this.session={phrases,index:0,rate,voices};
+    this.session={phrases,index:0,rate,voices,preferred:new Map()};
     this.next();
     return true;
-  }
-  markInterruption() {
-    this.needsReset=true;
   }
   resetEngine() {
     this.engine?.cancel();
@@ -108,38 +100,50 @@ export class ReadAloud {
     this.session=null;
     clearTimeout(this.timer);
     this.phrase=null;
-    this.lastUsed=Date.now();
     this.resetEngine();
     this.onChange(null);
   }
-  next(retried=false) {
+  next(retried=false,unavailable=null) {
     const session=this.session;
     const segment=session?.phrases[session.index];
     if (!segment) { this.stop(); return; }
     const text=segment.text;
     const lang=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? 'ja' : 'en';
-    const voice=session.voices.find(option=>option.lang.toLowerCase().split(/[-_]/)[0]===lang) ||
-      session.voices.find(option=>option.lang.toLowerCase().startsWith('ja')) || session.voices[0];
+    const language=option=>option.lang.toLowerCase().split(/[-_]/)[0];
+    const identity=option=>option.voiceURI || option.name || option.lang;
+    const preferred=session.preferred.get(lang);
+    const matching=session.voices.filter(option=>language(option)===lang);
+    const fallback=session.voices.filter(option=>language(option)==='ja');
+    const options=matching.length ? matching : fallback.length ? fallback : session.voices;
+    const usable=options.filter(option=>identity(option)!==unavailable);
+    const candidates=usable.length ? usable : options;
+    const voice=candidates.find(option=>identity(option)===preferred) ||
+      candidates.find(option=>option.default) || candidates[0];
     const phrase=new this.utterance(text);
     const current=()=>this.session===session && this.phrase===phrase;
     this.phrase=phrase;
     phrase.voice=voice;
     phrase.lang=voice.lang;
     phrase.rate=session.rate;
-    const failed=()=>{
+    phrase.volume=1;
+    const failed=code=>{
       if (!current()) return;
       this.stop();
-      this.onChange(null,'音声を再生できませんでした。');
+      const message=code==='not-allowed' ? '読み上げを始められませんでした。紙面をもう一度タップしてください。'
+        : code==='start-timeout' ? '読み上げ音声が始まりませんでした。'
+        : code==='stalled' ? '読み上げ音声が途中で止まりました。'
+        : '音声を再生できませんでした'+(code ? '（'+code+'）' : '。');
+      this.onChange(null,message);
     };
-    const recover=()=>{
+    const recover=(code,tryDifferent=false)=>{
       if (!current()) return;
-      if (retried) { failed(); return; }
+      if (retried) { failed(code); return; }
       clearTimeout(this.timer);
       this.phrase=null;
       this.resetEngine();
       const voices=this.engine.getVoices().filter(option=>option.localService===true);
       if (voices.length) session.voices=voices;
-      this.timer=setTimeout(()=>this.next(true),150);
+      this.timer=setTimeout(()=>this.next(true,tryDifferent ? identity(voice) : null),150);
     };
     const advance=()=>{
       if (!current()) return;
@@ -160,12 +164,13 @@ export class ReadAloud {
       const idle=this.engine.speaking===false && this.engine.pending===false && !this.engine.paused;
       idleChecks=idle ? idleChecks+1 : 0;
       if (idleChecks===2) advance();
-      else if (Date.now()>deadline) recover();
+      else if (Date.now()>deadline) recover('stalled');
       else this.timer=setTimeout(checkPlayback,350);
     };
     const startedPlaying=()=>{
       if (!current() || started) return;
       started=true;
+      session.preferred.set(lang,identity(voice));
       clearTimeout(this.timer);
       progressAt(0);
       this.timer=setTimeout(checkPlayback,350);
@@ -184,11 +189,19 @@ export class ReadAloud {
     };
     phrase.onend=advance;
     phrase.onerror=event=>{
-      if (['canceled','interrupted','audio-busy','synthesis-failed','synthesis-unavailable'].includes(event?.error)) recover();
-      else failed();
+      const code=event?.error;
+      if (['voice-unavailable','language-unavailable','synthesis-failed','synthesis-unavailable'].includes(code)) {
+        recover(code,true);
+      } else if (['canceled','interrupted','audio-busy'].includes(code)) {
+        recover(code);
+      } else failed(code);
     };
     this.onChange(segment.line);
-    this.timer=setTimeout(recover,retried ? 6000 : 3500);
-    try { this.engine.speak(phrase); } catch (_error) { recover(); }
+    this.timer=setTimeout(()=>recover('start-timeout',true),9000);
+    try {
+      if (this.engine.paused) this.engine.resume?.();
+      this.engine.speak(phrase);
+      if (current() && this.engine.paused) this.engine.resume?.();
+    } catch (error) { recover(error?.name); }
   }
 }

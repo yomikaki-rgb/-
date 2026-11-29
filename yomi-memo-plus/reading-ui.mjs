@@ -25,8 +25,6 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
     update();
     redraw();
   });
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) reader.markInterruption(); });
-  window.addEventListener('pageshow',event=>{ if (event.persisted) reader.markInterruption(); });
 
   for (const value of [.5,.65,.8,.9,1,1.1,1.25,1.5,1.75,2]) {
     speed.add(new Option(value+'倍',value,false,value===1));
