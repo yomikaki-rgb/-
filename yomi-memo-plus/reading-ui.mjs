@@ -4,6 +4,9 @@ import { onScreen } from './geometry.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
 import { exportReading, readingFilename } from './reading-export.mjs';
 
+const highlightColors=[['青緑','#009eb6'],['黄色','#c79d00'],['オレンジ','#d77916'],['赤','#cf4545'],
+  ['ピンク','#cc4b91'],['紫','#8852bd'],['青','#387cce'],['水色','#35a8cf'],['緑','#31965f'],['灰色','#72828e']];
+
 export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,confirmOcr,bookTitle,redraw,notify}) {
   const $=id=>document.getElementById(id);
   const panel=$('read-panel'), open=$('read-open'), play=$('read-play');
@@ -13,7 +16,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   const saveFormat=$('save-reading-format');
   const readProgress=$('read-progress'), readProgressBar=$('read-progress-bar'), readPercent=$('read-percent');
   let saveJob=null;
-  let current=null, selected=0, playing=null, editing=false, job=null, message='', progress=0;
+  let current=null, playing=null, editing=false, job=null, message='', progress=0;
   const reader=new ReadAloud(window.speechSynthesis,window.SpeechSynthesisUtterance,(index,error)=>{
     playing=index;
     if (error) { message=error; if (panel.hidden) notify(error); }
@@ -29,13 +32,37 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     const saved=localStorage.getItem(speedKey);
     if ([...speed.options].some(option=>option.value===saved)) speed.value=saved;
   } catch (_error) { /* Playback works with default preferences. */ }
+  const colorKey='yomimemo-plus/speech-highlight';
+  let savedColor;
+  try { savedColor=localStorage.getItem(colorKey); } catch (_error) { /* Use the default color. */ }
+  const colors=$('read-colors');
+  for (const [name,color] of highlightColors) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='swatch';
+    button.dataset.color=color;
+    button.title=name;
+    button.setAttribute('aria-label',name);
+    const chip=document.createElement('span');
+    chip.style.setProperty('--swatch',color);
+    button.append(chip);
+    button.onclick=()=>{
+      setHighlightColor(color);
+      try { localStorage.setItem(colorKey,color); } catch (_error) { /* The current color still applies. */ }
+    };
+    colors.append(button);
+  }
+  function setHighlightColor(color) {
+    highlight.style.setProperty('--read-color',color);
+    for (const button of colors.children) button.setAttribute('aria-pressed',String(button.dataset.color===color));
+  }
+  setHighlightColor(highlightColors.find(([,color])=>color===savedColor)?.[1] ?? '#c79d00');
 
   function update() {
     const hasLines=Boolean(current?.lines?.length);
     const ready=Array.isArray(current?.lines);
-    play.textContent=playing===null ? '再生' : '停止';
+    play.textContent=playing===null ? '先頭から' : '停止';
     play.disabled=!hasLines || Boolean(job) || !window.speechSynthesis;
-    $('read-open-label').textContent=playing!==null && panel.hidden ? '停止' : '読み上げ';
     $('read-edit').hidden=!ready;
     $('read-edit').disabled=editing || Boolean(job);
     $('read-ocr').textContent=hasLines || current?.recognized ? 'このページを読み取り直す' : '文字認識';
@@ -60,22 +87,20 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   }
   function start(index) {
     if (job || !current?.lines?.length) return;
-    selected=index;
     message='';
-    if (!reader.begin(current.lines,selected,Number(speed.value),current.width,current.height)) {
+    if (!reader.begin(current.lines,index,Number(speed.value),current.width,current.height)) {
       message='端末内の読み上げ音声が見つかりません。';
       update();
     }
   }
   open.onclick=()=>{
     if (!panel.hidden) { visible(false); leaveMode(); return; }
-    if (playing!==null) { reader.stop(); return; }
     window.speechSynthesis?.getVoices();
     pickedMode();
     visible(true);
   };
   $('read-close').onclick=()=>{ visible(false); leaveMode(); open.focus({preventScroll:true}); };
-  play.onclick=()=>playing===null ? start(selected) : reader.stop();
+  play.onclick=()=>playing===null ? start(0) : reader.stop();
   speed.onchange=()=>{
     try { localStorage.setItem(speedKey,speed.value); } catch (_error) { /* The current rate still applies. */ }
     if (playing!==null) start(playing);
@@ -84,7 +109,6 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   async function load(source,id,page) {
     if (current?.source===source && current.page===page) return current.ready;
     if (current?.source===source && current.id===id) {
-      selected=0;
       reader.stop();
     } else reset();
     const entry={source,id,page,lines:null};
@@ -119,7 +143,6 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   }
   function reset() {
     current=null;
-    selected=0;
     message='';
     job?.abort();
     job=null;
@@ -160,7 +183,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
           if (previous.lines.length || previous.ignoredLines?.length) continue;
         } else completed++;
         result.recognized=true;
-        if (page===current.page) { Object.assign(current,result); selected=0; }
+        if (page===current.page) Object.assign(current,result);
         saveLines(entry.id,page,result);
       }
       message=completed ? (batch ? pageCount+'ページ中'+completed+'ページを読み取りました。' : '読み取りが完了しました。')
@@ -290,7 +313,6 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
       const saved={width,height,recognized:true,lines:ocrReadingLines(result.page.lines,width,height),
         ignoredLines:ocrReadingLines(result.page.ignoredLines || [],width,height)};
       Object.assign(entry,saved);
-      selected=0;
       saveLines(entry.id,entry.page,saved);
       if (result.rules?.length) {
         for (let pageNumber=1;pageNumber<=entry.source.count;pageNumber++) {

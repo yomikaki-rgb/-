@@ -58,6 +58,7 @@
       </div>
       <div class="head-actions" role="group" aria-label="ページ表示">
         <button class="button" id="zoom-out" data-icon="minus" aria-label="縮小" title="縮小"></button>
+        <button type="button" class="button" id="read-open" data-icon="play" aria-controls="read-panel" aria-expanded="false">読み上げ</button>
         <button class="button" id="fit" title="ページ全体を表示">全体表示</button>
         <button class="button" id="zoom-in" data-icon="plus" aria-label="拡大" title="拡大"></button>
         <button class="button" id="rotate-page" data-icon="rotate" aria-label="ページを回転" title="ページを回転"></button>
@@ -85,10 +86,10 @@
       <form id="note-editor" class="note-editor" aria-label="ページ上のメモ" hidden>
         <div id="note-box" class="note-box">
           <textarea id="note-text" aria-label="メモの内容" maxlength="4000" rows="1"></textarea>
+          <button type="button" id="note-drag" class="note-drag" aria-label="メモの枠を移動"></button>
           <button type="button" id="note-resize" class="note-resize" aria-label="メモの幅を調整"></button>
         </div>
         <div id="note-tools" class="note-tools">
-          <button type="button" id="note-move" class="button" data-icon="move" aria-label="メモを移動">移動</button>
           <button type="button" id="note-direction" class="button" aria-label="メモを縦書きにする" aria-pressed="false">横書き</button>
           <input id="note-size" aria-label="文字の大きさ" type="range" min="0.008" max="0.12" step="any">
           <input id="note-color" aria-label="文字の色" type="color">
@@ -99,9 +100,13 @@
       <div id="page-state" class="page-state" role="status" hidden></div>
       <section id="read-panel" class="settings read-panel" aria-label="読み上げ" hidden>
         <div class="panel-head">
-          <button type="button" id="read-play" class="button primary">再生</button>
+          <button type="button" id="read-play" class="button primary">先頭から</button>
           <label class="read-speed">速さ <select id="read-speed" aria-label="読み上げの速さ"></select></label>
           <button type="button" class="button" id="read-close" data-icon="close" aria-label="読み上げ設定を閉じる"></button>
+        </div>
+        <div class="read-colors">
+          <span>ハイライト</span>
+          <div id="read-colors" class="palette" role="group" aria-label="ハイライトの色"></div>
         </div>
         <div class="read-options">
           <button type="button" class="button" id="read-edit" hidden>文字・読み順</button>
@@ -181,8 +186,7 @@
           <button class="button" id="jump-open" data-icon="file" aria-haspopup="dialog">ページ移動</button>
         </div>
       </div>
-      <div class="bookmark-actions" aria-label="読み上げ・書き出し・しおり" role="group">
-        <button type="button" class="button" id="read-open" data-icon="play" aria-controls="read-panel" aria-expanded="false"><span id="read-open-label">読み上げ</span></button>
+      <div class="bookmark-actions" aria-label="書き出し・しおり" role="group">
         <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>書き出し</button>
         <details id="bookmark-menu" class="action-menu bookmark-menu">
           <summary class="button" id="bookmark-toggle"><img class="app-icon" src="./app-icon.png" alt="" width="22" height="22">しおり</summary>

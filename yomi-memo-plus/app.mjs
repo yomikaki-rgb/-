@@ -37,6 +37,10 @@ let saving=null, activeWrite=null, saveTimer;
 const noteNodes=new Map();
 let noteDraft=null;
 let noteDrag=null;
+const noteDirectionKey='yomimemo-plus/note-direction';
+let preferredNoteDirection='horizontal';
+try { preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey)); }
+catch (_error) { /* Use the default direction. */ }
 let lasso=null;
 let highlightedNote=null, highlightTimer;
 let notesSnapshot=null, notesRequest=0;
@@ -752,8 +756,11 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   $('note-size').setAttribute('aria-valuetext',Math.round(pixels)+'ピクセル');
   const grip=vertical ? 9 : 0;
   const placeAbove=y-gap>=visibleTop+4 || y+height+grip+gap>visibleBottom-4;
-  const offset=noteDrag?.offset || noteSheetOffset(x,y,width+(vertical ? 0 : 9),height+grip,stage.width,
-    visibleTop+(placeAbove ? gap : 0),visibleBottom-(placeAbove ? 0 : gap));
+  const clipped=visibleTop>1 || visibleBottom<stage.height-1;
+  const offset=noteDrag?.offset || noteDraft.dragOffset || (clipped
+    ? noteSheetOffset(x,y,width+(vertical ? 0 : 9),height+grip,stage.width,
+      visibleTop+(placeAbove ? gap : 0),visibleBottom-(placeAbove ? 0 : gap))
+    : [0,0]);
   noteDraft.offset=offset;
   $('note-sheet').style.transform=offset.some(Boolean) ? 'translate('+offset[0]+'px,'+offset[1]+'px)' : '';
   const left=x+offset[0], top=y+offset[1];
@@ -784,7 +791,8 @@ function openNote(id,at,page=view?.page) {
   const existing=id ? current.find(item=>item.id===id && item.type==='note') : null;
   if (!existing && (!at || id)) return;
   const draft={existing,page,at:existing?.at || boundPoint(at),size:noteSize(existing?.size),
-    direction:noteDirection(existing?.direction),length:noteLength(existing?.length),manualSize:false};
+    direction:existing ? noteDirection(existing.direction) : preferredNoteDirection,
+    length:noteLength(existing?.length),manualSize:false};
   noteDraft=draft;
   clearTimeout(seekTimer);
   refreshPageControls();
@@ -793,12 +801,13 @@ function openNote(id,at,page=view?.page) {
   toggleInk(false);
   $('note-text').value=existing?.text || '';
   $('note-text').readOnly=Boolean(existing);
+  $('note-box').toggleAttribute('data-move-surface',Boolean(existing));
   $('note-size').value=draft.size;
   $('note-color').value=noteColor(existing?.color);
   $('note-delete').hidden=!existing;
   setNoteEditing(true);
   refreshNoteDirection();
-  (existing ? $('note-move') : $('note-text')).focus({preventScroll:true});
+  (existing ? $('note-drag') : $('note-text')).focus({preventScroll:true});
   renderer.invalidate();
   if (!existing) source.noteSizeAt?.(page,draft.at).then(suggested=>{
     if (noteDraft!==draft || draft.manualSize || suggested===undefined) return;
@@ -834,6 +843,9 @@ $('note-direction').onpointerdown=event=>{
 $('note-direction').onclick=()=>{
   if (noteDrag) return;
   noteDraft.direction=noteDraft.direction==='vertical' ? 'horizontal' : 'vertical';
+  preferredNoteDirection=noteDraft.direction;
+  try { localStorage.setItem(noteDirectionKey,preferredNoteDirection); }
+  catch (_error) { /* Keep the preference for this session. */ }
   refreshNoteDirection();
 };
 $('note-size').oninput=event=>{
@@ -842,7 +854,10 @@ $('note-size').oninput=event=>{
   refreshNoteStyle();
 };
 $('note-color').oninput=()=>refreshNoteStyle();
-$('note-text').onpointerdown=$('note-text').onfocus=()=>{ $('note-text').readOnly=false; };
+$('note-text').onfocus=()=>{
+  $('note-text').readOnly=false;
+  $('note-box').removeAttribute('data-move-surface');
+};
 $('note-text').oninput=()=>refreshNoteStyle();
 $('note-delete').onclick=()=>{
   const {existing,page}=noteDraft;
@@ -850,10 +865,14 @@ $('note-delete').onclick=()=>{
   if (existing) applyEdit(existing,null,page);
 };
 for (const event of ['resize','scroll']) window.visualViewport?.addEventListener(event,()=>{
-  if (noteDraft) refreshNoteStyle();
+  if (noteDraft) {
+    noteDraft.dragOffset=null;
+    refreshNoteStyle();
+  }
 });
 
 function wireNoteDrag(control,resize) {
+  let moved=false;
   const adjust=(start,dx,dy)=>{
     if (resize) {
       const delta=noteDraft.direction==='vertical' ? dy : dx;
@@ -869,22 +888,31 @@ function wireNoteDrag(control,resize) {
     const cam=noteCamera(noteDraft.page);
     if (!cam) return;
     event.preventDefault();
+    moved=false;
     control.setPointerCapture(event.pointerId);
     noteDrag={...noteDraft,id:event.pointerId,control,x:event.clientX,y:event.clientY,cam,rotation:view.rotation};
   };
   control.onpointermove=event=>{
     if (event.pointerId!==noteDrag?.id || noteDrag.control!==control) return;
-    adjust(noteDrag,event.clientX-noteDrag.x,event.clientY-noteDrag.y);
+    const dx=event.clientX-noteDrag.x, dy=event.clientY-noteDrag.y;
+    if (!resize && !moved && Math.hypot(dx,dy)<3) return;
+    moved=true;
+    adjust(noteDrag,dx,dy);
   };
   control.onpointerup=control.onpointercancel=control.onlostpointercapture=event=>{
     if (event.pointerId!==noteDrag?.id || noteDrag.control!==control) return;
-    if (event.type==='pointerup') control.onpointermove(event);
+    const released=event.type==='pointerup';
+    if (released) {
+      control.onpointermove(event);
+      if (!resize && moved) noteDraft.dragOffset=noteDrag.offset;
+    }
     else {
       noteDraft.at=noteDrag.at;
       noteDraft.length=noteDrag.length;
     }
     noteDrag=null;
     refreshNoteStyle();
+    if (!resize && released && !moved) $('note-text').focus({preventScroll:true});
   };
   control.onkeydown=event=>{
     const step=event.shiftKey ? 10 : 2;
@@ -895,8 +923,11 @@ function wireNoteDrag(control,resize) {
     event.preventDefault();
     adjust({...noteDraft,cam,rotation:view.rotation},...delta);
   };
+  if (!resize) control.onclick=event=>{
+    if (event.detail===0) $('note-text').focus({preventScroll:true});
+  };
 }
-wireNoteDrag($('note-move'),false);
+wireNoteDrag($('note-drag'),false);
 wireNoteDrag($('note-resize'),true);
 
 function notesOverrides(id) {

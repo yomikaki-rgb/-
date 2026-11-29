@@ -105,7 +105,7 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .stage[data-mode="track"] #scene { cursor:grab; }
 .stage[data-mode="mark"] #scene,.stage[data-mode="erase"] #scene,.stage[data-mode="note"] #scene { cursor:crosshair; }
 .note-layer { pointer-events:none; overflow:hidden; }
-#reading-line { position:absolute; pointer-events:none; border-radius:3px; background:#ffc34757; outline:1px solid #cc890733; }
+#reading-line { position:absolute; pointer-events:none; border-radius:3px; background:var(--read-color,#c79d00); opacity:.34; }
 .stage[data-mode="read"] #scene { cursor:pointer; }
 .stage[data-mode="read"] .note-icon { pointer-events:none; }
 .note-icon { position:absolute; padding:0; border:0; border-radius:.15em; background:#ffffffeb; text-align:start; line-height:1.25; white-space:pre-wrap; overflow-wrap:anywhere; pointer-events:auto; touch-action:none; }
@@ -120,7 +120,7 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .note-editor textarea { display:block; padding:0; border:0; border-radius:0; background:transparent; line-height:1.25; overflow-wrap:anywhere; resize:none; outline:none; transform-origin:top left; pointer-events:auto; user-select:text; -webkit-user-select:text; -webkit-touch-callout:default; }
 .note-editor textarea { scrollbar-width:none; }
 .note-editor textarea::-webkit-scrollbar { display:none; }
-.note-resize { position:absolute; right:-15px; top:0; display:grid; place-items:center; width:30px; height:32px; border:0; padding:0; background:none; pointer-events:auto; touch-action:none; cursor:ew-resize; }
+.note-resize { position:absolute; z-index:2; right:-15px; top:0; display:grid; place-items:center; width:30px; height:32px; border:0; padding:0; background:none; pointer-events:auto; touch-action:none; cursor:ew-resize; }
 .note-resize::before { content:""; width:6px; height:18px; border:1px solid white; border-radius:4px; background:var(--accent); }
 .note-box[data-vertical] .note-resize { right:0; top:auto; bottom:-16px; cursor:ns-resize; }
 .note-box[data-vertical] .note-resize::before { width:18px; height:6px; }
@@ -128,8 +128,10 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .note-tools .button { padding-inline:5px; white-space:nowrap; }
 .note-tools input[type="range"] { width:clamp(30px,14vw,92px); flex:0 1 auto; }
 .note-tools input[type="color"] { width:30px; height:32px; padding:2px; border:1px solid #9bb8b5; border-radius:5px; background:white; }
-#note-move { touch-action:none; cursor:grab; }
-#note-move:active { cursor:grabbing; }
+.note-drag { position:absolute; z-index:1; top:-10px; left:0; width:100%; height:14px; border:0; padding:0; background:transparent; pointer-events:auto; touch-action:none; cursor:grab; }
+.note-drag::before { content:""; position:absolute; width:min(42px,100%); height:4px; left:50%; top:5px; transform:translateX(-50%); border-radius:4px; background:var(--accent); }
+.note-box[data-move-surface] .note-drag { height:calc(100% + 10px); }
+.note-drag:active { cursor:grabbing; }
 .tracker-visibility { margin-inline-start:auto; white-space:nowrap; padding-inline:5px; }
 .line-bookmark { position:absolute; z-index:1; pointer-events:none; transform:translate(-50%,-100%); }
 .line-bookmark img { display:block; border:1px solid #76a79e; border-radius:6px; box-shadow:0 1px 4px #17323444; }
@@ -161,6 +163,9 @@ input[type="range"] { accent-color:var(--accent); height:44px; min-width:0; widt
 #read-open { border-color:var(--line); }
 .read-speed,.read-options { display:flex; align-items:center; gap:6px; }
 .read-options { flex-wrap:wrap; }
+.read-colors { display:flex; align-items:center; gap:5px; margin-block:3px; font-size:.83rem; }
+.read-colors .palette { flex:1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; }
+.read-colors .swatch { width:100%; height:34px; }
 #read-status { margin:6px 0 0; font-size:.85rem; color:var(--muted); }
 .read-progress { display:flex; align-items:center; gap:8px; margin-top:5px; }
 .read-progress progress { flex:1; min-width:0; height:12px; accent-color:var(--accent); }

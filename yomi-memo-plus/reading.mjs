@@ -92,6 +92,7 @@ export class ReadAloud {
     if (!this.session) return;
     this.session=null;
     clearTimeout(this.timer);
+    this.phrase=null;
     this.engine.cancel();
     this.onChange(null);
   }
@@ -114,17 +115,37 @@ export class ReadAloud {
       this.stop();
       this.onChange(null,'音声を再生できませんでした。');
     };
-    phrase.onstart=()=>{ if (current()) clearTimeout(this.timer); };
-    phrase.onboundary=event=>{
-      const pos=segment.positions[event.charIndex];
-      if (current() && pos) this.onChange(pos.line);
-    };
-    phrase.onend=()=>{
+    const advance=()=>{
       if (!current()) return;
       clearTimeout(this.timer);
+      this.phrase=null;
       session.index++;
-      this.next();
+      // Let the browser finish updating its speech queue after the end event.
+      this.timer=setTimeout(()=>this.next(),40);
     };
+    let started=false, idleChecks=0;
+    const checkPlayback=()=>{
+      if (!current()) return;
+      const idle=this.engine.speaking===false && this.engine.pending===false && !this.engine.paused;
+      idleChecks=idle ? idleChecks+1 : 0;
+      if (idleChecks===2) advance();
+      else this.timer=setTimeout(checkPlayback,350);
+    };
+    const startedPlaying=()=>{
+      if (!current() || started) return;
+      started=true;
+      clearTimeout(this.timer);
+      this.timer=setTimeout(checkPlayback,350);
+    };
+    phrase.onstart=startedPlaying;
+    phrase.onboundary=event=>{
+      const pos=segment.positions[event.charIndex];
+      if (current()) {
+        startedPlaying();
+        if (pos) this.onChange(pos.line);
+      }
+    };
+    phrase.onend=advance;
     phrase.onerror=failed;
     this.onChange(segment.line);
     this.timer=setTimeout(failed,9000);
