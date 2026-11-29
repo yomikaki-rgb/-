@@ -46,9 +46,13 @@ const afterNoteCaret=document.createTextNode('');
 const noteCaretAnchor=document.createElement('span');
 noteCaretLayout.append(beforeNoteCaret,noteCaretAnchor,afterNoteCaret);
 const noteDirectionKey='yomimemo-plus/note-direction';
+const noteColorKey='yomimemo-plus/note-color';
 let preferredNoteDirection='horizontal';
-try { preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey)); }
-catch (_error) { /* Use the default direction. */ }
+let preferredNoteColor=noteColor();
+try {
+  preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey));
+  preferredNoteColor=noteColor(localStorage.getItem(noteColorKey));
+} catch (_error) { /* Use the default note preferences. */ }
 let lasso=null;
 let highlightedNote=null, highlightTimer;
 let notesSnapshot=null, notesRequest=0;
@@ -892,7 +896,7 @@ function openNote(id,at,page=view?.page) {
   $('note-text').readOnly=Boolean(existing);
   $('note-box').toggleAttribute('data-move-surface',Boolean(existing));
   $('note-size').value=draft.size;
-  $('note-color').value=noteColor(existing?.color);
+  $('note-color').value=existing ? noteColor(existing.color) : preferredNoteColor;
   $('note-delete').hidden=!existing;
   setNoteEditing(true);
   refreshNoteDirection();
@@ -957,7 +961,16 @@ for (const event of ['pointerup','pointercancel']) document.addEventListener(eve
   noteDraft.sizeDrag=null;
   refreshNoteStyle();
 });
-$('note-color').oninput=()=>refreshNoteStyle();
+$('note-color').oninput=$('note-color').onchange=event=>{
+  if (!noteDraft) return;
+  const color=noteColor(event.target.value);
+  if (color!==preferredNoteColor) {
+    preferredNoteColor=color;
+    try { localStorage.setItem(noteColorKey,color); }
+    catch (_error) { /* Keep the preference for this session. */ }
+  }
+  refreshNoteStyle();
+};
 function enableNoteText() {
   $('note-text').readOnly=false;
   $('note-box').removeAttribute('data-move-surface');
