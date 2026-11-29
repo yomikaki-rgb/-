@@ -10,7 +10,7 @@ import { wireSettingsCard } from './settings-card.mjs';
 import { VerticalPages } from './vertical-pages.mjs';
 import { noteRows, paintPrintNotes, saveTextNotes } from './note-export.mjs';
 import { moveNote, noteColor, noteDirection, noteInlineSize, noteLength, notePixels,
-  noteSheetOffset, noteSize, resizeNoteLength } from './note-style.mjs';
+  noteSheetOffset, noteSize, resizeNoteLength, sizeNoteText } from './note-style.mjs';
 import { insideLasso, lassoItems, lassoShift, shiftedLassoItems } from './lasso.mjs';
 import { wireReading } from './reading-ui.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
@@ -20,8 +20,10 @@ const all = selector => [...document.querySelectorAll(selector)];
 const uid = () => crypto.randomUUID?.() || [...crypto.getRandomValues(new Uint32Array(4))].map(n=>n.toString(16)).join('-');
 const copy = value => structuredClone(value);
 const trackerColors = [['青緑','#49c7b7'],['黄色','#ffdf45'],['水色','#57bbf4'],['ピンク','#f585ad'],['緑','#83cf80'],['グレー','#52656a']];
-const markerColors = [['黄色','#fbd323'],['ピンク','#f16d9d'],['水色','#42acf0'],['緑','#65c762']];
-const penColors = [['黒','#20232a'],['青','#1759a8'],['赤','#bd263d'],['緑','#19755b']];
+const markerColors = [['黄色','#fbd323'],['ピンク','#f16d9d'],['水色','#42acf0'],['緑','#65c762'],
+  ['オレンジ','#ffa341'],['紫','#b392f4'],['青','#8296f7'],['ミント','#55d7ba']];
+const penColors = [['黒','#20232a'],['青','#1759a8'],['赤','#bd263d'],['緑','#19755b'],
+  ['紫','#6940a2'],['オレンジ','#a54c16'],['ピンク','#a6336a'],['灰色','#525b61']];
 const inkStyles = {
   marker:{color:markerColors[0][1],width:13,min:5,max:30,step:1},
   pen:{color:penColors[0][1],width:2.5,min:1,max:9,step:.5}
@@ -308,33 +310,67 @@ function showNotes(cam,state,stackRows) {
     seen.add(note.id);
     let button=noteNodes.get(note.id);
     if (!button) {
-      button=document.createElement('button');
+      button=document.createElement('div');
       button.className='note-icon';
+      button.setAttribute('role','button');
       button.append(document.createElement('span'));
       button.dataset.id=note.id;
       button.dataset.page=row.number;
       button.onclick=event=>{ if (event.detail===0 && (mode==='track'||mode==='note')) openNote(note.id,undefined,row.number); };
+      button.onkeydown=event=>{
+        if (event.key!=='Enter' && event.key!==' ') return;
+        event.preventDefault();
+        button.click();
+      };
       $('note-layer').append(button);
       noteNodes.set(note.id,button);
     }
     const point=onScreen(note.at,state.view.rotation,row.cam);
     const pixels=notePixels(note.size,row.cam);
-    if (button.textContent!==note.text) button.firstElementChild.textContent=note.text;
+    if (button.firstElementChild.textContent!==note.text) {
+      button.firstElementChild.textContent=note.text;
+      button.setAttribute('aria-label',note.text);
+    }
     button.style.left=point[0]+'px';
     button.style.top=point[1]+'px';
     const vertical=noteDirection(note.direction)==='vertical';
-    const font=vertical ? Math.max(16,pixels) : pixels;
-    const scale=pixels/font;
-    button.style.fontSize=font+'px';
+    button.style.fontSize=pixels+'px';
     button.style.color=noteColor(note.color);
-    button.style.setProperty('--note-scale',scale);
     button.toggleAttribute('data-vertical',vertical);
     const axis=vertical ? 1 : 0;
     const edge=vertical ? row.cam.y+row.cam.h : row.cam.x+row.cam.w;
     const length=noteInlineSize(note.length,pixels,edge-point[axis],Math.min(row.cam.w,row.cam.h),renderer.size[axis]);
-    button.style.setProperty('--note-length',length/scale+'px');
+    button.style.setProperty('--note-length',length+'px');
     const beyondSide=vertical ? point[0]<0 : point[0]>renderer.size[0];
     button.hidden=noteDraft?.existing?.id===note.id || beyondSide || point[1]>renderer.size[1];
+    if (!button.hidden) {
+      if (vertical) {
+        let text=button.querySelector('textarea');
+        if (!text) {
+          text=document.createElement('textarea');
+          text.className='note-text-layout';
+          text.rows=1;
+          text.readOnly=true;
+          text.tabIndex=-1;
+          text.setAttribute('aria-hidden','true');
+          button.append(text);
+        }
+        const inlineSize=Math.min(length,Math.max(pixels*1.25,renderer.size[1]-16));
+        const maxBlock=Math.max(pixels*1.25,renderer.size[0]-18);
+        const layout=[pixels,inlineSize,maxBlock].join('/');
+        if (!button.style.width || text.value!==note.text || text.dataset.layout!==layout) {
+          text.value=note.text;
+          const blockSize=sizeNoteText(text,true,pixels,inlineSize,maxBlock);
+          text.scrollLeft=0;
+          button.style.width=blockSize+'px';
+          button.style.height=inlineSize+'px';
+          text.dataset.layout=layout;
+        }
+      } else {
+        button.style.width='';
+        button.style.height='';
+      }
+    }
     button.tabIndex=['mark','erase','lasso'].includes(state.mode) ? -1 : 0;
     button.classList.toggle('is-target',note.id===highlightedNote);
     if (note.id===highlightedNote && !button.hidden && !highlightTimer) {
@@ -741,7 +777,9 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   const input=$('note-text'), box=$('note-box'), toolbar=$('note-tools');
   const gap=toolbar.offsetHeight+6;
   const lineHeight=pixels*1.25;
-  const visibleHeight=Math.max(lineHeight,visibleBottom-visibleTop-gap-16);
+  const clipped=visibleTop>1 || visibleBottom<stage.height-1;
+  const heightForText=vertical && !clipped ? stage.height : visibleBottom-visibleTop-gap;
+  const visibleHeight=Math.max(lineHeight,heightForText-16);
   const visibleWidth=Math.max(lineHeight,stage.width-18);
   const extent=vertical ? stage.height : stage.width;
   const remaining=vertical ? cam.y+cam.h-y : cam.x+cam.w-anchorX;
@@ -751,19 +789,9 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   noteDraft.displayLength=inlineSize;
   noteDraft.resizeLimit=resizeLimit;
   box.toggleAttribute('data-vertical',vertical);
-  // Keep the logical input font at least 16px to avoid Safari's focus zoom.
-  const font=Math.max(16,pixels), scale=pixels/font;
   const scroll=vertical ? input.scrollLeft : input.scrollTop;
-  const inlineDimension=vertical ? 'height' : 'width';
-  const blockDimension=vertical ? 'width' : 'height';
-  input.style.fontSize=font+'px';
   input.style.color=$('note-color').value;
-  input.style[inlineDimension]=inlineSize/scale+'px';
-  input.style.transform=scale<1 ? 'scale('+scale+')' : '';
-  input.style[blockDimension]=lineHeight/scale+'px';
-  const measured=(vertical ? input.scrollWidth : input.scrollHeight)*scale;
-  const blockSize=clamp(measured,lineHeight,vertical ? visibleWidth : visibleHeight);
-  input.style[blockDimension]=blockSize/scale+'px';
+  const blockSize=sizeNoteText(input,vertical,pixels,inlineSize,vertical ? visibleWidth : visibleHeight);
   if (vertical) input.scrollLeft=scroll;
   else input.scrollTop=scroll;
   const width=vertical ? blockSize : inlineSize;
@@ -772,7 +800,6 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   $('note-size').setAttribute('aria-valuetext',Math.round(pixels)+'ピクセル');
   const grip=vertical ? 9 : 0;
   const placeAbove=y-gap>=visibleTop+4 || y+height+grip+gap>visibleBottom-4;
-  const clipped=visibleTop>1 || visibleBottom<stage.height-1;
   const offset=noteDrag?.offset || noteDraft.dragOffset || (clipped
     ? noteSheetOffset(x,y,width+(vertical ? 0 : 9),height+grip,stage.width,
       visibleTop+(placeAbove ? gap : 0),visibleBottom-(placeAbove ? 0 : gap))

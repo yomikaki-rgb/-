@@ -3,6 +3,7 @@ import { createOcrWorker, pageRaster, recognizePage } from './ocr.mjs';
 import { onScreen } from './geometry.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
 import { exportReading, readingFilename } from './reading-export.mjs';
+import { icon } from './icons.mjs';
 
 const highlightColors=[['青緑','#009eb6'],['黄色','#c79d00'],['オレンジ','#d77916'],['赤','#cf4545'],
   ['ピンク','#cc4b91'],['紫','#8852bd'],['青','#387cce'],['水色','#35a8cf'],['緑','#31965f'],['灰色','#72828e']];
@@ -24,6 +25,8 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
     update();
     redraw();
   });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) reader.markInterruption(); });
+  window.addEventListener('pageshow',event=>{ if (event.persisted) reader.markInterruption(); });
 
   for (const value of [.5,.65,.8,.9,1,1.1,1.25,1.5,1.75,2]) {
     speed.add(new Option(value+'倍',value,false,value===1));
@@ -64,6 +67,11 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
     const ready=Array.isArray(current?.lines);
     play.textContent=playing===null ? '先頭から' : '停止';
     openLabel.textContent=playing===null ? '読み上げ' : '停止';
+    const symbol=playing===null ? 'play' : 'stop';
+    if (open.dataset.icon!==symbol) {
+      open.dataset.icon=symbol;
+      open.firstElementChild.outerHTML=icon(symbol);
+    }
     play.disabled=!hasLines || Boolean(job) || !window.speechSynthesis;
     $('read-edit').hidden=!ready;
     $('read-edit').disabled=editing || Boolean(job);

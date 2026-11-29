@@ -118,11 +118,8 @@ export class PageRail {
     label.textContent = page + 'ページ';
     const mark = document.createElement('span');
     mark.className = 'rail-bookmark';
-    const markerIcon = document.createElement('img');
-    markerIcon.src = './app-icon.png';
-    markerIcon.alt = '';
-    markerIcon.width = markerIcon.height = 18;
-    mark.append(markerIcon);
+    mark.setAttribute('aria-hidden','true');
+    mark.innerHTML = icon('bookmark');
     const note = document.createElement('span');
     note.className = 'rail-note';
     note.setAttribute('aria-hidden','true');

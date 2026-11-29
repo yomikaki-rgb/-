@@ -78,25 +78,41 @@ export class ReadAloud {
     this.utterance=utterance;
     this.onChange=onChange;
     this.session=null;
+    this.lastUsed=0;
+    this.needsReset=false;
   }
   begin(lines,index,rate,width,height) {
-    const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
+    const active=Boolean(this.session);
+    const stale=this.needsReset || (this.lastUsed && Date.now()-this.lastUsed>=30_000) ||
+      this.engine?.speaking || this.engine?.pending || this.engine?.paused;
     this.stop();
+    if (!active && stale) this.resetEngine();
+    this.needsReset=false;
+    this.lastUsed=Date.now();
+    const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
     if (!voices.length) return false;
     const phrases=kikuSpeech(toKikuBlocks(lines,width,height),false,index,false);
     this.session={phrases,index:0,rate,voices};
     this.next();
     return true;
   }
+  markInterruption() {
+    this.needsReset=true;
+  }
+  resetEngine() {
+    this.engine?.cancel();
+    if (this.engine?.paused) this.engine.resume?.();
+  }
   stop() {
     if (!this.session) return;
     this.session=null;
     clearTimeout(this.timer);
     this.phrase=null;
-    this.engine.cancel();
+    this.lastUsed=Date.now();
+    this.resetEngine();
     this.onChange(null);
   }
-  next() {
+  next(retried=false) {
     const session=this.session;
     const segment=session?.phrases[session.index];
     if (!segment) { this.stop(); return; }
@@ -115,6 +131,16 @@ export class ReadAloud {
       this.stop();
       this.onChange(null,'音声を再生できませんでした。');
     };
+    const recover=()=>{
+      if (!current()) return;
+      if (retried) { failed(); return; }
+      clearTimeout(this.timer);
+      this.phrase=null;
+      this.resetEngine();
+      const voices=this.engine.getVoices().filter(option=>option.localService===true);
+      if (voices.length) session.voices=voices;
+      this.timer=setTimeout(()=>this.next(true),150);
+    };
     const advance=()=>{
       if (!current()) return;
       clearTimeout(this.timer);
@@ -123,18 +149,25 @@ export class ReadAloud {
       // Let the browser finish updating its speech queue after the end event.
       this.timer=setTimeout(()=>this.next(),40);
     };
-    let started=false, idleChecks=0;
+    let started=false, idleChecks=0, lastBoundary=-1, deadline=0;
+    function progressAt(index) {
+      const remaining=text.slice(index);
+      const units=lang==='ja' ? remaining.length/3 : Math.max(remaining.length/11,remaining.trim().split(/\s+/).length/2);
+      deadline=Date.now()+Math.max(4500,5500+1000*units/session.rate);
+    }
     const checkPlayback=()=>{
       if (!current()) return;
       const idle=this.engine.speaking===false && this.engine.pending===false && !this.engine.paused;
       idleChecks=idle ? idleChecks+1 : 0;
       if (idleChecks===2) advance();
+      else if (Date.now()>deadline) recover();
       else this.timer=setTimeout(checkPlayback,350);
     };
     const startedPlaying=()=>{
       if (!current() || started) return;
       started=true;
       clearTimeout(this.timer);
+      progressAt(0);
       this.timer=setTimeout(checkPlayback,350);
     };
     phrase.onstart=startedPlaying;
@@ -142,13 +175,20 @@ export class ReadAloud {
       const pos=segment.positions[event.charIndex];
       if (current()) {
         startedPlaying();
+        if (Number.isInteger(event.charIndex) && event.charIndex>lastBoundary && event.charIndex<text.length) {
+          lastBoundary=event.charIndex;
+          progressAt(lastBoundary);
+        }
         if (pos) this.onChange(pos.line);
       }
     };
     phrase.onend=advance;
-    phrase.onerror=failed;
+    phrase.onerror=event=>{
+      if (['canceled','interrupted','audio-busy','synthesis-failed','synthesis-unavailable'].includes(event?.error)) recover();
+      else failed();
+    };
     this.onChange(segment.line);
-    this.timer=setTimeout(failed,9000);
-    try { this.engine.speak(phrase); } catch (_error) { failed(); }
+    this.timer=setTimeout(recover,retried ? 6000 : 3500);
+    try { this.engine.speak(phrase); } catch (_error) { recover(); }
   }
 }

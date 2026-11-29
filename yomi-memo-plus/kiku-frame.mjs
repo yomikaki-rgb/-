@@ -1,5 +1,6 @@
 const dialog=document.getElementById('kiku-dialog');
 const frame=document.getElementById('kiku-frame');
+const header=document.getElementById('kiku-header');
 const fallback=document.getElementById('kiku-fallback');
 let active=null;
 
@@ -30,14 +31,18 @@ frame.onload=()=>{
   clearTimeout(active.timeout);
   if (active.mode==='camera') workflow.camera(finish);
   else if (active.mode==='crop') workflow.crop(active.payload,finish);
-  else workflow.edit(active.payload,finish);
+  else {
+    workflow.edit(active.payload,finish);
+    header.hidden=true;
+  }
 };
 
 export function kikuWorkflow(mode,payload) {
   if (active) return Promise.resolve(null);
   return new Promise(resolve=>{
     active={mode,payload,resolve,timeout:setTimeout(()=>finish('unavailable'),15_000)};
-    const labels={camera:'撮影',crop:'写真の補正',edit:'文字・読み順'};
+    const labels={camera:'撮影',crop:'写真の補正',edit:'読み順・読み方'};
+    header.hidden=false;
     document.getElementById('kiku-title').textContent=labels[mode];
     frame.title=labels[mode];
     fallback.hidden=mode!=='camera';

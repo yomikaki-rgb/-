@@ -83,12 +83,12 @@
       <div id="note-sheet" class="note-sheet">
         <canvas id="scene" aria-hidden="true"></canvas>
         <div id="reading-line" aria-hidden="true" hidden></div>
-        <div id="line-bookmark" class="line-bookmark" aria-hidden="true" hidden><img src="./app-icon.png" alt="" width="24" height="24"></div>
+        <div id="line-bookmark" class="line-bookmark" data-icon="bookmark" aria-hidden="true" hidden></div>
         <div id="note-layer" class="note-layer"></div>
       </div>
       <form id="note-editor" class="note-editor" aria-label="ページ上のメモ" hidden>
         <div id="note-box" class="note-box">
-          <textarea id="note-text" aria-label="メモの内容" maxlength="4000" rows="1"></textarea>
+          <textarea id="note-text" class="note-text-layout" aria-label="メモの内容" maxlength="4000" rows="1"></textarea>
           <button type="button" id="note-drag" class="note-drag" aria-label="メモの枠を移動"></button>
           <button type="button" id="note-resize" class="note-resize" aria-label="メモの幅を調整"></button>
         </div>
@@ -193,7 +193,7 @@
       <div class="bookmark-actions" aria-label="書き出し・しおり" role="group">
         <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>書き出し</button>
         <details id="bookmark-menu" class="action-menu bookmark-menu">
-          <summary class="button" id="bookmark-toggle"><img class="app-icon" src="./app-icon.png" alt="" width="22" height="22">しおり</summary>
+          <summary class="button" id="bookmark-toggle" data-icon="bookmark">しおり</summary>
           <div class="action-popover" role="group" aria-label="しおりの操作">
             <button class="button" id="set-bookmark"><span id="set-bookmark-label">しおりをつける</span></button>
             <button class="button" id="goto-bookmark" disabled><span>しおりへもどる</span><small id="bookmark-info" hidden></small></button>
@@ -241,7 +241,7 @@
     </form>
   </dialog>
   <dialog id="kiku-dialog" aria-labelledby="kiku-title">
-    <div class="panel-head">
+    <div class="panel-head" id="kiku-header">
       <h2 id="kiku-title">撮影</h2>
       <small id="kiku-model-info" hidden>文字認識の初回は約170 MB</small>
       <button type="button" class="button" id="kiku-fallback" hidden>写真を選ぶ</button>
