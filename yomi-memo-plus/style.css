@@ -70,6 +70,10 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .tools,.reader-foot { display:flex; align-items:center; padding:4px 10px; gap:8px; background:white; }
 .reader { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .head-actions,.modes,.tool-actions { display:flex; align-items:center; gap:3px; }
+.note-controls { display:flex; align-items:stretch; background:var(--wash); border-radius:8px; }
+.note-controls > #note-mode { border-start-end-radius:0; border-end-end-radius:0; }
+.note-controls > #notes-open { padding-inline:0; background:var(--wash); border-inline-start:1px solid var(--line); border-start-start-radius:0; border-end-start-radius:0; }
+.note-controls > #notes-open svg { width:16px; height:16px; }
 .tools { flex-wrap:wrap; justify-content:flex-start; border-bottom:1px solid var(--line); }
 .tool-actions { justify-content:flex-end; }
 .head-actions { margin-left:auto; }
@@ -145,10 +149,9 @@ input[type="range"] { accent-color:var(--accent); height:44px; min-width:0; widt
 .action-menu { position:relative; }
 .action-menu > summary { cursor:pointer; list-style:none; }
 .action-menu > summary::-webkit-details-marker { display:none; }
-#bookmark-toggle[data-bookmarked],#note-toggle[data-active] { background:var(--active); }
+#bookmark-toggle[data-bookmarked] { background:var(--active); }
 .action-popover { position:absolute; z-index:5; display:grid; gap:2px; width:max-content; min-width:154px; padding:5px; background:#fff; border:1px solid var(--line); border-radius:9px; box-shadow:0 3px 16px #19323524; }
 .bookmark-menu .action-popover { bottom:calc(100% + 4px); right:0; }
-.note-menu .action-popover { top:calc(100% + 4px); right:0; }
 .action-menu:not([open]) .action-popover { display:none; }
 .action-popover .button { justify-content:flex-start; padding-inline:10px; }
 #goto-bookmark { justify-content:space-between; gap:8px; line-height:1.2; }
@@ -165,8 +168,6 @@ input[type="range"] { accent-color:var(--accent); height:44px; min-width:0; widt
 .save-field { display:grid; gap:5px; margin-block:10px; }
 .save-field input,.save-field select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink); font:inherit; }
 .save-scope { display:flex; gap:6px; align-items:center; }
-.save-content { display:flex; flex-wrap:wrap; gap:8px 12px; border:1px solid var(--line); border-radius:6px; margin:0 0 10px; padding:4px 8px; min-width:0; }
-.save-content label { display:inline-flex; align-items:center; gap:4px; min-height:32px; font-size:.9rem; }
 .save-hint { margin:8px 0 0; font-size:.82rem; color:var(--muted); }
 #save-reading-dialog .dialog-actions { justify-content:flex-end; }
 #save-reading-download { text-decoration:none; }
@@ -249,8 +250,7 @@ dialog p { white-space:pre-line; line-height:1.6; overflow-wrap:anywhere; }
   .modes { width:100%; }
   .mode { flex:1 0 auto; flex-direction:column; gap:2px; min-width:0; padding-inline:2px; padding-block:4px; font-size:clamp(.72rem,3.2vw,.875rem); }
   .mode svg { width:19px; height:19px; }
-  .note-menu { flex:1 0 auto; }
-  .note-menu > summary { width:100%; }
+  .note-controls { flex:1 0 auto; }
   .pages { gap:2px; }
   .reader-foot .button { padding-inline:5px; }
   .reader-nav { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 4px; }

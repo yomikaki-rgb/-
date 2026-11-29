@@ -10,7 +10,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   const speed=$('read-speed'), highlight=$('reading-line');
   const saveDialog=$('save-reading-dialog'), saveStatus=$('save-reading-status');
   const saveLink=$('save-reading-download');
-  const saveFormat=$('save-reading-format'), saveContent=$('save-reading-content');
+  const saveFormat=$('save-reading-format');
   const readProgress=$('read-progress'), readProgressBar=$('read-progress-bar'), readPercent=$('read-percent');
   let saveJob=null;
   let current=null, selected=0, playing=null, editing=false, job=null, message='', progress=0;
@@ -192,7 +192,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     saveStatus.hidden=!text;
   }
   function setSaving(busy) {
-    for (const id of ['save-reading-name','save-reading-format','save-reading-current','save-reading-go','save-reading-content']) {
+    for (const id of ['save-reading-name','save-reading-format','save-reading-current','save-reading-go']) {
       $(id).disabled=busy;
     }
     $('save-reading-close').textContent=busy ? '中止' : '閉じる';
@@ -206,15 +206,12 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
     $('save-reading-name').readOnly=false;
     $('save-reading-format').disabled=false;
     $('save-reading-current').disabled=false;
-    saveContent.disabled=false;
   }
   $('save-reading-open').onclick=()=>{
     if (!current || job || editing) return;
     clearDownload();
     $('save-reading-name').value=readingFilename(bookTitle()) || '読み取った資料';
-    saveFormat.value='pdf';
-    saveContent.hidden=false;
-    $('save-reading-both').checked=true;
+    saveFormat.value='both';
     $('save-reading-current').checked=false;
     $('save-reading-scope').hidden=current.source.count<2;
     saveMessage('');
@@ -231,13 +228,13 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
   saveDialog.addEventListener('close',()=>{
     if (!saveDialog.open) clearDownload();
   });
-  saveFormat.onchange=()=>{ saveContent.hidden=saveFormat.value!=='pdf'; };
   $('save-reading-form').onsubmit=async event=>{
     event.preventDefault();
     if (!current || saveJob) return;
     const {source,id,page}=current;
-    const format=saveFormat.value;
-    const include=saveContent.querySelector('input:checked').value;
+    const choice=saveFormat.value;
+    const format=choice==='txt' ? 'txt' : 'pdf';
+    const include=format==='pdf' ? choice : undefined;
     const title=readingFilename($('save-reading-name').value);
     if (!title) { $('save-reading-name').focus(); return; }
     const number=$('save-reading-current').checked ? page : undefined;
@@ -265,7 +262,6 @@ export function wireReading({pickedMode,leaveMode,readSaved,readMarks,saveLines,
       $('save-reading-name').readOnly=ready;
       $('save-reading-format').disabled=ready;
       $('save-reading-current').disabled=ready;
-      saveContent.disabled=ready;
     }
   };
 

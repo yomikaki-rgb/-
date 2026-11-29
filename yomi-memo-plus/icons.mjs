@@ -5,6 +5,7 @@ const paths = {
   shelf:'<path d="M4 4h4v15H4zM10 4h4v15h-4zM16 5l3.5-1 4 14-3.5 1zM2 21h20"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
   left:'<path d="m15 5-7 7 7 7"/>', right:'<path d="m9 5 7 7-7 7"/>',
+  down:'<path d="m5 9 7 7 7-7"/>',
   track:'<path d="M3 7h18M3 17h18"/><rect x="2" y="9.5" width="20" height="5" rx="1"/>',
   mark:'<path d="m8 16-4-4L15 2l5 5L10 17zm0 0-5 4h8l2-2M3 22h14"/>',
   erase:'<path d="m4 11 8-8a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-8 8H9l-5-5a3 3 0 0 1 0-4zm4-4 9 9m-4 4h9"/>',

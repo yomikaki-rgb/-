@@ -46,13 +46,10 @@
         <button class="button mode" id="track" data-mode="track" data-icon="track" aria-pressed="true" aria-controls="settings" aria-expanded="false">トラッカー</button>
         <button class="button mode" id="write" data-mode="mark" data-icon="mark" aria-pressed="false" aria-controls="ink-panel" aria-expanded="false">書く</button>
         <button class="button mode" data-mode="erase" data-icon="erase" aria-pressed="false">消しゴム</button>
-        <details id="note-menu" class="action-menu note-menu">
-          <summary class="button mode" id="note-toggle" data-icon="note">メモ</summary>
-          <div class="action-popover" role="group" aria-label="メモの操作">
-            <button class="button" id="note-mode" aria-pressed="false">メモをかく</button>
-            <button class="button" id="notes-open" aria-haspopup="dialog">メモ一覧</button>
-          </div>
-        </details>
+        <div class="note-controls" role="group" aria-label="メモの操作">
+          <button class="button mode" id="note-mode" data-mode="note" data-icon="note" aria-pressed="false">メモ</button>
+          <button class="button" id="notes-open" data-icon="down" aria-label="メモ一覧" title="メモ一覧" aria-haspopup="dialog"></button>
+        </div>
         <button class="button mode" data-mode="lasso" data-icon="lasso" aria-pressed="false">投げ縄</button>
       </div>
       <div class="tool-actions">
@@ -217,18 +214,14 @@
     <form id="save-reading-form">
       <h2 id="save-reading-title">書き出し</h2>
       <label class="save-field">ファイル名<input type="text" id="save-reading-name" maxlength="120" autocomplete="off" required></label>
-      <label class="save-field">保存形式
+      <label class="save-field">書き出す内容
         <select id="save-reading-format">
-          <option value="pdf">PDF</option>
-          <option value="txt">本文のみ（.txt）</option>
+          <option value="both" selected>PDF（書き込みとOCR）</option>
+          <option value="marks">PDF（書き込みだけ）</option>
+          <option value="ocr">PDF（OCRだけ）</option>
+          <option value="txt">テキスト（本文だけ）</option>
         </select>
       </label>
-      <fieldset id="save-reading-content" class="save-content">
-        <legend>PDFに含める内容</legend>
-        <label><input type="radio" name="save-reading-include" value="marks">書き込みだけ</label>
-        <label><input type="radio" name="save-reading-include" value="ocr">OCRだけ</label>
-        <label><input type="radio" name="save-reading-include" id="save-reading-both" value="both" checked>両方</label>
-      </fieldset>
       <label class="save-scope" id="save-reading-scope"><input type="checkbox" id="save-reading-current">現在のページだけ</label>
       <p class="save-hint">本棚には自動保存されます。</p>
       <p id="save-reading-status" role="status" hidden></p>

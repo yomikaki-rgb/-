@@ -258,8 +258,6 @@ function refreshPageControls() {
 function refreshTools() {
   $('stage').dataset.mode=mode;
   for (const button of all('[data-mode].mode')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
-  $('note-toggle').toggleAttribute('data-active',mode==='note');
-  $('note-mode').setAttribute('aria-pressed',String(mode==='note'));
   $('undo').disabled=!undo.length || loading || historyBusy;
   $('redo').disabled=!redo.length || loading || historyBusy;
   refreshInk();
@@ -814,8 +812,7 @@ function closeNote() {
   noteDraft=null;
   $('note-sheet').style.transform='';
   setNoteEditing(false);
-  const tool=mode==='note' ? $('note-toggle') : document.querySelector('[data-mode].mode[aria-pressed="true"]');
-  tool?.focus({preventScroll:true});
+  document.querySelector('[data-mode].mode[aria-pressed="true"]')?.focus({preventScroll:true});
   renderer.invalidate();
 }
 $('note-editor').onsubmit=event=>{
@@ -996,14 +993,7 @@ function jumpToNote(note) {
   goTo(note.page,next,note.at);
 }
 
-$('note-mode').onclick=()=>{
-  closeToolMenu($('note-menu'),true);
-  setMode('note');
-};
-$('notes-open').onclick=()=>{
-  closeToolMenu($('note-menu'),true);
-  openNotesList();
-};
+$('notes-open').onclick=openNotesList;
 $('notes-close').onclick=()=>$('notes-dialog').close();
 $('notes-dialog').addEventListener('close',()=>{
   if ($('notes-dialog').open) return;
