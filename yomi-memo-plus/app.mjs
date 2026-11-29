@@ -373,8 +373,13 @@ function showNotes(cam,state,stackRows) {
           text.value=note.text;
           const blockSize=sizeNoteText(text,true,pixels,inlineSize,maxBlock);
           text.scrollLeft=0;
+          const measure=button.firstElementChild;
+          measure.style.fontSize=text.style.fontSize;
+          measure.style.transform=text.style.transform;
+          measure.style.maxInlineSize=text.style.height;
+          const contentHeight=Math.min(inlineSize,Math.max(pixels,measure.getBoundingClientRect().height));
           button.style.width=blockSize+'px';
-          button.style.height=inlineSize+'px';
+          button.style.height=contentHeight+'px';
           text.dataset.layout=layout;
         }
       } else {

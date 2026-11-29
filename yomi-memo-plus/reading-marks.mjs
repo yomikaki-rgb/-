@@ -35,10 +35,6 @@ function paintNote(context,note,w,h) {
   context.textBaseline='middle';
   context.textAlign=vertical ? 'center' : 'left';
   const rows=wrapNote(note.text,limit,vertical ? ()=>size : char=>context.measureText(char).width);
-  const inline=Math.max(0,...rows.map(row=>row.length));
-  const extent=rows.length*lineHeight;
-  context.fillStyle='#ffffffeb';
-  context.fillRect(vertical ? x-extent : x,y,vertical ? extent : inline,vertical ? inline : extent);
   context.fillStyle=noteColor(note.color);
   if (!vertical) {
     rows.forEach(({row},i)=>context.fillText(row.join(''),x,y+(i+.5)*lineHeight));

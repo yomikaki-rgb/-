@@ -111,16 +111,17 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 #reading-line { position:absolute; pointer-events:none; border-radius:3px; background:var(--read-color,#c79d00); opacity:.34; }
 .stage[data-mode="read"] #scene { cursor:pointer; }
 .stage[data-mode="read"] .note-icon { pointer-events:none; }
-.note-icon { position:absolute; padding:0; border:0; border-radius:.15em; background:#ffffffeb; text-align:start; line-height:1.25; white-space:pre-wrap; overflow-wrap:anywhere; pointer-events:auto; touch-action:none; }
+.note-icon { position:absolute; padding:0; border:0; border-radius:.15em; background:transparent; text-align:start; line-height:1.25; white-space:pre-wrap; overflow-wrap:anywhere; pointer-events:auto; touch-action:none; }
 .note-icon > span { display:block; inline-size:max-content; max-inline-size:var(--note-length); }
-.note-icon[data-vertical] { transform:translateX(-100%); }
-.note-icon[data-vertical] > span,.note-icon:not([data-vertical]) > textarea { display:none; }
+.note-icon[data-vertical] { transform:translateX(-100%); overflow:hidden; }
+.note-icon[data-vertical] > span { position:absolute; top:0; right:0; visibility:hidden; pointer-events:none; writing-mode:vertical-rl; transform-origin:top right; }
+.note-icon:not([data-vertical]) > textarea { display:none; }
 .note-icon.is-target { outline:3px solid var(--accent); outline-offset:3px; }
 .stage[data-mode="mark"] .note-icon,.stage[data-mode="erase"] .note-icon,.stage[data-mode="lasso"] .note-icon { pointer-events:none; }
 .stage[data-mode="lasso"] #scene { cursor:crosshair; }
 .lasso-delete { position:absolute; z-index:2; right:8px; bottom:8px; border-color:var(--line); box-shadow:0 2px 9px #19323524; }
 .note-editor { position:absolute; inset:0; z-index:3; pointer-events:none; }
-.note-box { position:absolute; outline:1px dashed var(--accent); outline-offset:2px; background:#ffffffeb; }
+.note-box { position:absolute; outline:1px dashed var(--accent); outline-offset:2px; background:transparent; }
 .note-text-layout { display:block; margin:0; padding:0; border:0; border-radius:0; appearance:none; -webkit-appearance:none; background:transparent; line-height:1.25; text-align:start; color:inherit; white-space:pre-wrap; overflow-wrap:anywhere; resize:none; outline:none; transform-origin:top left; scrollbar-width:none; }
 .note-text-layout::-webkit-scrollbar { display:none; }
 .note-editor textarea { pointer-events:auto; user-select:text; -webkit-user-select:text; -webkit-touch-callout:default; }
