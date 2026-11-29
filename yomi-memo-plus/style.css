@@ -147,7 +147,14 @@ input[type="range"] { accent-color:var(--accent); height:44px; min-width:0; widt
 .read-panel { top:auto; bottom:8px; width:min(308px,calc(100% - 16px)); }
 #read-open { border-color:var(--line); }
 .read-speed,.read-options { display:flex; align-items:center; gap:6px; }
+.read-options { flex-wrap:wrap; }
 #read-status { margin:6px 0 0; font-size:.85rem; color:var(--muted); }
+.save-field { display:grid; gap:5px; margin-block:10px; }
+.save-field input,.save-field select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink); font:inherit; }
+.save-scope { display:flex; gap:6px; align-items:center; }
+#save-reading-dialog .dialog-actions { justify-content:flex-end; }
+#save-reading-download { text-decoration:none; }
+#save-reading-status { color:var(--muted); font-size:.85rem; margin:8px 0 0; }
 .read-speed select { padding:6px; border:1px solid var(--line); border-radius:6px; font:inherit; background:white; color:var(--ink); }
 .panel-head { display:flex; justify-content:space-between; align-items:center; }
 .panel-head h2 { font-size:1rem; }

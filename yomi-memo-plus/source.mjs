@@ -1,5 +1,6 @@
 import { nearbyTextSize, pageTextGeometry } from './note-style.mjs';
-import { pdfReadingLines } from './reading.mjs';
+import { ocrReadingLines, pdfReadingLines } from './reading.mjs';
+import { parseKikuAttachment } from './kiku-speech.mjs';
 
 const MiB = 1024 ** 2;
 let pdfModule;
@@ -72,6 +73,7 @@ async function openPdf(blob, askPassword) {
     throw new Error('PDFを開けませんでした。ファイルを確認してください。',{cause:error});
   }
   const textPages=new Map();
+  let storedReading;
   function getTextGeometry(number) {
     let geometry=textPages.get(number);
     if (!geometry) {
@@ -85,6 +87,17 @@ async function openPdf(blob, askPassword) {
   }
   return {
     count:backend.numPages,
+    async readingContent(number) {
+      storedReading ??= backend.getAttachments().then(attachments=>{
+        const bytes=attachments?.['pitatto-reader-session.json']?.content;
+        return bytes ? parseKikuAttachment(bytes,backend.numPages) : null;
+      }).catch(()=>null);
+      const data=(await storedReading)?.[number-1];
+      if (!data) return undefined;
+      const {width,height,lines,ignoredLines=[]}=data;
+      return {width,height,recognized:data.status==='ready',lines:ocrReadingLines(lines,width,height),
+        ignoredLines:ocrReadingLines(ignoredLines,width,height)};
+    },
     async noteSizeAt(number,at) {
       const text=await getTextGeometry(number);
       return text ? nearbyTextSize(text,at) : undefined;

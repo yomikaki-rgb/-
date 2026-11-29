@@ -33,21 +33,25 @@ export async function pageRaster(source,number,signal) {
   }
 }
 
-export async function recognizePage(source,number,signal,onProgress) {
+export function createOcrWorker() {
   if (!('Worker' in window) || !('OffscreenCanvas' in window)) {
     throw new Error('このブラウザは文字認識に対応していません。');
   }
+  return new Worker(new URL('./ocr-worker.js',import.meta.url),{name:'yomimemo-ocr'});
+}
+
+export async function recognizePage(worker,source,number,signal,onProgress) {
   const {canvas,context}=await pageRaster(source,number,signal);
   let image;
   try { image=context.getImageData(0,0,canvas.width,canvas.height); }
   finally { canvas.width=canvas.height=1; }
+  signal.throwIfAborted();
   const {width,height}=image;
   return new Promise((resolve,reject)=>{
-    const worker=new Worker(new URL('./ocr-worker.js',import.meta.url),{name:'yomimemo-ocr'});
     let timeout;
     const finish=(error,lines)=>{
       clearTimeout(timeout);
-      worker.terminate();
+      worker.onmessage=worker.onerror=null;
       signal.removeEventListener('abort',abort);
       if (error) reject(error);
       else resolve(lines);
@@ -72,7 +76,7 @@ export async function recognizePage(source,number,signal,onProgress) {
       if (data.type==='OCR_ERROR') finish(new Error(data.error || '文字認識に失敗しました。'));
     };
     worker.onerror=event=>finish(new Error(event.message || '文字認識に失敗しました。'));
-    const request={type:'OCR_PROCESS',id:1,imageData:image,startTime:Date.now()};
+    const request={type:'OCR_PROCESS',id:number,imageData:image,startTime:Date.now()};
     try { worker.postMessage(request,[image.data.buffer]); }
     catch (_error) {
       try { worker.postMessage(request); }

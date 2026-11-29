@@ -49,6 +49,7 @@ const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,p
   if (label==='base') pageMessage('このページを表示できませんでした。');
 });
 const reading=wireReading({
+  bookTitle:()=>book?.name,
   pickedMode:()=>setMode('read'),
   leaveMode:()=>setMode('track'),
   readSaved:(id,page)=>{
@@ -57,6 +58,12 @@ const reading=wireReading({
     return local ? local.value : db.readReading(id,page);
   },
   saveLines:(id,page,value)=>enqueue({key:'reading/'+id+'/'+page,value,run:()=>db.saveReading(id,page,value)}),
+  confirmOcr:(all,run)=>showDialog({
+    title:all ? '全ページを読み取り直す' : 'このページを読み取り直す',
+    body:'文字が見つかったページは、読み上げる文字・読み方・読み順が新しい認識結果に置き換わります。初回は約170 MBの通信が必要です。',
+    ok:'読み取り直す',cancel:'キャンセル',
+    onAction:()=>{ closeDialog('done'); run(); }
+  }),
   redraw:()=>renderer.invalidate(),notify
 });
 const rail=new PageRail($('rail-scroll'),$('rail-pages'),number=>{
@@ -451,7 +458,7 @@ function refreshInk() {
   $('ink-width-value').textContent=width;
 }
 function hasModal() {
-  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','kiku-dialog'].some(id=>$(id).open);
+  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','kiku-dialog','save-reading-dialog'].some(id=>$(id).open);
 }
 function railOverlay() {
   return narrowRail.matches && rail.open;

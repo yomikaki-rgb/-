@@ -268,7 +268,9 @@ function EmbeddedCamera({done}) {
     crop && TT.jsx(CD,{file:crop,onDone:saveCrop})
   ]});
 }
-const hostRoot=(0,JT.createRoot)(document.getElementById("root"));
+const rootNode=document.getElementById("root");
+if (rootNode) {
+const hostRoot=(0,JT.createRoot)(rootNode);
 window.yomimemoKiku = {
   camera(done) {
     document.body.dataset.workflow="camera";
@@ -284,3 +286,9 @@ window.yomimemoKiku = {
   },
   close() { hostRoot.unmount(); }
 };
+}
+export function kikuPdfLibrary() {
+  HM();
+  return WM;
+}
+

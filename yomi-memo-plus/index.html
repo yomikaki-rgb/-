@@ -101,6 +101,7 @@
         <div class="read-options">
           <button type="button" class="button" id="read-edit" hidden>文字・読み順</button>
           <button type="button" class="button" id="read-ocr" hidden>文字認識</button>
+          <button type="button" class="button" id="read-ocr-all" hidden>全ページを読み取り直す</button>
           <button type="button" class="button" id="read-cancel" hidden>中止</button>
         </div>
         <p id="read-status" role="status" hidden></p>
@@ -171,8 +172,9 @@
           <button class="button" id="jump-open" data-icon="file" aria-haspopup="dialog">ページ移動</button>
         </div>
       </div>
-      <div class="bookmark-actions" aria-label="読み上げとしおり" role="group">
+      <div class="bookmark-actions" aria-label="読み上げ・保存・しおり" role="group">
         <button type="button" class="button" id="read-open" data-icon="play" aria-controls="read-panel" aria-expanded="false"><span id="read-open-label">読み上げ</span></button>
+        <button type="button" class="button" id="save-reading-open" data-icon="save" aria-haspopup="dialog" disabled>保存</button>
         <button class="button" id="set-bookmark"><img class="app-icon" src="./app-icon.png" alt="" width="22" height="22"><span id="set-bookmark-label">しおりを付ける</span></button>
         <button class="button primary" id="goto-bookmark" disabled><span>しおりへ戻る</span><small id="bookmark-info" hidden></small></button>
         <button class="button danger" id="clear-bookmark" aria-haspopup="dialog" disabled>しおりを外す</button>
@@ -194,6 +196,25 @@
     </form>
   </dialog>
 
+  <dialog id="save-reading-dialog" aria-labelledby="save-reading-title">
+    <form id="save-reading-form">
+      <h2 id="save-reading-title">保存</h2>
+      <label class="save-field">ファイル名<input type="text" id="save-reading-name" maxlength="120" autocomplete="off" required></label>
+      <label class="save-field">保存形式
+        <select id="save-reading-format">
+          <option value="pdf">検索可能PDF</option>
+          <option value="txt">テキスト（.txt）</option>
+        </select>
+      </label>
+      <label class="save-scope" id="save-reading-scope"><input type="checkbox" id="save-reading-current">現在のページだけ</label>
+      <p id="save-reading-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button" id="save-reading-close">閉じる</button>
+        <button type="submit" class="button primary" id="save-reading-go">保存</button>
+        <a class="button primary" id="save-reading-download" download hidden>ダウンロード</a>
+      </div>
+    </form>
+  </dialog>
   <dialog id="kiku-dialog" aria-labelledby="kiku-title">
     <div class="panel-head">
       <h2 id="kiku-title">撮影</h2>
