@@ -97,11 +97,26 @@
           <button type="button" id="note-resize" class="note-resize" aria-label="メモの幅を調整"></button>
         </div>
         <div id="note-tools" class="note-tools">
+          <div class="note-settings" id="note-settings" hidden>
+            <div class="note-setting" role="group" aria-label="文字サイズ">
+              <span>文字サイズ</span>
+              <button type="button" class="button" data-note-size-mode="auto">自動</button>
+              <button type="button" class="button" data-note-size-mode="fixed">固定</button>
+              <input id="note-size" aria-label="文字の大きさ" type="range" min="0.008" max="0.12" step="any">
+            </div>
+            <div class="note-setting" role="group" aria-label="文字色">
+              <span>文字色</span>
+              <button type="button" class="button" data-note-color-mode="auto">自動</button>
+              <button type="button" class="button" data-note-color-mode="fixed">固定</button>
+              <input id="note-color" aria-label="文字の色" type="color">
+            </div>
+          </div>
+          <div class="note-tool-row">
           <button type="button" id="note-direction" class="button" aria-label="メモを縦書きにする" aria-pressed="false">横書き</button>
-          <input id="note-size" aria-label="文字の大きさ" type="range" min="0.008" max="0.12" step="any">
-          <input id="note-color" aria-label="文字の色" type="color">
+          <button type="button" id="note-settings-toggle" class="button" aria-controls="note-settings" aria-expanded="false">文字設定</button>
           <button type="button" id="note-delete" class="button danger" data-icon="trash" aria-label="メモを削除" hidden></button>
           <button type="submit" class="button primary">完了</button>
+          </div>
         </div>
       </form>
       <div id="page-state" class="page-state" role="status" hidden></div>

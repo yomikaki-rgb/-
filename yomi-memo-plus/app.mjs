@@ -1,6 +1,6 @@
 import { icon } from './icons.mjs';
 import { bookmarkSpot, boundPoint, centerAfter, clamp, mod, newView, onPage, onScreen,
-  onPaper, parsePageNumber, revealPoint, trackBox, TRACK_DEFAULT, viewAfterSwipe, writingOrientation } from './geometry.mjs';
+  onPaper, parsePageNumber, revealPoint, trackBox, TRACK_DEFAULT, turned, viewAfterSwipe, writingOrientation } from './geometry.mjs';
 import { PageRenderer } from './render.mjs';
 import { wireGestures } from './gestures.mjs';
 import { fileKind, openSource, validateSize } from './source.mjs';
@@ -47,11 +47,21 @@ const noteCaretAnchor=document.createElement('span');
 noteCaretLayout.append(beforeNoteCaret,noteCaretAnchor,afterNoteCaret);
 const noteDirectionKey='yomimemo-plus/note-direction';
 const noteColorKey='yomimemo-plus/note-color';
+const noteSizeKey='yomimemo-plus/note-size';
+const noteModeKey=kind=>'yomimemo-plus/note-'+kind+'-mode';
+const noteModes={size:'auto',color:'fixed'};
+let preferredNoteSize;
 let preferredNoteDirection='horizontal';
 let preferredNoteColor=noteColor();
 try {
   preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey));
   preferredNoteColor=noteColor(localStorage.getItem(noteColorKey));
+  const savedSize=localStorage.getItem(noteSizeKey);
+  if (savedSize) preferredNoteSize=noteSize(Number(savedSize));
+  for (const kind of Object.keys(noteModes)) {
+    const saved=localStorage.getItem(noteModeKey(kind));
+    if (saved==='auto' || saved==='fixed') noteModes[kind]=saved;
+  }
 } catch (_error) { /* Use the default note preferences. */ }
 let lasso=null;
 let highlightedNote=null, highlightTimer;
@@ -888,9 +898,10 @@ function openNote(id,at,page=view?.page) {
   if (!current) return;
   const existing=id ? current.find(item=>item.id===id && item.type==='note') : null;
   if (!existing && (!at || id)) return;
-  const draft={existing,page,at:existing?.at || boundPoint(at),size:noteSize(existing?.size),
+  const draft={existing,page,at:existing?.at || boundPoint(at),
+    size:noteSize(existing ? existing.size : noteModes.size==='fixed' ? preferredNoteSize : undefined),
     direction:existing ? noteDirection(existing.direction) : preferredNoteDirection,
-    length:noteLength(existing?.length),manualSize:false};
+    length:noteLength(existing?.length),modes:{...noteModes}};
   noteDraft=draft;
   clearTimeout(seekTimer);
   refreshPageControls();
@@ -902,17 +913,71 @@ function openNote(id,at,page=view?.page) {
   $('note-box').toggleAttribute('data-move-surface',Boolean(existing));
   $('note-size').value=draft.size;
   $('note-color').value=existing ? noteColor(existing.color) : preferredNoteColor;
+  if (!existing && noteModes.color==='auto') $('note-color').value=automaticNoteColor(draft);
+  $('note-settings').hidden=true;
+  $('note-settings-toggle').setAttribute('aria-expanded','false');
+  updateNoteSettings();
   $('note-delete').hidden=!existing;
   setNoteEditing(true);
   refreshNoteDirection();
   (existing ? $('note-drag') : $('note-text')).focus({preventScroll:true});
   renderer.invalidate();
-  if (!existing) source.noteSizeAt?.(page,draft.at).then(suggested=>{
-    if (noteDraft!==draft || draft.manualSize || suggested===undefined) return;
-    draft.size=suggested;
-    $('note-size').value=suggested;
+  if (!existing && noteModes.size==='auto') applyAutomaticNoteSize(draft);
+}
+function automaticNoteColor(draft) {
+  const surface=renderer.stack ? renderer.stack.pages.get(draft.page)?.base : renderer.base;
+  if (!surface) return noteColor();
+  const {canvas}=surface;
+  const [x,y]=turned(draft.at,view.rotation);
+  const left=clamp(Math.floor(x*canvas.width)-4,0,Math.max(0,canvas.width-9));
+  const top=clamp(Math.floor(y*canvas.height)-4,0,Math.max(0,canvas.height-9));
+  const {data}=canvas.getContext('2d').getImageData(left,top,Math.min(9,canvas.width),Math.min(9,canvas.height));
+  const luminances=[];
+  for (let i=0;i<data.length;i+=4) luminances.push(.2126*data[i]+.7152*data[i+1]+.0722*data[i+2]);
+  luminances.sort((a,b)=>a-b);
+  return luminances[Math.floor(luminances.length/2)]<128 ? '#ffffff' : noteColor();
+}
+async function applyAutomaticNoteSize(draft) {
+  const request={};
+  draft.sizeRequest=request;
+  const suggested=await source.noteSizeAt?.(draft.page,draft.at).catch(()=>undefined);
+  if (noteDraft!==draft || draft.modes.size!=='auto' || draft.sizeRequest!==request) return;
+  draft.size=noteSize(suggested);
+  $('note-size').value=draft.size;
+  refreshNoteStyle();
+}
+function updateNoteSettings() {
+  for (const kind of ['size','color']) {
+    const mode=noteDraft.modes[kind];
+    $(`note-${kind}`).hidden=mode!=='fixed';
+    for (const button of all(`[data-note-${kind}-mode]`)) {
+      button.setAttribute('aria-pressed',String(button.dataset[kind==='size' ? 'noteSizeMode' : 'noteColorMode']===mode));
+    }
+  }
+}
+$('note-settings-toggle').onclick=()=>{
+  const settings=$('note-settings');
+  settings.hidden=!settings.hidden;
+  $('note-settings-toggle').setAttribute('aria-expanded',String(!settings.hidden));
+  refreshNoteStyle();
+};
+for (const kind of ['size','color']) for (const button of all(`[data-note-${kind}-mode]`)) {
+  button.onclick=()=>{
+    const mode=button.getAttribute(`data-note-${kind}-mode`);
+    if (noteDraft.modes[kind]===mode) return;
+    noteModes[kind]=noteDraft.modes[kind]=mode;
+    try { localStorage.setItem(noteModeKey(kind),mode); }
+    catch (_error) { /* Keep the preference for this session. */ }
+    if (kind==='size' && mode==='auto') applyAutomaticNoteSize(noteDraft);
+    else if (kind==='size') {
+      preferredNoteSize ??= noteDraft.size;
+      $('note-size').value=noteDraft.size=preferredNoteSize;
+      try { localStorage.setItem(noteSizeKey,preferredNoteSize); }
+      catch (_error) { /* Keep the preference for this session. */ }
+    } else $('note-color').value=mode==='auto' ? automaticNoteColor(noteDraft) : preferredNoteColor;
+    updateNoteSettings();
     refreshNoteStyle();
-  });
+  };
 }
 function closeNote() {
   noteDrag=null;
@@ -952,8 +1017,9 @@ $('note-direction').onclick=()=>{
   refreshNoteDirection();
 };
 $('note-size').oninput=event=>{
-  noteDraft.manualSize=true;
-  noteDraft.size=noteSize(Number(event.target.value));
+  preferredNoteSize=noteDraft.size=noteSize(Number(event.target.value));
+  try { localStorage.setItem(noteSizeKey,preferredNoteSize); }
+  catch (_error) { /* Keep the preference for this session. */ }
   refreshNoteStyle();
 };
 $('note-size').addEventListener('pointerdown',event=>{
