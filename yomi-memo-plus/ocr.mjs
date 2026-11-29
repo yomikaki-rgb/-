@@ -7,30 +7,40 @@ const status={
   generating_output:'読み上げを準備中'
 };
 
-export async function recognizePage(source,number,signal,onProgress) {
-  if (!('Worker' in window) || !('OffscreenCanvas' in window)) {
-    throw new Error('このブラウザは文字認識に対応していません。');
-  }
-  signal.throwIfAborted();
+export async function pageRaster(source,number,signal) {
+  signal?.throwIfAborted();
   const page=await source.page(number,0);
-  signal.throwIfAborted();
-  const scale=Math.min(2300/Math.max(page.width,page.height),Math.sqrt(3_200_000/(page.width*page.height)));
+  signal?.throwIfAborted();
+  const scale=source.imagePages
+    ? Math.min(1,2200/Math.max(page.width,page.height))
+    : Math.min(2,3200/Math.max(page.width,page.height),Math.sqrt(8_000_000/(page.width*page.height)));
   const canvas=document.createElement('canvas');
   canvas.width=Math.max(1,Math.ceil(page.width*scale));
   canvas.height=Math.max(1,Math.ceil(page.height*scale));
   const context=canvas.getContext('2d',{willReadFrequently:true});
   const task=page.start(context,scale,0,0);
   const cancelRender=()=>task.cancel();
-  signal.addEventListener('abort',cancelRender,{once:true});
-  let image;
+  signal?.addEventListener('abort',cancelRender,{once:true});
   try {
     await task.promise;
-    signal.throwIfAborted();
-    image=context.getImageData(0,0,canvas.width,canvas.height);
-  } finally {
-    signal.removeEventListener('abort',cancelRender);
+    signal?.throwIfAborted();
+    return {canvas,context};
+  } catch (error) {
     canvas.width=canvas.height=1;
+    throw error;
+  } finally {
+    signal?.removeEventListener('abort',cancelRender);
   }
+}
+
+export async function recognizePage(source,number,signal,onProgress) {
+  if (!('Worker' in window) || !('OffscreenCanvas' in window)) {
+    throw new Error('このブラウザは文字認識に対応していません。');
+  }
+  const {canvas,context}=await pageRaster(source,number,signal);
+  let image;
+  try { image=context.getImageData(0,0,canvas.width,canvas.height); }
+  finally { canvas.width=canvas.height=1; }
   const {width,height}=image;
   return new Promise((resolve,reject)=>{
     const worker=new Worker(new URL('./ocr-worker.js',import.meta.url),{name:'yomimemo-ocr'});
@@ -52,7 +62,11 @@ export async function recognizePage(source,number,signal,onProgress) {
     worker.onmessage=({data})=>{
       if (data.type==='OCR_PROGRESS') { refreshTimeout(); onProgress(status[data.stage] || '文字認識中'); }
       if (data.type==='OCR_COMPLETE') {
-        try { finish(null,ocrReadingLines(data.textBlocks,width,height)); }
+        try {
+          const ordered=[...data.textBlocks].sort((a,b)=>a.readingOrder-b.readingOrder);
+          finish(null,{width,height,lines:ocrReadingLines(ordered,width,height),
+            ignoredLines:ocrReadingLines(data.ignoredBlocks || [],width,height)});
+        }
         catch (error) { finish(error); }
       }
       if (data.type==='OCR_ERROR') finish(new Error(data.error || '文字認識に失敗しました。'));

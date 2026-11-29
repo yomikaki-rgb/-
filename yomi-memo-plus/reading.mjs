@@ -1,4 +1,5 @@
 import { clamp } from './geometry.mjs';
+import { kikuSpeech } from './kiku-speech.mjs';
 
 export function pdfReadingLines({lines,width,height}) {
   const result=[];
@@ -25,11 +26,38 @@ export function pdfReadingLines({lines,width,height}) {
 }
 
 export function ocrReadingLines(blocks,width,height) {
-  return [...blocks].sort((a,b)=>a.readingOrder-b.readingOrder).flatMap(block=>{
-    const {x,y,width:w,height:h}=block;
-    const text=block.text?.trim();
-    if (!text || ![x,y,w,h].every(Number.isFinite) || w<=0 || h<=0) return [];
-    return [{text,rect:[x/width,y/height,(x+w)/width,(y+h)/height].map(n=>clamp(n,0,1))}];
+  return blocks.flatMap(block=>{
+    const {x,y,width:w,height:h,text,classId,confidence,vertical,manual,readingGroup,joinPrevious,readings,underlineCount}=block;
+    if (typeof text!=='string' || ![x,y,w,h].every(Number.isFinite) || w<=0 || h<=0) return [];
+    return [{text,rect:[x/width,y/height,(x+w)/width,(y+h)/height].map(n=>clamp(n,0,1)),
+      classId,confidence,vertical,manual,readingGroup,joinPrevious,readings,underlineCount}];
+  });
+}
+
+export function toKikuBlocks(lines,width,height) {
+  return lines.map(({rect,spoken,...line},index)=>{
+    const [x1,y1,x2,y2]=rect;
+    const readings=line.readings ?? (spoken ? [{start:0,end:line.text.length,original:line.text,reading:spoken}] : []);
+    return {...line,x:x1*width,y:y1*height,width:Math.max(1,(x2-x1)*width),height:Math.max(1,(y2-y1)*height),
+      classId:line.classId??1,confidence:line.confidence??1,readingOrder:index+1,readings};
+  });
+}
+
+export function applyReadingRules(lines,rules) {
+  return lines.map(line=>{
+    let readings=line.readings ?? (line.spoken ?
+      [{start:0,end:line.text.length,original:line.text,reading:line.spoken}] : []);
+    const existing=readings;
+    for (const [original,reading] of rules) {
+      if (!original) continue;
+      let start=line.text.indexOf(original);
+      while (start>=0) {
+        const end=start+original.length;
+        readings=[...readings.filter(item=>item.start>=end || item.end<=start),{start,end,original,reading}];
+        start=line.text.indexOf(original,end);
+      }
+    }
+    return readings===existing ? line : {...line,readings:readings.sort((a,b)=>a.start-b.start)};
   });
 }
 
@@ -51,11 +79,12 @@ export class ReadAloud {
     this.onChange=onChange;
     this.session=null;
   }
-  begin(lines,index,rate) {
+  begin(lines,index,rate,width,height) {
     const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
     this.stop();
     if (!voices.length) return false;
-    this.session={lines,index,rate,voices};
+    const phrases=kikuSpeech(toKikuBlocks(lines,width,height),false,index,false);
+    this.session={phrases,index:0,rate,voices};
     this.next();
     return true;
   }
@@ -68,10 +97,9 @@ export class ReadAloud {
   }
   next() {
     const session=this.session;
-    const line=session?.lines[session.index];
-    if (!line) { this.stop(); return; }
-    const text=line.spoken?.trim() || line.text.trim();
-    if (!text) { session.index++; this.next(); return; }
+    const segment=session?.phrases[session.index];
+    if (!segment) { this.stop(); return; }
+    const text=segment.text;
     const lang=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? 'ja' : 'en';
     const voice=session.voices.find(option=>option.lang.toLowerCase().split(/[-_]/)[0]===lang) ||
       session.voices.find(option=>option.lang.toLowerCase().startsWith('ja')) || session.voices[0];
@@ -87,6 +115,10 @@ export class ReadAloud {
       this.onChange(null,'音声を再生できませんでした。');
     };
     phrase.onstart=()=>{ if (current()) clearTimeout(this.timer); };
+    phrase.onboundary=event=>{
+      const pos=segment.positions[event.charIndex];
+      if (current() && pos) this.onChange(pos.line);
+    };
     phrase.onend=()=>{
       if (!current()) return;
       clearTimeout(this.timer);
@@ -94,7 +126,7 @@ export class ReadAloud {
       this.next();
     };
     phrase.onerror=failed;
-    this.onChange(session.index);
+    this.onChange(segment.line);
     this.timer=setTimeout(failed,9000);
     try { this.engine.speak(phrase); } catch (_error) { failed(); }
   }

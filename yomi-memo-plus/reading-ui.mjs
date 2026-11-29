@@ -1,12 +1,13 @@
-import { closestReadingLine, ReadAloud } from './reading.mjs';
-import { recognizePage } from './ocr.mjs';
+import { applyReadingRules, closestReadingLine, ocrReadingLines, ReadAloud, toKikuBlocks } from './reading.mjs';
+import { pageRaster, recognizePage } from './ocr.mjs';
 import { onScreen } from './geometry.mjs';
+import { kikuWorkflow } from './kiku-frame.mjs';
 
 export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,notify}) {
   const $=id=>document.getElementById(id);
-  const panel=$('read-panel'), open=$('read-open'), play=$('read-play'), dialog=$('read-edit-dialog');
+  const panel=$('read-panel'), open=$('read-open'), play=$('read-play');
   const speed=$('read-speed'), highlight=$('reading-line');
-  let current=null, selected=0, playing=null, edit=null, editIndex=0, job=null, message='';
+  let current=null, selected=0, playing=null, editing=false, job=null, message='';
   const reader=new ReadAloud(window.speechSynthesis,window.SpeechSynthesisUtterance,(index,error)=>{
     playing=index;
     if (error) { message=error; if (panel.hidden) notify(error); }
@@ -28,7 +29,8 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,not
     play.textContent=playing===null ? '再生' : '停止';
     play.disabled=!hasLines || Boolean(job) || !window.speechSynthesis;
     $('read-open-label').textContent=playing!==null && panel.hidden ? '停止' : '読み上げ';
-    $('read-edit').hidden=!hasLines;
+    $('read-edit').hidden=!hasLines && !current?.recognized && !current?.ignoredLines?.length;
+    $('read-edit').disabled=editing || Boolean(job);
     $('read-ocr').hidden=!current || current.lines===null || hasLines || Boolean(job);
     $('read-cancel').hidden=!job;
     const status=$('read-status');
@@ -44,7 +46,7 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,not
     if (!current?.lines?.length) return;
     selected=index;
     message='';
-    if (!reader.begin(current.lines,selected,Number(speed.value))) {
+    if (!reader.begin(current.lines,selected,Number(speed.value),current.width,current.height)) {
       message='端末内の読み上げ音声が見つかりません。';
       update();
     }
@@ -64,18 +66,27 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,not
   };
 
   async function load(source,id,page) {
-    if (current?.source===source && current.page===page) return;
+    if (current?.source===source && current.page===page) return current.ready;
     reset();
     const entry={source,id,page,lines:null};
     current=entry;
     message='文字を確認中…';
     update();
+    entry.ready=loadLines(entry);
+    return entry.ready;
+  }
+  async function pageReading(source,id,page) {
+    const saved=await readSaved(id,page);
+    if (saved && !Array.isArray(saved)) return saved;
+    const [paper,lines]=await Promise.all([source.page(page,0),saved ?? source.readingLines?.(page) ?? []]);
+    return {lines,ignoredLines:[],width:paper.width,height:paper.height};
+  }
+  async function loadLines(entry) {
     try {
-      const saved=await readSaved(id,page);
-      const lines=saved ?? await source.readingLines?.(page) ?? [];
+      const data=await pageReading(entry.source,entry.id,entry.page);
       if (current!==entry) return;
-      entry.lines=lines;
-      message=lines.length ? '' : '画像の文字を読むには「文字認識」を押してください。初回は約170 MBを取得します。';
+      Object.assign(entry,data);
+      message=entry.lines.length ? '' : '画像の文字を読むには「文字認識」を押してください。初回は約170 MBを取得します。';
     } catch (_error) {
       if (current!==entry) return;
       entry.lines=[];
@@ -93,22 +104,29 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,not
     update();
     redraw();
   }
-  $('read-ocr').onclick=async()=>{
+  async function recognize(pageCount=1) {
     if (!current || job) return;
     const entry=current, controller=new AbortController();
+    const batch=pageCount>1;
     job=controller;
     message='文字認識を準備中…';
     update();
     try {
-      const lines=await recognizePage(entry.source,entry.page,controller.signal,status=>{
-        if (job!==controller) return;
-        message=status;
-        update();
-      });
-      if (job!==controller || current!==entry) return;
-      entry.lines=lines;
-      if (lines.length) saveLines(entry.id,entry.page,lines);
-      message=lines.length ? '' : '読み上げる文字が見つかりませんでした。';
+      let found=0;
+      for (let n=0;n<pageCount;n++) {
+        const page=batch ? n+1 : entry.page;
+        const result=await recognizePage(entry.source,page,controller.signal,status=>{
+          if (job!==controller) return;
+          message=(batch ? page+'/'+pageCount+'ページ　' : '')+status;
+          update();
+        });
+        if (job!==controller || current!==entry) return;
+        result.recognized=true;
+        if (page===entry.page) Object.assign(entry,result);
+        saveLines(entry.id,page,result);
+        found+=result.lines.length;
+      }
+      message=found ? '' : '読み上げる文字が見つかりませんでした。';
     } catch (error) {
       if (job!==controller || current!==entry) return;
       if (controller.signal.aborted) message='文字認識を中止しました。';
@@ -117,51 +135,56 @@ export function wireReading({pickedMode,leaveMode,readSaved,saveLines,redraw,not
     } finally {
       if (job===controller) { job=null; update(); }
     }
-  };
+  }
+  $('read-ocr').onclick=()=>recognize();
   $('read-cancel').onclick=()=>job?.abort();
 
-  const text=$('read-text'), pronunciation=$('read-pronunciation');
-  function showEditLine() {
-    const line=edit[editIndex];
-    text.value=line.text;
-    pronunciation.value=line.spoken || '';
-    $('read-count').textContent=(editIndex+1)+' / '+edit.length;
-    $('read-prev').disabled=$('read-earlier').disabled=editIndex===0;
-    $('read-next').disabled=$('read-later').disabled=editIndex===edit.length-1;
-  }
-  function keepEditLine() {
-    edit[editIndex].text=text.value.trim();
-    edit[editIndex].spoken=pronunciation.value.trim();
-  }
-  function step(delta,swap=false) {
-    keepEditLine();
-    const next=editIndex+delta;
-    if (swap) [edit[editIndex],edit[next]]=[edit[next],edit[editIndex]];
-    editIndex=next;
-    showEditLine();
-  }
-  $('read-edit').onclick=()=>{
+  $('read-edit').onclick=async()=>{
+    if (!current || editing) return;
     reader.stop();
-    edit=current.lines.map(line=>({...line}));
-    editIndex=selected;
-    showEditLine();
-    dialog.showModal();
-  };
-  $('read-prev').onclick=()=>step(-1);
-  $('read-next').onclick=()=>step(1);
-  $('read-earlier').onclick=()=>step(-1,true);
-  $('read-later').onclick=()=>step(1,true);
-  $('read-edit-close').onclick=()=>dialog.close();
-  $('read-edit-save').onclick=()=>{
-    keepEditLine();
-    current.lines=edit.filter(line=>line.text || line.spoken);
-    selected=0;
-    saveLines(current.id,current.page,current.lines);
-    dialog.close();
+    const entry=current;
+    editing=true;
     update();
+    let url;
+    try {
+      const {canvas}=await pageRaster(entry.source,entry.page);
+      const {width,height}=canvas;
+      let blob;
+      try { blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9)); }
+      finally { canvas.width=canvas.height=1; }
+      if (current!==entry) return;
+      if (!blob) throw new Error('紙面を開けませんでした。');
+      url=URL.createObjectURL(blob);
+      const page={id:entry.id,name:entry.page+'ページ',status:'ready',image:url,width,height,
+        source:entry.source.imagePages?'OCR':'PDF',lines:toKikuBlocks(entry.lines,width,height),
+        ignoredLines:toKikuBlocks(entry.ignoredLines || [],width,height)};
+      const result=await kikuWorkflow('edit',page);
+      if (result==='unavailable') throw new Error('文字の編集画面を開けませんでした。');
+      if (!result || current!==entry) return;
+      const saved={width,height,recognized:true,lines:ocrReadingLines(result.page.lines,width,height),
+        ignoredLines:ocrReadingLines(result.page.ignoredLines || [],width,height)};
+      Object.assign(entry,saved);
+      selected=0;
+      saveLines(entry.id,entry.page,saved);
+      if (result.rules?.length) {
+        for (let pageNumber=1;pageNumber<=entry.source.count;pageNumber++) {
+          if (pageNumber===entry.page) continue;
+          if (!current || current.id!==entry.id) break;
+          const other=await pageReading(entry.source,entry.id,pageNumber);
+          if (!current || current.id!==entry.id) break;
+          const lines=applyReadingRules(other.lines,result.rules);
+          if (lines.some((line,index)=>line!==other.lines[index])) {
+            const content={...other,lines};
+            saveLines(entry.id,pageNumber,content);
+            if (current.page===pageNumber) Object.assign(current,content);
+          }
+        }
+      }
+    } catch (error) { notify(error.message); }
+    finally { if (url) URL.revokeObjectURL(url); editing=false; update(); redraw(); }
   };
 
-  return {load,reset,visible,isOpen:()=>!panel.hidden,
+  return {load,reset,recognize,visible,isOpen:()=>!panel.hidden,
     tap(target,at) {
       if (target.number!==current?.page || !current.lines?.length) return;
       const index=closestReadingLine(current.lines,at,target.cam);

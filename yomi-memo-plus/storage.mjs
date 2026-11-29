@@ -63,9 +63,12 @@ export const listBooks = () => read('books',s=>s.getAll());
 export const original = id => read('originals',s=>s.get(id));
 export const readMarks = async (id,page) => (await read('marks',s=>s.get([id,page])))?.items ?? [];
 export const readTracker = () => read('settings',s=>s.get('tracker'));
-export const readReading = async (id,page) => (await read('reading',s=>s.get([id,page])))?.lines;
-export function saveReading(book,page,lines) {
-  return write(['reading'],tx=>tx.objectStore('reading').put({book,page,lines}));
+export const readReading = async (id,page) => {
+  const item=await read('reading',s=>s.get([id,page]));
+  return item?.content ?? item?.lines;
+};
+export function saveReading(book,page,content) {
+  return write(['reading'],tx=>tx.objectStore('reading').put({book,page,content}));
 }
 async function scanBookMarks(book,visit) {
   const db = await openStorage();

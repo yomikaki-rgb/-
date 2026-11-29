@@ -126,6 +126,7 @@ async function openImage(blob) {
     }
     return {
       count:1,
+      imagePages:true,
       async page(_number, rotation) {
         const w = img.naturalWidth, h = img.naturalHeight;
         return {
@@ -159,4 +160,36 @@ export function validateSize(file,kind) {
   if (file.size > limit*MiB) throw new Error(limit + ' MB以下のファイルを選んでください。');
 }
 export const openSource = (blob,kind,askPassword) =>
-  kind==='pdf' ? openPdf(blob,askPassword) : openImage(blob);
+  kind==='pdf' ? openPdf(blob,askPassword) : kind==='photos' ? openPhotos(blob.files) : openImage(blob);
+
+async function openPhotos(files) {
+  const dimensions=await Promise.all(files.map(async file=>{
+    const header=new DataView(await file.slice(0,24).arrayBuffer());
+    if (header.byteLength!==24 || header.getUint32(0)!==0x89504e47) throw new Error('写真を開けませんでした。');
+    return [header.getUint32(16),header.getUint32(20)];
+  }));
+  return {
+    count:files.length, imagePages:true,
+    async page(number,rotation) {
+      const [w,h]=dimensions[number-1];
+      return {
+        width:rotation%180 ? h : w, height:rotation%180 ? w : h,
+        cleanup(){},
+        start(context,scale,x,y) {
+          let cancelled=false;
+          const promise=(async()=>{
+            const image=await openImage(files[number-1]);
+            try {
+              if (!cancelled) {
+                const page=await image.page(1,rotation);
+                if (!cancelled) await page.start(context,scale,x,y).promise;
+              }
+            } finally { await image.close(); }
+          })();
+          return {promise,cancel(){ cancelled=true; }};
+        }
+      };
+    },
+    async close(){}
+  };
+}

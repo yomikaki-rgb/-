@@ -13,6 +13,7 @@ import { moveNote, noteColor, noteDirection, noteInlineSize, noteLength, notePix
   noteSheetOffset, noteSize, resizeNoteLength } from './note-style.mjs';
 import { insideLasso, lassoItems, lassoShift, shiftedLassoItems } from './lasso.mjs';
 import { wireReading } from './reading-ui.mjs';
+import { kikuWorkflow } from './kiku-frame.mjs';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -450,7 +451,7 @@ function refreshInk() {
   $('ink-width-value').textContent=width;
 }
 function hasModal() {
-  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','read-edit-dialog'].some(id=>$(id).open);
+  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','kiku-dialog'].some(id=>$(id).open);
 }
 function railOverlay() {
   return narrowRail.matches && rail.open;
@@ -1099,7 +1100,9 @@ function confirmDelete(item) {
         await flush();
         await db.deleteBook(item.id);
         failed.delete('book/'+item.id);
-        for (const key of failed.keys()) if (key.startsWith('marks/'+item.id+'/')) failed.delete(key);
+        for (const key of failed.keys()) {
+          if (key.startsWith('marks/'+item.id+'/') || key.startsWith('reading/'+item.id+'/')) failed.delete(key);
+        }
         if (alertKind==='save' && !failed.size) { $('alert').hidden=true; alertKind=null; }
         books=books.filter(value=>value.id!==item.id);
         renderShelf();
@@ -1109,19 +1112,20 @@ function confirmDelete(item) {
     }
   });
 }
-async function importBooks(files) {
-  if (!files.length || importing || opening || deleting) return;
+async function importBooks(files,photoSet=false) {
+  if (!files.length || importing || opening || deleting) return [];
   importing=true;
-  $('add').disabled=true;
+  $('add').disabled=$('capture').disabled=true;
   $('add').lastChild.textContent='読み込み中…';
   navigator.storage?.persist?.().catch(()=>{});
   const errors=[];
-  let added=0;
-  for (const file of files) {
+  const added=[];
+  const inputs=photoSet ? [{files,name:'撮影 '+new Intl.DateTimeFormat('ja',{dateStyle:'short',timeStyle:'short'}).format(new Date())}] : files;
+  for (const file of inputs) {
     let candidate;
     try {
-      const kind=await fileKind(file);
-      validateSize(file,kind);
+      const kind=photoSet ? 'photos' : await fileKind(file);
+      if (!photoSet) validateSize(file,kind);
       candidate=await openSource(file,kind,askPassword);
       const count=candidate.count;
       if (!Number.isSafeInteger(count) || count<1) throw new Error('ページのないファイルです。');
@@ -1130,7 +1134,7 @@ async function importBooks(files) {
       try { await db.addBook(entry,file); }
       catch (error) { throw new Error(db.storageMessage(error),{cause:error}); }
       books.push(entry);
-      added++;
+      added.push(entry);
     } catch (error) {
       if (error.name!=='AbortError') errors.push(file.name+' — '+error.message);
     } finally {
@@ -1138,12 +1142,39 @@ async function importBooks(files) {
     }
   }
   $('add').lastChild.textContent='本を追加';
-  $('add').disabled=false;
+  $('add').disabled=$('capture').disabled=false;
   importing=false;
   renderShelf();
-  if (added) notify(added+'冊を本棚に追加しました');
+  if (added.length) notify(added.length+'冊を本棚に追加しました');
   if (errors.length) alertUser(errors.slice(0,3).join('　')+(errors.length>3 ? '　ほか'+(errors.length-3)+'件':''));
+  return added;
 }
+
+async function openCapturedPhotos(photos) {
+  const [entry]=await importBooks(photos,true);
+  if (!entry) return;
+  await openBook(entry.id);
+  if (book?.id!==entry.id) return;
+  setMode('read');
+  reading.visible(true);
+  await reading.load(source,book.id,view.page);
+  if (book?.id===entry.id) await reading.recognize(photos.length);
+}
+$('capture').onclick=async()=>{
+  if (importing || opening || deleting) return;
+  const result=await kikuWorkflow('camera');
+  if (result==='pick-photo') $('camera-file').click();
+  else if (result==='unavailable') alertUser('撮影画面を開けませんでした。');
+  else if (result?.length) await openCapturedPhotos(result);
+};
+$('camera-file').onchange=async event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if (!file || importing || opening || deleting) return;
+  const result=await kikuWorkflow('crop',file);
+  if (result==='unavailable') alertUser('写真の補正画面を開けませんでした。');
+  else if (result?.length) await openCapturedPhotos(result);
+};
 
 function palette(id,colors,handler) {
   for (const [name,color] of colors) {
@@ -1349,12 +1380,12 @@ document.addEventListener('visibilitychange',()=>{ if (document.hidden) { queueP
 window.addEventListener('pagehide',()=>{ queuePosition(false,0); flush(); });
 
 async function init() {
-  $('add').disabled=true;
+  $('add').disabled=$('capture').disabled=true;
   try {
     [books,defaults]=await Promise.all([db.listBooks(),db.readTracker()]);
     defaults={...TRACK_DEFAULT,...defaults,orientation:writingOrientation(defaults||TRACK_DEFAULT)};
     renderShelf();
-    $('add').disabled=false;
+    $('add').disabled=$('capture').disabled=false;
     if (alertKind==='init') { $('alert').hidden=true; alertKind=null; }
   } catch (error) {
     alertUser(db.storageMessage(error),'init');

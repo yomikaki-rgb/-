@@ -1,4 +1,5 @@
 const paths = {
+  camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
   play:'<path d="M9 5l11 7-11 7z"/>',
   shelf:'<path d="M4 4h4v15H4zM10 4h4v15h-4zM16 5l3.5-1 4 14-3.5 1zM2 21h20"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',

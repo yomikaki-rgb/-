@@ -21,8 +21,12 @@
     <section class="shelf" aria-labelledby="shelf-title">
       <div class="section-title">
         <h1 id="shelf-title">本棚</h1>
-        <button class="button primary" id="add" data-icon="plus">本を追加</button>
+        <div class="shelf-actions">
+          <button type="button" class="button" id="capture" data-icon="camera" disabled>撮影</button>
+          <button class="button primary" id="add" data-icon="plus">本を追加</button>
+        </div>
         <input type="file" id="files" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
+        <input type="file" id="camera-file" accept="image/*" capture="environment" hidden>
       </div>
       <div class="empty" id="empty" hidden>
         <h2>本棚は空です</h2>
@@ -190,23 +194,14 @@
     </form>
   </dialog>
 
-  <dialog id="read-edit-dialog" aria-labelledby="read-edit-title">
+  <dialog id="kiku-dialog" aria-labelledby="kiku-title">
     <div class="panel-head">
-      <h2 id="read-edit-title">文字・読み順</h2>
-      <button type="button" class="button" id="read-edit-close" data-icon="close" aria-label="閉じる"></button>
+      <h2 id="kiku-title">撮影</h2>
+      <small id="kiku-model-info" hidden>文字認識の初回は約170 MB</small>
+      <button type="button" class="button" id="kiku-fallback" hidden>写真を選ぶ</button>
+      <button type="button" class="button" id="kiku-close" data-icon="close" aria-label="閉じる"></button>
     </div>
-    <div class="read-order" role="group" aria-label="読み上げる行">
-      <button type="button" class="button" id="read-prev" data-icon="left" aria-label="前の行"></button>
-      <output id="read-count"></output>
-      <button type="button" class="button" id="read-next" data-icon="right" aria-label="次の行"></button>
-    </div>
-    <label class="read-field">文字<textarea id="read-text" rows="2" maxlength="2000"></textarea></label>
-    <label class="read-field">読み方<input type="text" id="read-pronunciation" maxlength="2000"></label>
-    <div class="dialog-actions">
-      <button type="button" class="button" id="read-earlier">先に読む</button>
-      <button type="button" class="button" id="read-later">後に読む</button>
-      <button type="button" class="button primary" id="read-edit-save">保存</button>
-    </div>
+    <iframe id="kiku-frame" title="撮影・文字と読み順" allow="camera 'self'"></iframe>
   </dialog>
   <dialog id="notes-dialog" class="notes-dialog" aria-labelledby="notes-title">
     <div class="panel-head">

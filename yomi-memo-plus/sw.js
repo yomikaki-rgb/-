@@ -1,11 +1,12 @@
 const SCOPE = new URL('./',self.location.href);
 const PREFIX = 'yomimemo-plus-shell-' + SCOPE.pathname + '-';
-const NAME = PREFIX + 'v1';
+const NAME = PREFIX + 'v3';
 const SHELL = [
   './','./index.html','./style.css','./app.mjs','./geometry.mjs','./source.mjs','./storage.mjs',
   './render.mjs','./gestures.mjs','./icons.mjs','./manifest.webmanifest','./icon-192.png','./icon-512.png',
   './page-rail.mjs','./note-export.mjs','./note-style.mjs','./settings-card.mjs','./vertical-pages.mjs','./lasso.mjs',
   './reading.mjs','./reading-ui.mjs','./ocr.mjs','./ocr-worker.js','./ocr-credits.txt',
+  './kiku-frame.html','./kiku-frame.css','./kiku-frame.mjs','./kiku-workflow.mjs','./kiku-workflow.css','./kiku-speech.mjs',
   './app-icon.png','./favicon.png','./apple-touch-icon.png','./icon-maskable-512.png',
   './vendor/pdf.mjs','./vendor/pdf.worker.mjs','./asset-list.json'
 ];
