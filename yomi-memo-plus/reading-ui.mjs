@@ -114,7 +114,10 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
   $('read-close').onclick=()=>{ visible(false); settings.focus({preventScroll:true}); };
   play.onclick=()=>{
     if (playing!==null) reader.stop();
-    else if (start(0)) visible(false);
+    else if (start(0)) {
+      pickMode(true);
+      visible(false);
+    }
   };
   speed.onchange=()=>{
     try { localStorage.setItem(speedKey,speed.value); } catch (_error) { /* The current rate still applies. */ }
@@ -347,7 +350,7 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
     finally { if (url) URL.revokeObjectURL(url); editing=false; update(); redraw(); }
   };
 
-  return {load,reset,recognize,visible,isOpen:()=>!panel.hidden,
+  return {load,reset,recognize,visible,isOpen:()=>!panel.hidden,stop:()=>reader.stop(),
     tap(target,at) {
       if (target.number!==current?.page || !current.lines?.length) return;
       const index=closestReadingLine(current.lines,at,target.cam);

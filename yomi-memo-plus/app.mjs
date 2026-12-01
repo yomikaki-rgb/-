@@ -78,7 +78,10 @@ const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,p
 const reading=wireReading({
   bookTitle:()=>book?.name,
   readMarks:(id,page)=>(book?.id===id ? itemsFor(page) : null) ?? loadMarks(id,page),
-  pickMode:()=>setMode(mode==='read' ? 'track' : 'read'),
+  pickMode:(forceRead=false)=>{
+    const next=forceRead || mode!=='read' ? 'read' : 'track';
+    if (next!==mode) setMode(next);
+  },
   readSaved:(id,page)=>{
     const key='reading/'+id+'/'+page;
     const local=pending.get(key) || (activeWrite?.key===key ? activeWrite : null) || failed.get(key);
@@ -558,7 +561,10 @@ function setMode(next) {
   mode=next;
   if (next!=='track') toggleSettings(false);
   if (next!=='mark') toggleInk(false);
-  if (next!=='read') reading.visible(false);
+  if (next!=='read') {
+    reading.stop();
+    reading.visible(false);
+  }
   refreshTools();
   renderer.invalidate();
   renderer.scheduleDetail();
