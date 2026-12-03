@@ -48,6 +48,7 @@
         <button class="button mode" id="write" data-mode="mark" data-icon="mark" aria-pressed="false" aria-controls="ink-panel" aria-expanded="false">書く</button>
         <button class="button mode" data-mode="erase" data-icon="erase" aria-pressed="false">消しゴム</button>
         <button class="button mode" data-mode="lasso" data-icon="lasso" aria-pressed="false">投げ縄</button>
+        <button class="button mode" id="photo-mode" data-mode="photo" data-icon="camera" aria-pressed="false" aria-controls="photo-actions" aria-expanded="false">写真</button>
         <div class="note-controls" role="group" aria-label="メモの操作">
           <button class="button mode" id="note-mode" data-mode="note" data-icon="note" aria-pressed="false">メモ</button>
           <button class="button" id="notes-open" data-icon="down" aria-label="メモ一覧" title="メモ一覧" aria-haspopup="dialog"></button>
@@ -158,12 +159,6 @@
         <div class="ink-kinds" role="group" aria-label="書く道具">
           <button class="button" data-ink="pen" aria-pressed="false">ペン</button>
           <button class="button" data-ink="marker" aria-pressed="true">マーカー</button>
-          <button class="button" id="photo-mode" data-icon="camera" aria-pressed="false">写真</button>
-        </div>
-        <div id="photo-actions" hidden>
-          <button class="button" id="photo-camera" data-icon="camera">撮影</button>
-          <button class="button" id="photo-pick">写真を選ぶ</button>
-          <input id="photo-file" type="file" accept="image/*" hidden>
         </div>
         <div class="ink-colors">
           <span>色</span>
@@ -178,6 +173,16 @@
         </div>
         <p class="ink-tip">線の終点で約0.5秒止めると直線になります。</p>
       </section>
+      <div id="photo-actions" class="settings" role="group" aria-label="写真" hidden>
+        <button class="button primary" id="photo-pick" data-icon="plus">写真を追加</button>
+        <input id="photo-file" type="file" accept="image/*" hidden>
+      </div>
+      <div id="photo-angle-panel" class="settings" role="group" aria-label="写真の角度" hidden>
+        <label for="photo-angle">角度</label>
+        <input id="photo-angle" type="range" min="-180" max="180" step="1" value="0">
+        <output id="photo-angle-value" for="photo-angle">0°</output>
+        <button type="button" class="button" id="photo-angle-close" data-icon="close" aria-label="角度調整を閉じる"></button>
+      </div>
       <section id="settings" class="settings" aria-labelledby="settings-title" hidden>
         <div class="panel-head">
           <h2 id="settings-title"><button type="button" class="button settings-drag" id="settings-drag" aria-label="トラッカー調整カードを移動"><span class="settings-grip" data-icon="move">移動</span><span>トラッカー調整</span></button></h2>

@@ -29,7 +29,7 @@ frame.onload=()=>{
   const workflow=frame.contentWindow?.yomimemoKiku;
   if (!workflow) { finish('unavailable'); return; }
   clearTimeout(active.timeout);
-  if (active.mode==='camera' || active.mode==='insert') workflow.camera(finish,active.mode==='insert');
+  if (active.mode==='camera') workflow.camera(finish);
   else if (active.mode==='crop') workflow.crop(active.payload,finish);
   else {
     workflow.edit(active.payload,finish);
@@ -41,12 +41,12 @@ export function kikuWorkflow(mode,payload) {
   if (active) return Promise.resolve(null);
   return new Promise(resolve=>{
     active={mode,payload,resolve,timeout:setTimeout(()=>finish('unavailable'),15_000)};
-    const labels={camera:'撮影',insert:'写真を撮影',crop:'写真の補正',edit:'読み順・読み方'};
+    const labels={camera:'撮影',crop:'写真の補正',edit:'読み順・読み方'};
     header.hidden=false;
     document.getElementById('kiku-title').textContent=labels[mode];
     frame.title=labels[mode];
-    fallback.hidden=mode!=='camera' && mode!=='insert';
-    document.getElementById('kiku-model-info').hidden=mode==='edit' || mode==='insert';
+    fallback.hidden=mode!=='camera';
+    document.getElementById('kiku-model-info').hidden=mode==='edit';
     frame.src='./kiku-frame.html';
     dialog.showModal();
   });

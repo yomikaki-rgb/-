@@ -39,13 +39,32 @@ export function photoBounds(photo,rotation,cam) {
   const height=photo.size[sideways ? 0 : 1]*cam.h;
   return {x:x-width/2,y:y-height/2,width,height};
 }
+function photoFrame(photo,ratio) {
+  if (photo.frame) return photo.frame;
+  const [width,height]=photo.size;
+  return (photo.rotation||0)%180 ? [height/ratio,width*ratio] : photo.size;
+}
+export function rotatePhoto(photo,rotation,cam,angle) {
+  const sideways=rotation%180!==0;
+  const ratio=sideways ? cam.h/cam.w : cam.w/cam.h;
+  const [fw,fh]=photoFrame(photo,ratio);
+  const radians=angle*Math.PI/180;
+  const c=Math.abs(Math.cos(radians)), s=Math.abs(Math.sin(radians));
+  const width=fw*c+fh*s/ratio, height=fw*s*ratio+fh*c;
+  const scale=Math.min(1,1/width,1/height);
+  const size=[width*scale,height*scale];
+  return {...photo,size,at:fitPhoto(photo.at,size),rotation:angle,frame:[fw*scale,fh*scale]};
+}
 export function drawPhoto(ctx,image,photo,rotation,w,h) {
   const [cx,cy]=turned(photo.at,rotation);
   const sideways=rotation%180!==0;
-  const width=photo.size[0]*(sideways ? h : w), height=photo.size[1]*(sideways ? w : h);
+  const pageWidth=sideways ? h : w, pageHeight=sideways ? w : h;
+  const [fw,fh]=photoFrame(photo,pageWidth/pageHeight);
+  const angle=photo.rotation||0;
+  const imageWidth=fw*pageWidth, imageHeight=fh*pageHeight;
   ctx.save();
   ctx.translate(cx*w,cy*h);
-  ctx.rotate(rotation*Math.PI/180);
-  ctx.drawImage(image,-width/2,-height/2,width,height);
+  ctx.rotate((rotation+angle)*Math.PI/180);
+  ctx.drawImage(image,-imageWidth/2,-imageHeight/2,imageWidth,imageHeight);
   ctx.restore();
 }

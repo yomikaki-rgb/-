@@ -1,11 +1,44 @@
 import {clamp,onPage} from './geometry.mjs';
-import {fitPhoto,photoBounds} from './photos.mjs';
+import {fitPhoto,photoBounds,rotatePhoto} from './photos.mjs';
 import {icon} from './icons.mjs';
 
-export function photoEditor(layer,invalidate,edit) {
+export function photoEditor(layer,panel,invalidate,edit) {
   const nodes=new Map();
-  let selected=null,drag=null;
-  function select(id) { selected=id; invalidate(); }
+  const angle=panel.querySelector('input');
+  const value=panel.querySelector('output');
+  let selected=null,drag=null,anglePreview=null;
+  function closeAngle() {
+    panel.hidden=true;
+    anglePreview=null;
+    invalidate();
+  }
+  function select(id) {
+    if (selected!==id && !panel.hidden) closeAngle();
+    selected=id;
+    invalidate();
+  }
+  function resize(photo,factor,size) {
+    const frame=photo.frame?.map(n=>n*factor);
+    return {...photo,size,at:fitPhoto(photo.at,size),...(frame ? {frame} : {})};
+  }
+  panel.querySelector('button').onclick=()=>{
+    nodes.get(selected)?.querySelector('.photo-rotate').focus();
+    closeAngle();
+  };
+  angle.oninput=()=>{
+    const node=nodes.get(selected);
+    if (!node) return;
+    anglePreview=rotatePhoto(node.item,node.rotation,node.cam,Number(angle.value));
+    value.textContent=angle.value+'°';
+    invalidate();
+  };
+  angle.onchange=()=>{
+    const node=nodes.get(selected);
+    if (!node || !anglePreview) return;
+    edit(node.item,anglePreview,node.page);
+    anglePreview=null;
+    invalidate();
+  };
   function resetDrag() { drag=null; invalidate(); }
   function control(label,className,html) {
     const button=document.createElement('button');
@@ -22,7 +55,18 @@ export function photoEditor(layer,invalidate,edit) {
     const move=control('写真を移動','photo-move','');
     const size=control('写真の大きさを変える','photo-size','⤡');
     const remove=control('写真を削除','photo-remove',icon('trash'));
-    node.append(move,size,remove);
+    const rotate=control('写真の角度を調整','photo-rotate',icon('rotate'));
+    rotate.setAttribute('aria-controls',panel.id);
+    const actions=document.createElement('div');
+    actions.className='photo-edit-actions';
+    actions.append(rotate,remove);
+    node.append(move,size,actions);
+    rotate.onclick=()=>{
+      if (!panel.hidden && selected===node.item.id) { closeAngle(); return; }
+      select(node.item.id);
+      panel.hidden=false;
+      invalidate();
+    };
     remove.onclick=()=>{ edit(node.item,null,node.page); select(null); };
     move.onclick=()=>select(photo.id);
     node.onpointerdown=event=>{
@@ -42,7 +86,7 @@ export function photoEditor(layer,invalidate,edit) {
         const factor=clamp(1+2*(dx*width+dy*height)/(width*width+height*height),
           Math.min(1,38/Math.max(width,height)),1/Math.max(...start.size));
         const size=start.size.map(n=>n*factor);
-        drag.preview={...start,size,at:fitPhoto(start.at,size)};
+        drag.preview=resize(start,factor,size);
       } else {
         const origin=onPage([0,0],rotation,cam), point=onPage([dx,dy],rotation,cam);
         drag.preview={...start,at:fitPhoto(start.at.map((n,i)=>n+point[i]-origin[i]),start.size)};
@@ -67,7 +111,8 @@ export function photoEditor(layer,invalidate,edit) {
         Math.min(1,.03/Math.max(...item.size)),1/Math.max(...item.size));
       const size=item.size.map(n=>n*factor);
       const a=onPage([0,0],node.rotation,cam), b=onPage([dx,dy],node.rotation,cam);
-      edit(item,{...item,size,at:fitPhoto(item.at.map((n,i)=>n+b[i]-a[i]),size)},node.page);
+      const updated=resize(item,factor,size);
+      edit(item,{...updated,at:fitPhoto(item.at.map((n,i)=>n+b[i]-a[i]),size)},node.page);
       select(item.id);
     };
     layer.append(node);
@@ -81,13 +126,23 @@ export function photoEditor(layer,invalidate,edit) {
       const node=nodes.get(item.id) || create(item);
       nodes.set(item.id,node);
       Object.assign(node,{item,cam,rotation:view.rotation,page:number});
-      const {x,y,width,height}=photoBounds(drag?.preview?.id===item.id ? drag.preview : item,view.rotation,cam);
+      const preview=drag?.preview || anglePreview;
+      const {x,y,width,height}=photoBounds(preview?.id===item.id ? preview : item,view.rotation,cam);
       Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
       node.toggleAttribute('data-selected',selected===item.id);
+      node.querySelector('.photo-rotate').setAttribute('aria-expanded',String(!panel.hidden && selected===item.id));
+      if (!panel.hidden && selected===item.id && !anglePreview) {
+        const rotation=item.rotation||0;
+        angle.value=rotation>180 ? rotation-360 : rotation;
+        value.textContent=angle.value+'°';
+      }
     }
     for (const [id,node] of nodes) if (!seen.has(id)) { nodes.delete(id); node.remove(); }
-    if (!seen.has(selected)) selected=null;
+    if (!seen.has(selected)) {
+      selected=null;
+      if (!panel.hidden) closeAngle();
+    }
     if (drag && !seen.has(drag.start.id)) drag=null;
   }
-  return {draw,select,get preview(){return drag?.preview;}};
+  return {draw,select,closeAngle,get preview(){return drag?.preview || anglePreview;}};
 }

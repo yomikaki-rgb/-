@@ -74,7 +74,7 @@ const narrowRail=matchMedia('(max-width:759px), (max-width:1100px) and (orientat
 for (const node of all('[data-icon]')) node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
 wireSettingsCard($('stage'),$('settings'),$('settings-drag'));
 wireSettingsCard($('stage'),$('ink-panel'),$('ink-drag'));
-const photos=photoEditor($('photo-layer'),()=>renderer.invalidate(),applyEdit);
+const photos=photoEditor($('photo-layer'),$('photo-angle-panel'),()=>renderer.invalidate(),applyEdit);
 const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso,photoPreview:photos.preview}),showNotes,(_error,label)=>{
   if (label==='base') pageMessage('このページを表示できませんでした。');
   if (label==='photo') notify('写真を表示できませんでした。');
@@ -293,7 +293,6 @@ function refreshTools() {
   $('stage').dataset.mode=mode;
   $('read-open').setAttribute('aria-pressed',String(mode==='read'));
   for (const button of all('[data-mode].mode')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
-  if (mode==='photo') $('write').setAttribute('aria-pressed','true');
   $('undo').disabled=!undo.length || loading || historyBusy;
   $('redo').disabled=!redo.length || loading || historyBusy;
   refreshInk();
@@ -428,6 +427,7 @@ async function displayPage(focusAt) {
   reading.load(currentSource,book.id,desired.page);
   cancelGesture();
   toggleInk(false);
+  togglePhotoActions(false);
   renderer.clear();
   items=[];
   loading=true;
@@ -523,17 +523,13 @@ function toggleInk(open) {
 }
 function refreshInk() {
   const pen=inkKind==='pen';
-  const photo=mode==='photo';
-  $('photo-mode').setAttribute('aria-pressed',String(photo));
-  $('photo-actions').hidden=!photo;
-  for (const node of all('.ink-colors,.ink-weight,.ink-tip')) node.hidden=photo;
-  $('custom-pen').hidden=photo || !pen;
+  $('custom-pen').hidden=!pen;
   $('pen-color').value=inkStyles.pen.color;
   const {color,width,min,max,step}=inkStyles[inkKind];
   $('mark-colors').hidden=pen;
   $('pen-colors').hidden=!pen;
   for (const button of all('[data-ink]')) {
-    button.setAttribute('aria-pressed',String(!photo && button.dataset.ink===inkKind));
+    button.setAttribute('aria-pressed',String(button.dataset.ink===inkKind));
   }
   for (const button of all('#pen-colors button,#mark-colors button')) {
     button.setAttribute('aria-pressed',String(button.dataset.color===color));
@@ -572,7 +568,8 @@ function setMode(next) {
   cancelGesture();
   mode=next;
   if (next!=='track') toggleSettings(false);
-  if (next!=='mark' && next!=='photo') toggleInk(false);
+  if (next!=='mark') toggleInk(false);
+  if (next!=='photo') togglePhotoActions(false);
   if (next!=='read') {
     reading.stop();
     reading.visible(false);
@@ -1437,6 +1434,7 @@ async function closeBook() {
   source=book=view=null;
   items=[];
   toggleSettings(false);
+  togglePhotoActions(false);
   $('reader').hidden=true;
   $('library').hidden=false;
   renderShelf();
@@ -1741,9 +1739,9 @@ $('track').onclick=()=>{
 $('close-settings').onclick=()=>{ toggleSettings(false); $('track').focus(); };
 $('visibility').onclick=()=>setTracker({visible:!view.tracker.visible});
 $('reset').onclick=()=>setTracker({...TRACK_DEFAULT,anchor:[...TRACK_DEFAULT.anchor]});
-for (const button of all('[data-mode].mode:not(#write,#track)')) button.onclick=()=>setMode(button.dataset.mode);
+for (const button of all('[data-mode].mode:not(#write,#track,#photo-mode)')) button.onclick=()=>setMode(button.dataset.mode);
 $('write').onclick=()=>{
-  const writing=mode==='mark' || mode==='photo';
+  const writing=mode==='mark';
   const open=!writing || $('ink-panel').hidden;
   if (!writing) setMode('mark');
   toggleInk(open);
@@ -1752,16 +1750,23 @@ $('ink-close').onclick=()=>{ toggleInk(false); $('write').focus(); };
 for (const button of all('[data-ink]')) button.onclick=()=>{
   cancelGesture();
   inkKind=button.dataset.ink;
-  if (mode==='photo') setMode('mark');
   refreshInk();
 };
-$('photo-mode').onclick=()=>setMode('photo');
+function togglePhotoActions(open) {
+  $('photo-actions').hidden=!open;
+  $('photo-mode').setAttribute('aria-expanded',String(open));
+}
+$('photo-mode').onclick=()=>{
+  const open=mode!=='photo' || $('photo-actions').hidden;
+  if (mode!=='photo') setMode('photo');
+  togglePhotoActions(open);
+};
 let insertingPhoto=false;
 async function insertPhotos(files) {
   if (!files?.length || insertingPhoto || !renderer.cam || !book || mode!=='photo') return;
   const documentId=book.id, page=view.page;
   insertingPhoto=true;
-  $('photo-pick').disabled=$('photo-camera').disabled=true;
+  $('photo-pick').disabled=true;
   try {
     for (const file of files) {
       const {blob,aspect}=await preparePhoto(file);
@@ -1779,22 +1784,16 @@ async function insertPhotos(files) {
       const item={type:'photo',id:uid(),blob,size,at:fitPhoto(center,size)};
       applyEdit(null,item,page);
       photos.select(item.id);
-      toggleInk(false);
+      togglePhotoActions(false);
     }
   } catch (error) { alertUser('写真を挿入できませんでした。写真の形式と端末の空き容量を確認してください。'); }
-  finally { insertingPhoto=false; $('photo-pick').disabled=$('photo-camera').disabled=false; }
+  finally { insertingPhoto=false; $('photo-pick').disabled=false; }
 }
 $('photo-pick').onclick=()=>$('photo-file').click();
 $('photo-file').onchange=event=>{
   const files=[...event.target.files];
   event.target.value='';
   insertPhotos(files);
-};
-$('photo-camera').onclick=async()=>{
-  const result=await kikuWorkflow('insert');
-  if (result==='pick-photo') $('photo-file').click();
-  else if (result==='unavailable') alertUser('撮影画面を開けませんでした。');
-  else if (Array.isArray(result)) await insertPhotos(result);
 };
 $('ink-width').oninput=event=>{
   inkStyles[inkKind].width=Number(event.target.value);
@@ -1829,6 +1828,8 @@ document.addEventListener('keydown',event=>{
     if (menu) closeToolMenu(menu,true);
     else if (lasso) lassoCancel();
     else if (reading.isOpen()) reading.visible(false);
+    else if (!$('photo-angle-panel').hidden) photos.closeAngle();
+    else if (!$('photo-actions').hidden) togglePhotoActions(false);
     else if (!$('ink-panel').hidden) toggleInk(false);
     else if (!$('settings').hidden) toggleSettings(false);
     else if (rail.open) toggleRail(false,true);

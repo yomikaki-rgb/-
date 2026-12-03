@@ -117,11 +117,17 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .photo-outline[data-selected] { outline:2px solid var(--accent); outline-offset:-2px; }
 .photo-outline button { position:absolute; pointer-events:auto; touch-action:none; }
 .photo-move { inset:0; width:100%; height:100%; border:0; background:transparent; cursor:move; }
-.photo-size,.photo-remove { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--accent); border-radius:6px; background:white; color:var(--accent); }
+.photo-size,.photo-remove,.photo-rotate { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--accent); border-radius:6px; background:white; color:var(--accent); }
 .photo-size { right:0; bottom:0; font-size:1.3rem; cursor:nwse-resize; }
-.photo-remove { right:0; top:0; color:#a32637; }
-.photo-outline:not([data-selected]) :is(.photo-size,.photo-remove) { display:none; }
-#custom-pen,#photo-actions { display:flex; align-items:center; gap:8px; padding:4px 0; }
+.photo-edit-actions { position:absolute; left:0; top:0; display:flex; gap:2px; }
+.photo-edit-actions button { position:static; }
+.photo-remove { color:#a32637; }
+.photo-outline:not([data-selected]) :is(.photo-size,.photo-edit-actions) { display:none; }
+#custom-pen { display:flex; align-items:center; gap:8px; padding:4px 0; }
+#photo-actions { width:max-content; padding:5px; left:clamp(8px,42vw,360px); right:auto; }
+#photo-angle-panel { display:flex; align-items:center; gap:8px; }
+#photo-angle-panel label { white-space:nowrap; }
+#photo-angle-value { min-width:3.3em; text-align:right; font-variant-numeric:tabular-nums; }
 #pen-color { width:44px; height:36px; }
 #reading-line { position:absolute; pointer-events:none; border-radius:3px; background:var(--read-color,#c79d00); opacity:.34; }
 .stage[data-mode="read"] #scene { cursor:pointer; }
@@ -292,6 +298,7 @@ dialog p { white-space:pre-line; line-height:1.6; overflow-wrap:anywhere; }
   .tool-actions .button { padding-inline:5px; }
   .head-actions { gap:0; }
   .modes { width:100%; }
+  .modes > .mode,.note-controls { flex:1 1 auto; }
   .mode { flex:1 0 auto; flex-direction:column; gap:2px; min-width:0; padding-inline:2px; padding-block:4px; font-size:clamp(.72rem,3.2vw,.875rem); }
   .mode svg { width:19px; height:19px; }
   .note-controls { flex:1 0 auto; }
@@ -302,6 +309,10 @@ dialog p { white-space:pre-line; line-height:1.6; overflow-wrap:anywhere; }
   #page-status { font-size:.8rem; }
   .page-actions .button { font-size:.8rem; }
   .page-actions .button svg { width:18px; height:18px; }
+}
+@media (max-width:359px) {
+  .modes .mode { font-size:.68rem; }
+  .modes #notes-open { min-width:30px; }
 }
 @media (max-width:460px) {
   #rail-toggle .footer-label,#jump-open .footer-label { display:none; }
