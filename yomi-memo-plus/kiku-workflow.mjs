@@ -246,7 +246,7 @@ tslib/tslib.es6.js:
   ***************************************************************************** *)
 */
 
-function EmbeddedCamera({done}) {
+function EmbeddedCamera({done,single=false}) {
   const [files,setFiles]=Ee.useState([]);
   const [crop,setCrop]=Ee.useState(null);
   const pending=Ee.useRef(null);
@@ -257,6 +257,12 @@ function EmbeddedCamera({done}) {
     });
   }
   function saveCrop(file) {
+    if (single && file) {
+      pending.current?.(true);
+      pending.current=null;
+      done([file]);
+      return;
+    }
     if(file) setFiles(old=>[...old,file]);
     pending.current?.(Boolean(file));
     pending.current=null;
@@ -272,9 +278,9 @@ const rootNode=document.getElementById("root");
 if (rootNode) {
 const hostRoot=(0,JT.createRoot)(rootNode);
 window.yomimemoKiku = {
-  camera(done) {
+  camera(done,single=false) {
     document.body.dataset.workflow="camera";
-    hostRoot.render(TT.jsx(EmbeddedCamera,{done}));
+    hostRoot.render(TT.jsx(EmbeddedCamera,{done,single}));
   },
   crop(file,done) {
     document.body.dataset.workflow="crop";

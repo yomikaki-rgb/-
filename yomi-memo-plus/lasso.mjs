@@ -22,6 +22,7 @@ export function lassoItems(items,polygon,noteCenter) {
   }
   const inBounds=point=>point.every((n,i)=>n>=min[i] && n<=max[i]);
   return items.filter(item=>{
+    if (item.type==='photo') return insideLasso(item.at,polygon);
     if (item.type==='note') return [item.at,noteCenter(item)].filter(Boolean).some(point=>insideLasso(point,polygon));
     if (item.type!=='stroke') return false;
     return item.points.some((point,i)=>{
@@ -36,13 +37,14 @@ export function lassoItems(items,polygon,noteCenter) {
 export function lassoShift(items,delta) {
   const min=[1,1], max=[0,0];
   for (const item of items) for (const point of item.points || [item.at]) for (let i=0;i<2;i++) {
-    min[i]=Math.min(min[i],point[i]);
-    max[i]=Math.max(max[i],point[i]);
+    const radius=item.type==='photo' ? item.size[i]/2 : 0;
+    min[i]=Math.min(min[i],point[i]-radius);
+    max[i]=Math.max(max[i],point[i]+radius);
   }
   return delta.map((n,i)=>clamp(n,-min[i],1-max[i]));
 }
 
 export function shiftedLassoItems(items,delta) {
   const move=point=>point.map((n,i)=>n+delta[i]);
-  return items.map(item=>item.type==='note' ? {...item,at:move(item.at)} : {...item,points:item.points.map(move)});
+  return items.map(item=>item.points ? {...item,points:item.points.map(move)} : {...item,at:move(item.at)});
 }

@@ -14,6 +14,8 @@ import { moveNote, noteColor, noteDirection, noteInlineSize, noteLength, notePix
 import { insideLasso, lassoItems, lassoShift, shiftedLassoItems } from './lasso.mjs';
 import { wireReading } from './reading-ui.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
+import {preparePhoto,fitPhoto} from './photos.mjs';
+import {photoEditor} from './photo-editor.mjs';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -72,8 +74,10 @@ const narrowRail=matchMedia('(max-width:759px), (max-width:1100px) and (orientat
 for (const node of all('[data-icon]')) node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
 wireSettingsCard($('stage'),$('settings'),$('settings-drag'));
 wireSettingsCard($('stage'),$('ink-panel'),$('ink-drag'));
-const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso}),showNotes,(_error,label)=>{
+const photos=photoEditor($('photo-layer'),()=>renderer.invalidate(),applyEdit);
+const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso,photoPreview:photos.preview}),showNotes,(_error,label)=>{
   if (label==='base') pageMessage('このページを表示できませんでした。');
+  if (label==='photo') notify('写真を表示できませんでした。');
 });
 const reading=wireReading({
   bookTitle:()=>book?.name,
@@ -289,6 +293,7 @@ function refreshTools() {
   $('stage').dataset.mode=mode;
   $('read-open').setAttribute('aria-pressed',String(mode==='read'));
   for (const button of all('[data-mode].mode')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  if (mode==='photo') $('write').setAttribute('aria-pressed','true');
   $('undo').disabled=!undo.length || loading || historyBusy;
   $('redo').disabled=!redo.length || loading || historyBusy;
   refreshInk();
@@ -312,6 +317,7 @@ function showNotes(cam,state,stackRows) {
   const bookmark=book?.bookmark;
   let markerVisible=false;
   const rows=stackRows || (cam && state.view ? [{number:state.view.page,cam,entry:{items:state.items}}] : []);
+  photos.draw(rows,state.view,state.mode);
   reading.draw(rows,state.view?.rotation);
   const savedRow=rows.find(row=>row.number===bookmark?.page);
   if (savedRow) {
@@ -517,11 +523,17 @@ function toggleInk(open) {
 }
 function refreshInk() {
   const pen=inkKind==='pen';
+  const photo=mode==='photo';
+  $('photo-mode').setAttribute('aria-pressed',String(photo));
+  $('photo-actions').hidden=!photo;
+  for (const node of all('.ink-colors,.ink-weight,.ink-tip')) node.hidden=photo;
+  $('custom-pen').hidden=photo || !pen;
+  $('pen-color').value=inkStyles.pen.color;
   const {color,width,min,max,step}=inkStyles[inkKind];
   $('mark-colors').hidden=pen;
   $('pen-colors').hidden=!pen;
   for (const button of all('[data-ink]')) {
-    button.setAttribute('aria-pressed',String(button.dataset.ink===inkKind));
+    button.setAttribute('aria-pressed',String(!photo && button.dataset.ink===inkKind));
   }
   for (const button of all('#pen-colors button,#mark-colors button')) {
     button.setAttribute('aria-pressed',String(button.dataset.color===color));
@@ -560,7 +572,7 @@ function setMode(next) {
   cancelGesture();
   mode=next;
   if (next!=='track') toggleSettings(false);
-  if (next!=='mark') toggleInk(false);
+  if (next!=='mark' && next!=='photo') toggleInk(false);
   if (next!=='read') {
     reading.stop();
     reading.visible(false);
@@ -578,7 +590,7 @@ function editPage(before,after,index,page=view.page) {
   if (after) remaining.splice(index,0,after);
   updatePageItems(page,remaining,before?.type==='note' || after?.type==='note');
 }
-function updatePageItems(page,remaining,noteChanged=false) {
+function updatePageItems(page,remaining,noteChanged=false,persist=true) {
   const entry=renderer.stack?.pages.get(page);
   if (entry) entry.items=remaining;
   if (page===view.page) items=remaining;
@@ -587,7 +599,7 @@ function updatePageItems(page,remaining,noteChanged=false) {
     railNoteScan?.changes?.set(page,present);
     rail.setNotePage(page,present);
   }
-  queueMarks(page,remaining);
+  if (persist) queueMarks(page,remaining);
   renderer.invalidate();
 }
 function applyEdit(before,after,page=view?.page) {
@@ -895,7 +907,7 @@ function refreshNoteDirection() {
   refreshNoteStyle();
 }
 function setNoteEditing(editing) {
-  for (const node of all('#reader .tools,#reader .reader-foot,#page-rail,#note-layer')) node.inert=editing;
+  $('note-layer').inert=editing;
   $('note-editor').hidden=!editing;
 }
 function openNote(id,at,page=view?.page) {
@@ -985,7 +997,9 @@ for (const kind of ['size','color']) for (const button of all(`[data-note-${kind
     refreshNoteStyle();
   };
 }
+let pendingNoteAction=null, committingNote=false;
 function closeNote() {
+  pendingNoteAction=null;
   noteDrag=null;
   noteDraft=null;
   noteComposing=false;
@@ -995,21 +1009,53 @@ function closeNote() {
   scheduleNoteCaret();
   renderer.invalidate();
 }
-$('note-editor').onsubmit=event=>{
-  event.preventDefault();
-  if (!noteDraft) return;
+async function finishNote(action) {
+  if (!noteDraft || committingNote) return;
+  if (noteComposing) { pendingNoteAction ??= action; return; }
+  pendingNoteAction=null;
   const text=$('note-text').value;
   const {existing,page,at,size,direction,length}=noteDraft;
   const color=$('note-color').value;
-  closeNote();
-  if (!text.trim()) {
-    if (existing) applyEdit(existing,null,page);
-    return;
-  }
-  if (existing?.text===text && noteSize(existing.size)===size && noteColor(existing.color)===color &&
+  const same=existing?.text===text && noteSize(existing.size)===size && noteColor(existing.color)===color &&
       noteDirection(existing.direction)===direction && noteLength(existing.length)===length &&
-      existing.at.every((n,i)=>n===at[i])) return;
-  applyEdit(existing||null,{type:'note',id:existing?.id||uid(),at,text,size,color,direction,length},page);
+      existing.at.every((n,i)=>n===at[i]);
+  if (text.trim() && !same) {
+    committingNote=true;
+    $('note-editor').inert=true;
+    try {
+      await flush();
+      const next=itemsFor(page).slice();
+      const index=existing ? next.findIndex(item=>item.id===existing.id) : next.length;
+      if (index<0) throw new Error('メモを保存できませんでした。');
+      const after={type:'note',id:existing?.id||uid(),at,text,size,color,direction,length};
+      next.splice(index,existing ? 1 : 0,after);
+      await db.saveMarks(book.id,page,next);
+      failed.delete('marks/'+book.id+'/'+page);
+      updatePageItems(page,next,true,false);
+      recordUndo({page,before:existing,after,index});
+    } catch (error) {
+      notify(db.storageMessage(error));
+      refreshPageControls();
+      return;
+    } finally { committingNote=false; $('note-editor').inert=false; }
+  }
+  closeNote();
+  action();
+}
+const noteActionControl=target=>target.closest('.tools button,.reader-foot button,.reader-foot summary,#page-rail button,#rail-shade');
+document.addEventListener('pointerdown',event=>{
+  if (noteDraft && (noteActionControl(event.target) || event.target.closest('#note-editor [type="submit"]'))) event.preventDefault();
+},true);
+document.addEventListener('click',event=>{
+  const control=noteDraft && noteActionControl(event.target);
+  if (!control) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  finishNote(()=>{ control.focus({preventScroll:true}); control.click(); });
+},true);
+$('note-editor').onsubmit=event=>{
+  event.preventDefault();
+  finishNote(()=>{});
 };
 for (const button of noteDirectionButtons) {
   button.onpointerdown=event=>{
@@ -1059,8 +1105,13 @@ $('note-text').onblur=scheduleNoteCaret;
 $('note-text').onselect=scheduleNoteCaret;
 $('note-text').onscroll=scheduleNoteCaret;
 $('note-text').onkeyup=scheduleNoteCaret;
-$('note-text').oncompositionstart=()=>{ noteComposing=true; scheduleNoteCaret(); };
-$('note-text').oncompositionend=()=>{ noteComposing=false; scheduleNoteCaret(); };
+$('note-text').addEventListener('compositionstart',()=>{ noteComposing=true; scheduleNoteCaret(); });
+$('note-text').addEventListener('compositionend',()=>{
+  noteComposing=false;
+  scheduleNoteCaret();
+  const action=pendingNoteAction;
+  if (action) setTimeout(()=>{ if (pendingNoteAction===action) finishNote(action); },0);
+});
 $('note-text').oninput=()=>refreshNoteStyle();
 $('note-delete').onclick=()=>{
   const {existing,page}=noteDraft;
@@ -1494,7 +1545,17 @@ function palette(id,colors,handler) {
   }
 }
 palette('mark-colors',markerColors,color=>{ inkStyles.marker.color=color; refreshInk(); });
-palette('pen-colors',penColors,color=>{ inkStyles.pen.color=color; refreshInk(); });
+function setPenColor(color) {
+  inkStyles.pen.color=color;
+  try { localStorage.setItem('yomimemo-plus/pen-color',color); } catch (_) {}
+  refreshInk();
+}
+try {
+  const color=localStorage.getItem('yomimemo-plus/pen-color');
+  if (/^#[0-9a-f]{6}$/i.test(color)) inkStyles.pen.color=color;
+} catch (_) {}
+palette('pen-colors',penColors,setPenColor);
+$('pen-color').oninput=event=>setPenColor(event.target.value);
 palette('tracker-colors',trackerColors,color=>setTracker({color}));
 $('files').onchange=event=>{ importBooks([...event.target.files]); event.target.value=''; };
 $('add').onclick=()=>{
@@ -1556,6 +1617,7 @@ $('page-form').onsubmit=event=>{
   goTo(page);
 };
 $('progress').oninput=event=>{
+  if (noteDraft) return;
   const n=Number(event.target.value);
   $('progress').setAttribute('aria-valuetext',n+' / '+book.count+' ページ');
   $('seek-value').textContent=n+' / '+book.count;
@@ -1566,7 +1628,9 @@ $('progress').oninput=event=>{
 $('progress').onchange=event=>{
   clearTimeout(seekTimer);
   $('seek-value').hidden=true;
-  goTo(Number(event.target.value));
+  const page=Number(event.target.value);
+  if (noteDraft) { finishNote(()=>goTo(page)); return; }
+  goTo(page);
 };
 function closeToolMenu(menu,restoreFocus=false) {
   menu.open=false;
@@ -1679,15 +1743,58 @@ $('visibility').onclick=()=>setTracker({visible:!view.tracker.visible});
 $('reset').onclick=()=>setTracker({...TRACK_DEFAULT,anchor:[...TRACK_DEFAULT.anchor]});
 for (const button of all('[data-mode].mode:not(#write,#track)')) button.onclick=()=>setMode(button.dataset.mode);
 $('write').onclick=()=>{
-  const open=mode!=='mark' || $('ink-panel').hidden;
-  if (mode!=='mark') setMode('mark');
+  const writing=mode==='mark' || mode==='photo';
+  const open=!writing || $('ink-panel').hidden;
+  if (!writing) setMode('mark');
   toggleInk(open);
 };
 $('ink-close').onclick=()=>{ toggleInk(false); $('write').focus(); };
 for (const button of all('[data-ink]')) button.onclick=()=>{
   cancelGesture();
   inkKind=button.dataset.ink;
+  if (mode==='photo') setMode('mark');
   refreshInk();
+};
+$('photo-mode').onclick=()=>setMode('photo');
+let insertingPhoto=false;
+async function insertPhotos(files) {
+  if (!files?.length || insertingPhoto || !renderer.cam || !book || mode!=='photo') return;
+  const documentId=book.id, page=view.page;
+  insertingPhoto=true;
+  $('photo-pick').disabled=$('photo-camera').disabled=true;
+  try {
+    for (const file of files) {
+      const {blob,aspect}=await preparePhoto(file);
+      if (book?.id!==documentId || view.page!==page || mode!=='photo' || !itemsFor(page)) return;
+      const cam=renderer.cam;
+      const sideways=view.rotation%180!==0;
+      const ratio=aspect*(sideways ? cam.w/cam.h : cam.h/cam.w);
+      const visible=[Math.min(cam.w,renderer.size[0]),Math.min(cam.h,renderer.size[1])];
+      const maxWidth=Math.min(.48,.8*(sideways ? visible[1]/cam.h : visible[0]/cam.w));
+      const maxHeight=Math.min(.48,.8*(sideways ? visible[0]/cam.w : visible[1]/cam.h));
+      const height=Math.min(maxHeight,maxWidth/ratio);
+      const size=[height*ratio,height];
+      const center=onPage([Math.max(0,cam.x)+Math.min(renderer.size[0],cam.x+cam.w),
+        Math.max(0,cam.y)+Math.min(renderer.size[1],cam.y+cam.h)].map(n=>n/2),view.rotation,cam);
+      const item={type:'photo',id:uid(),blob,size,at:fitPhoto(center,size)};
+      applyEdit(null,item,page);
+      photos.select(item.id);
+      toggleInk(false);
+    }
+  } catch (error) { alertUser('写真を挿入できませんでした。写真の形式と端末の空き容量を確認してください。'); }
+  finally { insertingPhoto=false; $('photo-pick').disabled=$('photo-camera').disabled=false; }
+}
+$('photo-pick').onclick=()=>$('photo-file').click();
+$('photo-file').onchange=event=>{
+  const files=[...event.target.files];
+  event.target.value='';
+  insertPhotos(files);
+};
+$('photo-camera').onclick=async()=>{
+  const result=await kikuWorkflow('insert');
+  if (result==='pick-photo') $('photo-file').click();
+  else if (result==='unavailable') alertUser('撮影画面を開けませんでした。');
+  else if (Array.isArray(result)) await insertPhotos(result);
 };
 $('ink-width').oninput=event=>{
   inkStyles[inkKind].width=Number(event.target.value);
@@ -1712,6 +1819,7 @@ $('redo').onclick=()=>historyAction(false);
 document.addEventListener('keydown',event=>{
   if (noteDraft && event.key==='Escape' && !event.isComposing) {
     event.preventDefault();
+    if (committingNote || noteComposing) return;
     closeNote();
     return;
   }

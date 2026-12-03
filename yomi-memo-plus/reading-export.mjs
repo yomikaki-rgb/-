@@ -33,7 +33,7 @@ export async function exportReading({source,number,readPage,readMarks,format,inc
     const {width,height}=canvas;
     let blob;
     try {
-      if (marks.length) paintReadingMarks(context,marks,width,height);
+      if (marks.length) await paintReadingMarks(context,marks,width,height);
       blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     }
     finally { canvas.width=canvas.height=1; }

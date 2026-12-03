@@ -86,6 +86,7 @@
         <div id="reading-line" aria-hidden="true" hidden></div>
         <div id="line-bookmark" class="line-bookmark" data-icon="bookmark" aria-hidden="true" hidden></div>
         <div id="note-layer" class="note-layer"></div>
+        <div id="photo-layer" aria-label="写真の編集"></div>
       </div>
       <form id="note-editor" class="note-editor" aria-label="ページ上のメモ" hidden>
         <div id="note-box" class="note-box">
@@ -157,12 +158,19 @@
         <div class="ink-kinds" role="group" aria-label="書く道具">
           <button class="button" data-ink="pen" aria-pressed="false">ペン</button>
           <button class="button" data-ink="marker" aria-pressed="true">マーカー</button>
+          <button class="button" id="photo-mode" data-icon="camera" aria-pressed="false">写真</button>
+        </div>
+        <div id="photo-actions" hidden>
+          <button class="button" id="photo-camera" data-icon="camera">撮影</button>
+          <button class="button" id="photo-pick">写真を選ぶ</button>
+          <input id="photo-file" type="file" accept="image/*" hidden>
         </div>
         <div class="ink-colors">
           <span>色</span>
           <div class="palette" id="mark-colors" role="group" aria-label="マーカーの色"></div>
           <div class="palette" id="pen-colors" role="group" aria-label="ペンの色" hidden></div>
         </div>
+        <label id="custom-pen" hidden>好きな色 <input type="color" id="pen-color" value="#20232a"></label>
         <div class="setting ink-weight">
           <label for="ink-width">太さ</label>
           <input id="ink-width" type="range" min="5" max="30" step="1" value="13">

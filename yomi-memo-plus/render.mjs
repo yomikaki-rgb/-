@@ -1,4 +1,5 @@
 import { camera, clamp, onScreen, pixelScale, trackBox, turned } from './geometry.mjs';
+import {decodePhoto,drawPhoto} from './photos.mjs';
 
 const PAGE_PIXELS = 3_000_000;
 const TILE_PIXELS = 2_400_000;
@@ -55,6 +56,7 @@ export function paintExportStroke(ctx,stroke,w,h) {
 }
 
 export class PageRenderer {
+  photos=new Map();
   constructor(canvas, getState, updateNotes, onError) {
     this.canvas = canvas;
     this.context = canvas.getContext('2d',{alpha:false});
@@ -206,6 +208,19 @@ export class PageRenderer {
     const key = [view.rotation,cam.w,cam.h].join('/');
     const preview=state.lasso?.page===(state.pageNumber ?? view.page) ? state.lasso.preview : null;
     for (const original of items) {
+      if (original.type!=='photo') continue;
+      const item=state.photoPreview?.id===original.id ? state.photoPreview : preview?.get(original.id) || original;
+      let entry=this.photos.get(item.blob);
+      if (!entry) {
+        entry={};
+        this.photos.set(item.blob,entry);
+        decodePhoto(item.blob).then(image=>{ entry.image=image; this.invalidate(); },
+          ()=>this.onError(new Error('写真を表示できませんでした。'),'photo'));
+      }
+      entry.used=true;
+      if (entry.image) drawPhoto(ctx,entry.image,item,view.rotation,cam.w,cam.h);
+    }
+    for (const original of items) {
       const item=preview?.get(original.id) || original;
       if (item.type!=='stroke' || erased?.get(state.pageNumber ?? view.page)?.has(item.id)) continue;
       let cached = this.paths.get(item);
@@ -291,6 +306,10 @@ export class PageRenderer {
     }
   }
   draw() {
+    for (const [blob,entry] of this.photos) {
+      if (!entry.used) this.photos.delete(blob);
+      else entry.used=false;
+    }
     const [w,h] = this.size;
     if (!w || !h) return;
     const ratio = pixelScale(w,h,Math.min(devicePixelRatio || 1,2),SCENE_PIXELS);

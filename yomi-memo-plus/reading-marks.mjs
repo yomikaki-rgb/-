@@ -1,5 +1,6 @@
 import { noteColor, noteDirection, noteInlineSize, notePixels } from './note-style.mjs';
 import { paintExportStroke } from './render.mjs';
+import {decodePhoto,drawPhoto} from './photos.mjs';
 
 const segmenter=typeof Intl.Segmenter==='function' ? new Intl.Segmenter('ja',{granularity:'grapheme'}) : null;
 const sideways=/^[\x21-\x7e\p{Script=Latin}]$/u;
@@ -55,9 +56,12 @@ function paintNote(context,note,w,h) {
   });
 }
 
-export function paintReadingMarks(context,items,w,h) {
+export async function paintReadingMarks(context,items,w,h) {
   context.save();
   context.setTransform(1,0,0,1,0,0);
+  for (const item of items) {
+    if (item.type==='photo') drawPhoto(context,await decodePhoto(item.blob),item,0,w,h);
+  }
   context.save();
   for (const item of items) {
     if (item.type==='stroke' && item.points.length) paintExportStroke(context,item,w,h);
