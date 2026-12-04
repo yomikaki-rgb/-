@@ -125,9 +125,8 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .photo-outline:not([data-selected]) :is(.photo-size,.photo-edit-actions) { display:none; }
 #custom-pen { display:flex; align-items:center; gap:8px; padding:4px 0; }
 #photo-actions { width:max-content; padding:5px; left:clamp(8px,42vw,360px); right:auto; }
-#photo-angle-panel { display:flex; align-items:center; gap:8px; }
-#photo-angle-panel label { white-space:nowrap; }
-#photo-angle-value { min-width:3.3em; text-align:right; font-variant-numeric:tabular-nums; }
+.photo-rotate { cursor:grab; }
+.photo-rotate:active { cursor:grabbing; }
 #pen-color { width:44px; height:36px; }
 #reading-line { position:absolute; pointer-events:none; border-radius:3px; background:var(--read-color,#c79d00); opacity:.34; }
 .stage[data-mode="read"] #scene { cursor:pointer; }

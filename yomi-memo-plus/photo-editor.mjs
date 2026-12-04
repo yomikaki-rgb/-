@@ -1,19 +1,11 @@
-import {clamp,onPage} from './geometry.mjs';
+import {clamp,mod,onPage} from './geometry.mjs';
 import {fitPhoto,photoBounds,rotatePhoto} from './photos.mjs';
 import {icon} from './icons.mjs';
 
-export function photoEditor(layer,panel,invalidate,edit) {
+export function photoEditor(layer,invalidate,edit) {
   const nodes=new Map();
-  const angle=panel.querySelector('input');
-  const value=panel.querySelector('output');
-  let selected=null,drag=null,anglePreview=null;
-  function closeAngle() {
-    panel.hidden=true;
-    anglePreview=null;
-    invalidate();
-  }
+  let selected=null,drag=null;
   function select(id) {
-    if (selected!==id && !panel.hidden) closeAngle();
     selected=id;
     invalidate();
   }
@@ -21,24 +13,6 @@ export function photoEditor(layer,panel,invalidate,edit) {
     const frame=photo.frame?.map(n=>n*factor);
     return {...photo,size,at:fitPhoto(photo.at,size),...(frame ? {frame} : {})};
   }
-  panel.querySelector('button').onclick=()=>{
-    nodes.get(selected)?.querySelector('.photo-rotate').focus();
-    closeAngle();
-  };
-  angle.oninput=()=>{
-    const node=nodes.get(selected);
-    if (!node) return;
-    anglePreview=rotatePhoto(node.item,node.rotation,node.cam,Number(angle.value));
-    value.textContent=angle.value+'°';
-    invalidate();
-  };
-  angle.onchange=()=>{
-    const node=nodes.get(selected);
-    if (!node || !anglePreview) return;
-    edit(node.item,anglePreview,node.page);
-    anglePreview=null;
-    invalidate();
-  };
   function resetDrag() { drag=null; invalidate(); }
   function control(label,className,html) {
     const button=document.createElement('button');
@@ -55,34 +29,37 @@ export function photoEditor(layer,panel,invalidate,edit) {
     const move=control('写真を移動','photo-move','');
     const size=control('写真の大きさを変える','photo-size','⤡');
     const remove=control('写真を削除','photo-remove',icon('trash'));
-    const rotate=control('写真の角度を調整','photo-rotate',icon('rotate'));
-    rotate.setAttribute('aria-controls',panel.id);
+    const rotate=control('ドラッグして写真を回転','photo-rotate',icon('rotate'));
     const actions=document.createElement('div');
     actions.className='photo-edit-actions';
     actions.append(rotate,remove);
     node.append(move,size,actions);
-    rotate.onclick=()=>{
-      if (!panel.hidden && selected===node.item.id) { closeAngle(); return; }
-      select(node.item.id);
-      panel.hidden=false;
-      invalidate();
-    };
     remove.onclick=()=>{ edit(node.item,null,node.page); select(null); };
     move.onclick=()=>select(photo.id);
     node.onpointerdown=event=>{
-      if (drag || event.button!==0 || ![move,size].includes(event.target)) return;
+      const button=event.target.closest('button');
+      if (drag || event.button!==0 || ![move,size,rotate].includes(button)) return;
       event.preventDefault();
       select(photo.id);
       node.setPointerCapture(event.pointerId);
       const {width,height}=photoBounds(node.item,node.rotation,node.cam);
+      const rect=node.getBoundingClientRect();
+      const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
       drag={id:event.pointerId,start:node.item,page:node.page,x:event.clientX,y:event.clientY,
-        cam:node.cam,rotation:node.rotation,resize:event.target===size,width,height};
+        cam:node.cam,rotation:node.rotation,resize:button===size,turn:button===rotate,width,height,
+        cx,cy,initialAngle:Math.atan2(event.clientY-cy,event.clientX-cx)};
     };
     node.onpointermove=event=>{
       if (drag?.id!==event.pointerId || !node.hasPointerCapture(event.pointerId)) return;
       const {start,cam,rotation,width,height}=drag;
       const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-      if (drag.resize) {
+      if (drag.turn) {
+        const x=event.clientX-drag.cx,y=event.clientY-drag.cy;
+        if (Math.hypot(x,y)<5) return;
+        const delta=Math.round((Math.atan2(y,x)-drag.initialAngle)*180/Math.PI);
+        const angle=mod((start.rotation||0)+delta+180,360)-180;
+        drag.preview=delta%360 ? rotatePhoto(start,rotation,cam,angle) : null;
+      } else if (drag.resize) {
         const factor=clamp(1+2*(dx*width+dy*height)/(width*width+height*height),
           Math.min(1,38/Math.max(width,height)),1/Math.max(...start.size));
         const size=start.size.map(n=>n*factor);
@@ -105,6 +82,12 @@ export function photoEditor(layer,panel,invalidate,edit) {
       event.preventDefault();
       event.stopPropagation();
       const item=node.item, cam=node.cam;
+      if (event.target===rotate && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+        const delta=event.key==='ArrowLeft' ? -1 : 1;
+        const angle=mod((item.rotation||0)+delta+180,360)-180;
+        edit(item,rotatePhoto(item,node.rotation,cam,angle),node.page);
+        return;
+      }
       const dx=event.key==='ArrowLeft' ? -8 : event.key==='ArrowRight' ? 8 : 0;
       const dy=event.key==='ArrowUp' ? -8 : event.key==='ArrowDown' ? 8 : 0;
       const factor=clamp(dx||dy ? 1 : event.key==='-' ? .92 : 1.08,
@@ -126,23 +109,14 @@ export function photoEditor(layer,panel,invalidate,edit) {
       const node=nodes.get(item.id) || create(item);
       nodes.set(item.id,node);
       Object.assign(node,{item,cam,rotation:view.rotation,page:number});
-      const preview=drag?.preview || anglePreview;
+      const preview=drag?.preview;
       const {x,y,width,height}=photoBounds(preview?.id===item.id ? preview : item,view.rotation,cam);
       Object.assign(node.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
       node.toggleAttribute('data-selected',selected===item.id);
-      node.querySelector('.photo-rotate').setAttribute('aria-expanded',String(!panel.hidden && selected===item.id));
-      if (!panel.hidden && selected===item.id && !anglePreview) {
-        const rotation=item.rotation||0;
-        angle.value=rotation>180 ? rotation-360 : rotation;
-        value.textContent=angle.value+'°';
-      }
     }
     for (const [id,node] of nodes) if (!seen.has(id)) { nodes.delete(id); node.remove(); }
-    if (!seen.has(selected)) {
-      selected=null;
-      if (!panel.hidden) closeAngle();
-    }
+    if (!seen.has(selected)) selected=null;
     if (drag && !seen.has(drag.start.id)) drag=null;
   }
-  return {draw,select,closeAngle,get preview(){return drag?.preview || anglePreview;}};
+  return {draw,select,get preview(){return drag?.preview;}};
 }

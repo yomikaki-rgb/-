@@ -74,7 +74,7 @@ const narrowRail=matchMedia('(max-width:759px), (max-width:1100px) and (orientat
 for (const node of all('[data-icon]')) node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
 wireSettingsCard($('stage'),$('settings'),$('settings-drag'));
 wireSettingsCard($('stage'),$('ink-panel'),$('ink-drag'));
-const photos=photoEditor($('photo-layer'),$('photo-angle-panel'),()=>renderer.invalidate(),applyEdit);
+const photos=photoEditor($('photo-layer'),()=>renderer.invalidate(),applyEdit);
 const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso,photoPreview:photos.preview}),showNotes,(_error,label)=>{
   if (label==='base') pageMessage('このページを表示できませんでした。');
   if (label==='photo') notify('写真を表示できませんでした。');
@@ -1828,7 +1828,6 @@ document.addEventListener('keydown',event=>{
     if (menu) closeToolMenu(menu,true);
     else if (lasso) lassoCancel();
     else if (reading.isOpen()) reading.visible(false);
-    else if (!$('photo-angle-panel').hidden) photos.closeAngle();
     else if (!$('photo-actions').hidden) togglePhotoActions(false);
     else if (!$('ink-panel').hidden) toggleInk(false);
     else if (!$('settings').hidden) toggleSettings(false);
