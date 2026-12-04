@@ -16,6 +16,7 @@ import { wireReading } from './reading-ui.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
 import {preparePhoto,fitPhoto} from './photos.mjs';
 import {photoEditor} from './photo-editor.mjs';
+import {wirePhotoCrop} from './photo-crop.mjs';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -74,7 +75,7 @@ const narrowRail=matchMedia('(max-width:759px), (max-width:1100px) and (orientat
 for (const node of all('[data-icon]')) node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
 wireSettingsCard($('stage'),$('settings'),$('settings-drag'));
 wireSettingsCard($('stage'),$('ink-panel'),$('ink-drag'));
-const photos=photoEditor($('photo-layer'),()=>renderer.invalidate(),applyEdit);
+const photos=photoEditor($('photo-layer'),()=>renderer.invalidate(),applyEdit,wirePhotoCrop($('photo-crop'),applyEdit));
 const renderer=new PageRenderer($('scene'),()=>({view,mode,items,stroke,erased,previewPage,lasso,photoPreview:photos.preview}),showNotes,(_error,label)=>{
   if (label==='base') pageMessage('このページを表示できませんでした。');
   if (label==='photo') notify('写真を表示できませんでした。');
@@ -543,7 +544,7 @@ function refreshInk() {
   $('ink-width-value').textContent=width;
 }
 function hasModal() {
-  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','kiku-dialog','save-reading-dialog'].some(id=>$(id).open);
+  return Boolean(noteDraft) || ['dialog','jump-dialog','notes-dialog','kiku-dialog','save-reading-dialog','photo-crop'].some(id=>$(id).open);
 }
 function railOverlay() {
   return narrowRail.matches && rail.open;

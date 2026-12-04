@@ -117,7 +117,7 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .photo-outline[data-selected] { outline:2px solid var(--accent); outline-offset:-2px; }
 .photo-outline button { position:absolute; pointer-events:auto; touch-action:none; }
 .photo-move { inset:0; width:100%; height:100%; border:0; background:transparent; cursor:move; }
-.photo-size,.photo-remove,.photo-rotate { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--accent); border-radius:6px; background:white; color:var(--accent); }
+.photo-size,.photo-remove,.photo-rotate,.photo-crop { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--accent); border-radius:6px; background:white; color:var(--accent); }
 .photo-size { right:0; bottom:0; font-size:1.3rem; cursor:nwse-resize; }
 .photo-edit-actions { position:absolute; left:0; top:0; display:flex; gap:2px; }
 .photo-edit-actions button { position:static; }
@@ -127,6 +127,18 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 #photo-actions { width:max-content; padding:5px; left:clamp(8px,42vw,360px); right:auto; }
 .photo-rotate { cursor:grab; }
 .photo-rotate:active { cursor:grabbing; }
+#photo-crop { width:min(640px,calc(100% - 20px)); }
+.crop-surface { position:relative; height:min(52dvh,440px); min-height:110px; overflow:hidden; background:#e8eeef; border-radius:8px; margin-block:8px; }
+.crop-sheet { position:absolute; top:50%; left:50%; }
+.crop-sheet img { display:block; width:100%; height:100%; user-select:none; }
+.crop-selection { position:absolute; border:2px solid white; outline:1px solid #07564e; box-shadow:0 0 0 100vmax #0007; pointer-events:none; }
+.crop-selection button { position:absolute; display:grid; place-items:center; width:36px; height:36px; border:0; border-radius:50%; background:transparent; transform:translate(-50%,-50%); pointer-events:auto; touch-action:none; }
+.crop-selection button::before { content:""; display:block; width:16px; height:16px; background:white; border:2px solid #07564e; border-radius:50%; }
+.crop-selection button:nth-child(even) { left:100%; }
+.crop-selection button:nth-child(n+3) { top:100%; }
+.crop-selection button:nth-child(-n+2) { top:0; }
+.crop-selection button:nth-child(odd) { left:0; }
+#photo-crop .dialog-actions { flex-wrap:wrap; }
 #pen-color { width:44px; height:36px; }
 #reading-line { position:absolute; pointer-events:none; border-radius:3px; background:var(--read-color,#c79d00); opacity:.34; }
 .stage[data-mode="read"] #scene { cursor:pointer; }

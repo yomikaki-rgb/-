@@ -21,6 +21,7 @@ const paths = {
   undo:'<path d="m9 4-6 6 6 6m-6-6h12a6 6 0 0 1 0 12"/>',
   redo:'<path d="m15 4 6 6-6 6m6-6H9a6 6 0 0 0 0 12"/>',
   rotate:'<path d="M20 10a8 8 0 1 1-3-5.5L20 7m0-5v5h-5"/>',
+  crop:'<path d="M6 2v16h16M2 6h16v16"/>',
   close:'<path d="m5 5 14 14M19 5 5 19"/>',
   bar:'<rect x="3" y="9" width="18" height="6" rx="2" fill="#77c8bc"/>',
   window:'<path d="M3 7h18v3H3zm0 7h18v3H3z" fill="#77c8bc"/>',

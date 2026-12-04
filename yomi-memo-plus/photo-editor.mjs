@@ -2,7 +2,7 @@ import {clamp,mod,onPage} from './geometry.mjs';
 import {fitPhoto,photoBounds,rotatePhoto} from './photos.mjs';
 import {icon} from './icons.mjs';
 
-export function photoEditor(layer,invalidate,edit) {
+export function photoEditor(layer,invalidate,edit,crop) {
   const nodes=new Map();
   let selected=null,drag=null;
   function select(id) {
@@ -30,11 +30,13 @@ export function photoEditor(layer,invalidate,edit) {
     const size=control('写真の大きさを変える','photo-size','⤡');
     const remove=control('写真を削除','photo-remove',icon('trash'));
     const rotate=control('ドラッグして写真を回転','photo-rotate',icon('rotate'));
+    const trim=control('写真を切り取る','photo-crop',icon('crop'));
     const actions=document.createElement('div');
     actions.className='photo-edit-actions';
-    actions.append(rotate,remove);
+    actions.append(rotate,trim,remove);
     node.append(move,size,actions);
     remove.onclick=()=>{ edit(node.item,null,node.page); select(null); };
+    trim.onclick=()=>crop(node.item,node.rotation,node.cam,node.page);
     move.onclick=()=>select(photo.id);
     node.onpointerdown=event=>{
       const button=event.target.closest('button');

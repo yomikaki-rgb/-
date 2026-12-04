@@ -238,6 +238,27 @@
     </footer>
   </main>
 
+  <dialog id="photo-crop" aria-labelledby="photo-crop-title">
+    <form>
+      <h2 id="photo-crop-title">写真の切り取り</h2>
+      <div class="crop-surface">
+        <div class="crop-sheet">
+          <img alt="" draggable="false">
+          <div class="crop-selection">
+            <button type="button" aria-label="写真の左上を調整"></button>
+            <button type="button" aria-label="写真の右上を調整"></button>
+            <button type="button" aria-label="写真の左下を調整"></button>
+            <button type="button" aria-label="写真の右下を調整"></button>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button" id="photo-crop-reset">全体に戻す</button>
+        <button type="button" class="button" id="photo-crop-cancel">キャンセル</button>
+        <button type="submit" class="button primary">完了</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="jump-dialog" aria-labelledby="jump-title">
     <form id="page-form" novalidate>
       <h2 id="jump-title">ページ移動</h2>
