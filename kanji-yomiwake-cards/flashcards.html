@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js" defer></script><script src="app.js" defer></script></head>
+<body data-mode="flashcards">
+<div class="shell" id="app">
+ <header class="top"><div class="brand"><h1>フラッシュカード</h1></div></header>
+ <p id="loadStatus" role="status">教材を読み込んでいます…</p>
+ <main id="main" hidden>
+ <p id="rosterNotice" class="print-error" role="status" hidden></p>
+ <div id="rosterHome">
+  <section class="panel" aria-labelledby="studentsTitle">
+   <h2 id="studentsTitle">生徒を選ぶ</h2>
+   <form id="studentForm" class="toolbar"><input class="field grow" id="newStudentName" maxlength="40" required aria-label="新しい生徒の名前" placeholder="新しい生徒の名前"><button class="primary">生徒を登録</button></form>
+   <div id="studentList" class="toolbar"></div>
+   <div class="toolbar"><button id="exportStudent">選択中の生徒をファイルに保存</button><button id="importStudent">保存ファイルを読み込む</button><button id="deleteStudent">選択中の生徒を削除</button><input id="studentFile" type="file" accept="application/json,.json" hidden></div>
+  </section>
+  <section class="panel" aria-labelledby="setsTitle"><div class="section-line"><h2 id="setsTitle">練習セット</h2><button class="primary" id="newSet" disabled>セットを作る</button></div><div id="setsList" class="practice-sets"></div></section>
+  <details class="panel" id="oldHistory" hidden><summary>以前のヒント記録（生徒・セットの登録前）</summary><ul id="oldRecords"></ul></details>
+ </div>
+ <section class="panel" id="setRecordsPanel" hidden><div class="section-line"><h2 id="setRecordsTitle" tabindex="-1">ヒントの記録</h2><button id="closeRecords">一覧に戻る</button></div><label>表示 <select id="recordScope"><option value="latest">前回の練習</option><option value="all">すべての練習</option></select></label><div id="setRecords"></div></section>
+ <section class="panel" id="setEditor" aria-labelledby="chooseTitle" hidden>
+ <div class="section-line"><h2 id="chooseTitle">練習セットを作る</h2><button id="cancelSet" type="button">一覧に戻る</button><span class="muted" id="catalogCount"></span></div>
+ <form class="toolbar" id="setForm"><label>セット名 <input class="field" id="setName" maxlength="60" required></label><button class="primary" type="submit">セットを保存</button></form><p id="setNotice" class="print-error" role="status" hidden></p>
+ <div class="toolbar"><input class="field grow" id="search" type="search" placeholder="漢字・ことば・読みで検索" aria-label="漢字・ことば・読みで検索"><label>学年 <select id="grade"><option value="0">すべて</option><option value="1">1年生</option><option value="2">2年生</option><option value="3">3年生</option><option value="4">4年生</option><option value="5">5年生</option><option value="6">6年生</option></select></label><label>並び順 <select id="sort"><option value="kana">音読み五十音順</option><option value="textbook">教科書順</option></select></label></div>
+ <div class="toolbar"><label class="check"><input id="registered" type="checkbox" checked>教材がある漢字だけ</label><span class="legend">青：教材あり ／ 白：未登録</span></div>
+ <div class="toolbar"><span id="resultCount" role="status" class="count"></span><button id="selectVisible">表示中の教材をすべて選択</button><button id="clear">選択を解除</button></div>
+ <div class="kanji-grid" id="catalog"></div>
+ <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count"></span></h3><p id="dragHelp" class="small muted">左端のつまみをドラッグして並べ替え</p></div><ol id="selection" class="selection"></ol><p id="reorderStatus" class="visually-hidden" role="status"></p><span id="keyboardSortHelp" class="visually-hidden">上・下キーで移動できます。</span>
+ </section>
+ <section class="panel" id="practiceSettings" aria-labelledby="settingsTitle" hidden><h2 id="settingsTitle">表示の設定</h2>
+ <fieldset class="ruby-options"><legend>ルビ</legend><div class="toolbar"><label class="check"><input id="rubyOther" type="checkbox" checked>対象漢字以外</label><label id="rubyGradeField">対象漢字以外の範囲 <select id="rubyGrade"><option value="all">すべて</option><option value="grade-1">1年生以上</option><option value="grade-2">2年生以上</option><option value="grade-3">3年生以上</option><option value="grade-4">4年生以上</option><option value="grade-5">5年生以上</option><option value="grade-6">6年生以上</option></select></label></div></fieldset>
+ <div class="toolbar"><label class="check"><input id="pictures" type="checkbox" checked>イラスト</label><label class="check"><input id="highlight" type="checkbox" checked>対象漢字の強調</label><label>文字サイズ <select id="fontSize"><option value="24">小（24px）</option><option value="32" selected>中（32px）</option><option value="40">大（40px）</option><option value="48">特大（48px）</option></select></label></div>
+ <div class="toolbar"><label>文字の向き <select id="direction"><option value="horizontal">横書き</option><option value="vertical">縦書き</option></select></label><label>提示順 <select id="order"><option value="selected">選択順</option><option value="random">ランダム</option></select></label><button id="reshuffle">もう一度ランダムにする</button></div>
+ </section>
+ <section class="panel" id="practice" aria-labelledby="practiceTitle" hidden><div class="section-line"><h2 id="practiceTitle" tabindex="-1">練習</h2><button id="leavePractice" type="button">セット一覧に戻る</button><span id="position" class="count" aria-live="polite"></span></div><div id="cards"></div><p id="hintStatus" class="visually-hidden" role="status"></p><div class="navigation"><button id="prev">前へ</button><button id="next" class="primary">次へ</button></div><details class="hint-history" id="hintHistory"><summary id="hintRecordCount">ヒントの記録（0箇所）</summary><p class="small muted">今回の練習で表示したヒントです。</p><p id="hintSaveNotice" role="status" hidden>ブラウザーに保存できませんでした。この画面を開いている間は記録を確認できます。</p><ul id="hintRecords"></ul></details></section>
+ <footer><a href="README.html" target="_blank" rel="noopener">使い方</a></footer>
+ </main>
+</div>
+</body></html>

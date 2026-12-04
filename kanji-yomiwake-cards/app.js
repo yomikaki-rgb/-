@@ -1,18 +1,20 @@
 'use strict';
 (() => {
- const $=id=>document.getElementById(id), key='kanji-yomiwake-v1';
+ const $=id=>document.getElementById(id);
+ const flashcardMode=document.body.dataset.mode==='flashcards';
+ const key=flashcardMode?'kanji-yomiwake-practice-settings-v1':'kanji-yomiwake-v1';
+ let roster=null;
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const controls=['rubyTarget','rubyOther','rubyGrade','flashcards','pictures','highlight','fontSize','direction','view','order','paper','perPage','imageSize'];
- const hintKey='kanji-yomiwake-hints-v1';
+ const controls=['rubyTarget','rubyOther','rubyGrade','pictures','highlight','fontSize','direction','view','order','paper','perPage','imageSize'].filter(id=>$(id));
  const revealedHints=new Map();
  const hintRecords=new Map();
  let catalog=[],materials=[],byId=new Map(),gradeByKanji=new Map(),selected=[],sequence=[],index=0,previewSerial=0;
  const kana=s=>s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase();
  function settings(){return Object.fromEntries(controls.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));}
- function save(){try{localStorage.setItem(key,JSON.stringify({selected,settings:settings()}));}catch{}}
- function restore(){try{const s=JSON.parse(localStorage.getItem(key)||'null');if(!s)return;selected=[...new Set((s.selected||[]).filter(id=>byId.has(id)))];for(const id of controls){const v=s.settings?.[id];if($(id).type==='checkbox'){if(typeof v==='boolean')$(id).checked=v;}else if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+ function save(){try{localStorage.setItem(key,JSON.stringify({selected:flashcardMode?[]:selected,settings:settings()}));}catch{}}
+ function restore(){try{const s=JSON.parse(localStorage.getItem(key)||'null');if(!s)return;if(!flashcardMode)selected=[...new Set((s.selected||[]).filter(id=>byId.has(id)))];for(const id of controls){const v=s.settings?.[id];if($(id).type==='checkbox'){if(typeof v==='boolean')$(id).checked=v;}else if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
   const oldMode=s.settings?.ruby;
-  if(typeof s.settings?.rubyTarget!=='boolean'&&typeof oldMode==='string'){
+  if(!flashcardMode&&typeof s.settings?.rubyTarget!=='boolean'&&typeof oldMode==='string'){
    $('rubyTarget').checked=['all','target'].includes(oldMode);
    $('rubyOther').checked=oldMode!=='target'&&oldMode!=='none';
    if([...$('rubyGrade').options].some(option=>option.value===oldMode))$('rubyGrade').value=oldMode;
@@ -33,7 +35,7 @@
     <button type="button" data-remove="${escape(id)}" aria-label="${escape(material.title)}を選択から外す">外す</button>
    </div></li>`;
   }).join(''):'<li class="muted">上の一覧から使う教材を選んでください。</li>';
-  $('preview').disabled=!selected.length;
+  if(!flashcardMode)$('preview').disabled=!selected.length;
  }
 
  function reorder(id, position, restoreFocus=false){
@@ -137,39 +139,36 @@
    const className=target?`class="target ${$('highlight').checked?'emphasis':''}"`:'';
    if(target&&flashcard)return hintMarkup(material,token,position,className);
    const show=target
-    ? $('rubyTarget').checked
+    ? $('rubyTarget')?.checked
     : $('rubyOther').checked&&(!minimumGrade||[...token.text].some(character=>(gradeByKanji.get(character)??0)>=minimumGrade));
    return `<ruby ${className}>${escape(token.text)}<rt ${show?'':'style="visibility:hidden" aria-hidden="true"'}>${escape(token.ruby)}</rt></ruby>`;
   }).join('');
  }
  function card(material, forPrint=false){
-  const flashcard=!forPrint&&$('flashcards').checked;
+  const flashcard=!forPrint&&flashcardMode;
   const grade=forPrint?'':`<span class="grade">${material.grade}年生</span>`;
   return `<article class="reading-card ${$('direction').value}${flashcard?' flashcard':''}" data-material="${escape(material.id)}"><div class="card-head"><span class="target-glyph">${escape(material.kanji)}</span>${grade}</div><div class="reading-body"><div class="text-wrap"><p class="sentence">${sentence(material,flashcard)}</p></div>${picture(material)}</div></article>`;
  }
 
- function restoreHintRecords(){
-  try{
-   const records=JSON.parse(localStorage.getItem(hintKey)??'[]');
-   for(const record of records){
-    const material=byId.get(record.materialId);
-    const token=material?.tokens[record.position];
-    if(token?.text!==material?.kanji||!token?.ruby||record.reading!==token.ruby)continue;
-    if(!Number.isInteger(record.count)||record.count<1||record.count>[...token.ruby].length)continue;
-    hintRecords.set(hintIdentity(material,record.position),record);
-   }
-  }catch{}
+ function validHint(record){
+  if(!record||!Number.isInteger(record.position))return false;
+  const material=byId.get(record.materialId);
+  const token=material?.tokens[record.position];
+  return Boolean(token?.ruby&&token.text===material.kanji&&token.ruby===record.reading&&
+   Number.isInteger(record.count)&&record.count>0&&record.count<=[...token.ruby].length);
+ }
+
+ function describeHint(record){
+  const material=byId.get(record.materialId);
+  const occurrence=material.tokens.slice(0,record.position+1).filter(token=>token.text===material.kanji).length;
+  const shown=[...record.reading].slice(0,record.count).join('');
+  return `<li>${escape(material.title)}の${occurrence}つ目の「${escape(material.kanji)}」　${record.count}文字「${escape(shown)}」</li>`;
  }
 
  function renderHintRecords(){
   const records=[...hintRecords.values()];
   $('hintRecordCount').textContent=`ヒントの記録（${records.length}箇所）`;
-  $('hintRecords').innerHTML=records.length?records.map(record=>{
-   const material=byId.get(record.materialId);
-   const occurrence=material.tokens.slice(0,record.position+1).filter(token=>token.text===material.kanji).length;
-   const shown=[...record.reading].slice(0,record.count).join('');
-   return `<li>${escape(material.title)}の${occurrence}つ目の「${escape(material.kanji)}」　${record.count}文字「${escape(shown)}」</li>`;
-  }).join(''):'<li>ヒントの記録はまだありません。</li>';
+  $('hintRecords').innerHTML=records.length?records.map(describeHint).join(''):'<li>ヒントの記録はまだありません。</li>';
  }
 
  function revealHint(button){
@@ -187,18 +186,14 @@
   $('hintStatus').textContent=`${token.text}のヒント、${count}文字。 ${shown}`;
   const previousCount=hintRecords.get(identity)?.count??0;
   if(count<=previousCount)return;
-  hintRecords.set(identity,{materialId:material.id,position,reading:token.ruby,count});
-  try{
-   localStorage.setItem(hintKey,JSON.stringify([...hintRecords.values()]));
-   $('hintSaveNotice').hidden=true;
-  }catch{
-   $('hintSaveNotice').hidden=false;
-  }
+  const record={materialId:material.id,position,reading:token.ruby,count};
+  hintRecords.set(identity,record);
+  $('hintSaveNotice').hidden=roster.record(record);
   renderHintRecords();
  }
- function applyStyles(){document.documentElement.style.setProperty('--text-size',$('fontSize').value+'px');document.documentElement.style.setProperty('--image-width',$('imageSize').value+'mm');}
- function renderCards(){applyStyles();$('rubyGradeField').hidden=!$('rubyOther').checked;$('rubyGrade').disabled=!$('rubyOther').checked;$('hintHistory').hidden=!$('flashcards').checked&&!hintRecords.size;const all=$('view').value==='list';$('cards').innerHTML=sequence.length?(all?sequence:[sequence[index]]).map(id=>card(byId.get(id))).join(''):'<p class="empty">教材を選ぶと、ここに文章が表示されます。</p>';$('position').textContent=sequence.length?(all?`${sequence.length}教材`:`${index+1} / ${sequence.length}`):'0教材';$('prev').disabled=all||index===0||!sequence.length;$('next').disabled=all||index>=sequence.length-1||!sequence.length;$('reshuffle').disabled=$('order').value!=='random'||sequence.length<2;}
- function updateSelection(){syncSequence();renderCatalog();renderSelection();renderCards();save();}
+ function applyStyles(){document.documentElement.style.setProperty('--text-size',$('fontSize').value+'px');if($('imageSize'))document.documentElement.style.setProperty('--image-width',$('imageSize').value+'mm');}
+ function renderCards(){applyStyles();$('rubyGradeField').hidden=!$('rubyOther').checked;$('rubyGrade').disabled=!$('rubyOther').checked;const all=$('view')?.value==='list';$('cards').innerHTML=sequence.length?(all?sequence:[sequence[index]]).map(id=>card(byId.get(id))).join(''):'<p class="empty">教材を選ぶと、ここに文章が表示されます。</p>';$('position').textContent=sequence.length?(all?`${sequence.length}教材`:`${index+1} / ${sequence.length}`):'0教材';$('prev').disabled=all||index===0||!sequence.length;$('next').disabled=all||index>=sequence.length-1||!sequence.length;$('reshuffle').disabled=$('order').value!=='random'||sequence.length<2;}
+ function updateSelection(){syncSequence();renderCatalog();renderSelection();renderCards();if(!flashcardMode)save();}
  function header(page){const s=document.createElement('section');s.className='paper';s.innerHTML=`<header class="paper-header"><h2>漢字の読み分け</h2><div class="paper-meta"><span>名前：${escape($('studentName').value)||'＿＿＿＿＿＿＿＿'}</span><span>日付：＿＿月＿＿日</span></div></header><div class="paper-content"></div><footer class="paper-footer">${page}</footer>`;return s;}
  async function settleImages(root){let failed=false;await Promise.all([...root.querySelectorAll('img')].map(img=>new Promise(resolve=>{if(img.complete){if(!img.naturalWidth)failed=true;resolve();return;}const timer=setTimeout(()=>{failed=true;resolve();},15000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);failed=true;resolve();};})));if(document.fonts)await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return !failed;}
  function overflows(el){return el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1;}
@@ -224,20 +219,50 @@
    updateSelection();
   };
   bindReordering();
-  $('cards').addEventListener('click',event=>{
+  if(flashcardMode)$('cards').addEventListener('click',event=>{
    const button=event.target.closest('[data-hint-position]');
    if(button)revealHint(button);
   });
   for(const id of controls)$(id).addEventListener('change',()=>{if(id==='order')syncSequence(true);renderCards();save();});
   $('reshuffle').onclick=()=>{syncSequence(true);renderCards();};$('prev').onclick=()=>{if(index>0){index--;renderCards();}};$('next').onclick=()=>{if(index<sequence.length-1){index++;renderCards();}};
+  if(!flashcardMode){
   $('preview').onclick=()=>buildPreview().catch(e=>{$('printNotice').className='print-error';$('printNotice').textContent='プレビューを作成できませんでした：'+e.message;});
   $('closePreview').onclick=()=>{previewSerial++;document.body.classList.remove('preview','print-ready');$('printWorkspace').hidden=true;$('preview').focus();};
   $('print').onclick=()=>{if(document.body.classList.contains('print-ready'))window.print();};
-  document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select')||document.body.classList.contains('preview'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();});
+  }
+  document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select')||$('practice').hidden||document.body.classList.contains('preview'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();});
  }
  async function init(){try{if(location.protocol==='file:')throw Error('このアプリは教材JSONを読み込みます。フォルダー内の「ローカル起動.cmd」で起動するか、フォルダー一式をWebサーバーに公開してください。');const results=await Promise.all(['data/catalog.json','data/materials.json'].map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p+' を読み込めません');return r.json();}));catalog=results[0].kanji;materials=results[1].materials;if(!Array.isArray(catalog)||!Array.isArray(materials))throw Error('教材ファイルの形式を確認してください。');const ids=new Set();for(const m of materials){if(!m.id||ids.has(m.id)||!Array.isArray(m.tokens)||m.tokens.map(t=>t.text).join('')!==m.text||!catalog.some(c=>c.kanji===m.kanji)||m.tokens.some(t=>t.text.includes(m.kanji)&&t.text!==m.kanji))throw Error('教材のID・本文・対象漢字の区切りを確認してください。');if(m.image&&!/^images\/[\w.\/-]+$/.test(m.image))throw Error('画像はimagesフォルダーの相対パスで指定してください。');ids.add(m.id);}
   gradeByKanji=new Map(catalog.map(entry=>[entry.kanji,entry.grade]));
-  byId=new Map(materials.map(m=>[m.id,m]));selected=materials.map(m=>m.id);restore();restoreHintRecords();renderHintRecords();syncSequence(true);bind();renderCatalog();renderSelection();renderCards();$('catalogCount').textContent=`${catalog.length.toLocaleString()}字 ／ ${materials.length}教材`;$('main').hidden=false;$('loadStatus').hidden=true;
+  byId=new Map(materials.map(material=>[material.id,material]));
+  selected=flashcardMode?[]:materials.map(material=>material.id);
+  restore();syncSequence(true);bind();renderCatalog();renderSelection();renderCards();
+  $('catalogCount').textContent=`${catalog.length.toLocaleString()}字 ／ ${materials.length}教材`;
+  if(flashcardMode){
+   roster=window.startFlashcardRoster({
+    byId,escape,describeHint,validHint,
+    chooseMaterials(ids){
+     if(ids){selected=ids.filter(id=>byId.has(id));updateSelection();}
+     return [...selected];
+    },
+    startPractice(ids){
+     selected=ids.filter(id=>byId.has(id));sequence=[];index=0;
+     syncSequence(true);renderCards();renderHintRecords();
+    },
+    stopPractice(){
+     revealedHints.clear();hintRecords.clear();
+     $('hintSaveNotice').hidden=true;$('hintStatus').textContent='';$('hintHistory').open=false;
+    }
+   });
+  }else{
+   const link=$('openFlashcards');
+   link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    window.open(link.href,'_blank','popup,noopener,width=1000,height=800');
+   });
+  }
+  $('main').hidden=false;$('loadStatus').hidden=true;
  }catch(e){$('loadStatus').textContent='教材を開けませんでした。\n'+e.message;}}
  init();
 })();

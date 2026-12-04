@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け</title><link rel="stylesheet" href="styles.css"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="app.js" defer></script></head>
 <body>
 <div class="shell" id="app">
- <header class="top"><div class="brand"><h1>漢字の読み分け</h1></div></header>
+ <header class="top"><div class="brand"><h1>漢字の読み分け</h1></div><a class="open-flashcards primary" id="openFlashcards" href="flashcards.html" target="_blank" rel="noopener">フラッシュカードを開く</a></header>
  <p id="loadStatus" role="status">教材を読み込んでいます…</p>
  <main id="main" hidden>
  <section class="panel" aria-labelledby="chooseTitle">
@@ -21,7 +21,7 @@
  </section>
  <section class="panel" aria-labelledby="printTitle"><div class="section-line"><h2 id="printTitle">ワークシートの設定</h2><button id="preview" class="primary">印刷プレビュー</button></div>
  <div class="toolbar"><label>用紙 <select id="paper"><option value="portrait">A4 縦</option><option value="landscape">A4 横</option></select></label><label>1ページに載せる教材数 <select id="perPage"><option value="auto" selected>自動（収まる分だけ）</option><option value="1">1教材ずつ</option><option value="2">最大2教材</option><option value="3">最大3教材</option><option value="4">最大4教材</option></select></label><label>イラストの幅 <select id="imageSize"><option value="24">小（24mm）</option><option value="40" selected>中（40mm）</option><option value="56">大（56mm）</option></select></label><label>名前 <input class="field" id="studentName" maxlength="30" placeholder="印刷する名前（任意）"></label></div></section>
- <section class="panel" id="practice" aria-labelledby="practiceTitle"><div class="section-line"><h2 id="practiceTitle">読んでみよう</h2><span id="position" class="count" aria-live="polite"></span></div><div class="toolbar"><label class="check"><input id="flashcards" type="checkbox">フラッシュカード</label></div><div id="cards"></div><p id="hintStatus" class="visually-hidden" role="status"></p><div class="navigation"><button id="prev">前へ</button><button id="next" class="primary">次へ</button></div><details class="hint-history" id="hintHistory" hidden><summary id="hintRecordCount">ヒントの記録（0箇所）</summary><p class="small muted">箇所ごとに、表示した最大の文字数をこのブラウザーに記録します。</p><p id="hintSaveNotice" role="status" hidden>ブラウザーに保存できませんでした。この画面を開いている間は記録を確認できます。</p><ul id="hintRecords"></ul></details></section>
+ <section class="panel" id="practice" aria-labelledby="practiceTitle"><div class="section-line"><h2 id="practiceTitle">読んでみよう</h2><span id="position" class="count" aria-live="polite"></span></div><div id="cards"></div><div class="navigation"><button id="prev">前へ</button><button id="next" class="primary">次へ</button></div></section>
  <footer><a href="README.html" target="_blank" rel="noopener">使い方・教材の追加方法</a></footer>
  </main>
 </div>
