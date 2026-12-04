@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け</title><link rel="stylesheet" href="styles.css?v=6"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="app.js?v=6" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け</title><link rel="stylesheet" href="styles.css?v=7"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="app.js?v=7" defer></script></head>
 <body>
 <div class="shell" id="app">
- <header class="top"><div class="brand"><h1>漢字の読み分け</h1></div><a class="open-flashcards primary" id="openFlashcards" href="flashcards.html?v=6">フラッシュカードを開く</a></header>
+ <header class="top"><div class="brand"><h1>漢字の読み分け</h1></div><a class="open-flashcards primary" id="openFlashcards" href="flashcards.html?v=7">フラッシュカードを開く</a></header>
  <p id="loadStatus" role="status">教材を読み込んでいます…</p>
  <main id="main" hidden>
  <section class="panel" aria-labelledby="chooseTitle">
@@ -12,7 +12,7 @@
  <div class="toolbar"><label class="check"><input id="registered" type="checkbox" checked>教材がある漢字だけ</label><span class="legend">青：教材あり ／ 白：未登録</span></div>
  <div class="toolbar"><span id="resultCount" role="status" class="count"></span><button id="selectVisible">表示中の教材をすべて選択</button><button id="clear">選択を解除</button></div>
  <div class="kanji-grid" id="catalog"></div>
- <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count"></span></h3><p id="dragHelp" class="small muted">左端のつまみをドラッグして並べ替え</p></div><ol id="selection" class="selection"></ol><p id="reorderStatus" class="visually-hidden" role="status"></p><span id="keyboardSortHelp" class="visually-hidden">上・下キーで移動できます。</span>
+ <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count" aria-live="polite"></span></h3><ul id="selection" class="selection selected-chips"></ul></div>
  </section>
  <section class="panel" aria-labelledby="settingsTitle"><h2 id="settingsTitle">表示の設定</h2>
  <fieldset class="ruby-options"><legend>ルビ</legend><div class="toolbar"><label class="check"><input id="rubyTarget" type="checkbox" checked>対象漢字</label><label class="check"><input id="rubyOther" type="checkbox" checked>対象漢字以外</label><label id="rubyGradeField">対象漢字以外の範囲 <select id="rubyGrade"><option value="all">すべて</option><option value="grade-1">1年生以上</option><option value="grade-2">2年生以上</option><option value="grade-3">3年生以上</option><option value="grade-4">4年生以上</option><option value="grade-5">5年生以上</option><option value="grade-6">6年生以上</option></select></label></div></fieldset>

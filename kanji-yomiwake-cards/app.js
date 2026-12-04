@@ -10,6 +10,7 @@
  const revealedHints=new Map();
  const hintRecords=new Map();
  let catalog=[],materials=[],byId=new Map(),gradeByKanji=new Map(),selected=[],sequence=[],index=0,previewSerial=0;
+ let previewReturn=null;
  const kana=s=>s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase();
  function settings(){return Object.fromEntries(controls.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));}
  function validSetting(id,value){
@@ -43,95 +44,14 @@
  function renderCatalog(){const list=filtered(),scroll=$('catalog').scrollTop;$('resultCount').textContent=`${list.length}字を表示`;$('catalog').innerHTML=list.length?list.map(c=>{const ms=materials.filter(m=>m.kanji===c.kanji);return `<div class="kanji-choice ${ms.length?'registered':''}"><div><span class="glyph">${escape(c.kanji)}</span><span class="caption">${c.grade}年生</span></div><div class="caption">${escape(c.kana)} ／ ${ms.length?ms.length+'教材':'教材未登録'}</div>${ms.map(m=>`<label class="material-choice"><input type="checkbox" data-id="${escape(m.id)}" ${selected.includes(m.id)?'checked':''}><span>${escape(m.title)}</span></label>`).join('')}${!ms.length?`<p class="caption">${escape(c.examples.slice(0,3).join('・'))}</p>`:''}</div>`;}).join(''):'<div class="empty">見つかりませんでした。学年や検索条件を変えてください。</div>';$('catalog').scrollTop=scroll;}
  function renderSelection(){
   $('selectedCount').textContent=`${selected.length}教材`;
-  $('dragHelp').hidden=selected.length<2;
-  $('selection').innerHTML=selected.length?selected.map(id=>{
+  $('selection').innerHTML=selected.map(id=>{
    const material=byId.get(id);
-   return `<li data-selected-id="${escape(id)}"><div class="selection-row">
-    <button type="button" class="drag-handle" aria-label="${escape(material.title)}を並べ替え" aria-describedby="keyboardSortHelp" ${selected.length<2?'disabled':''}><span aria-hidden="true">⠿</span></button>
-    <span class="selection-title">${escape(material.kanji)}：${escape(material.title)}</span>
-    <button type="button" data-remove="${escape(id)}" aria-label="${escape(material.title)}を選択から外す">外す</button>
-   </div></li>`;
-  }).join(''):'<li class="muted">上の一覧から使う教材を選んでください。</li>';
+   const copies=materials.filter(item=>item.kanji===material.kanji);
+   const label=material.kanji+(copies.length>1?' '+(copies.indexOf(material)+1):'');
+   return `<li><button type="button" class="selected-chip" data-remove="${escape(id)}" title="${escape(material.title)}" aria-label="${escape(material.title)}を選択から外す">${escape(label)} <span aria-hidden="true">×</span></button></li>`;
+  }).join('');
+  $('selection').hidden=!selected.length;
   if(!flashcardMode)$('preview').disabled=!selected.length;
- }
-
- function reorder(id, position, restoreFocus=false){
-  const from=selected.indexOf(id);
-  if(from<0||position<0||position>=selected.length||from===position)return;
-  selected.splice(from,1);
-  selected.splice(position,0,id);
-  updateSelection();
-  $('reorderStatus').textContent=`${byId.get(id).title}を${position+1}番目に移動しました。`;
-  if(restoreFocus)$('selection').children[position].querySelector('.drag-handle').focus();
- }
-
- function bindReordering(){
-  const list=$('selection');
-  let drag=null;
-  let frame=0;
-
-  function showDropPosition(){
-   const rows=[...list.children].filter(row=>row!==drag.row);
-   const next=rows.find(row=>{
-    const rect=row.getBoundingClientRect();
-    return drag.y<rect.top+rect.height/2;
-   });
-   drag.position=next?rows.indexOf(next):rows.length;
-   for(const row of rows){
-    row.classList.toggle('drop-before',row===next);
-    row.classList.toggle('drop-after',!next&&row===rows.at(-1));
-   }
-  }
-
-  function scrollWhileDragging(){
-   if(!drag?.active)return;
-   const edge=64;
-   const bottom=window.innerHeight-edge;
-   if(drag.y<edge)window.scrollBy(0,-Math.min(18,(edge-drag.y)/3));
-   if(drag.y>bottom)window.scrollBy(0,Math.min(18,(drag.y-bottom)/3));
-   showDropPosition();
-   frame=requestAnimationFrame(scrollWhileDragging);
-  }
-
-  list.addEventListener('pointerdown',event=>{
-   const handle=event.target.closest('.drag-handle');
-   if(drag||!handle||handle.disabled||!event.isPrimary||event.button!==0)return;
-   const row=handle.closest('li');
-   handle.setPointerCapture(event.pointerId);
-   drag={pointerId:event.pointerId,row,startY:event.clientY,y:event.clientY,active:false};
-  });
-  list.addEventListener('pointermove',event=>{
-   if(!drag||drag.pointerId!==event.pointerId)return;
-   drag.y=event.clientY;
-   if(!drag.active&&Math.abs(drag.y-drag.startY)>=6){
-    drag.active=true;
-    drag.row.classList.add('dragging');
-    scrollWhileDragging();
-   }
-   if(drag.active)showDropPosition();
-  });
-  function finish(event){
-   if(!drag||drag.pointerId!==event.pointerId)return;
-   const completed=drag;
-   if(event.type==='pointerup'&&completed.active){
-    completed.y=event.clientY;
-    showDropPosition();
-   }
-   drag=null;
-   cancelAnimationFrame(frame);
-   for(const row of list.children)row.classList.remove('dragging','drop-before','drop-after');
-   if(event.type==='pointerup'&&completed.active){
-    reorder(completed.row.dataset.selectedId,completed.position);
-   }
-  }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])list.addEventListener(type,finish);
-  list.addEventListener('keydown',event=>{
-   const handle=event.target.closest('.drag-handle');
-   if(!handle||!['ArrowUp','ArrowDown'].includes(event.key))return;
-   event.preventDefault();
-   const id=handle.closest('li').dataset.selectedId;
-   reorder(id,selected.indexOf(id)+(event.key==='ArrowUp'?-1:1),true);
-  });
  }
  function picture(m){if(!$('pictures').checked||!m.image)return '';const c=m.imageCrop;const style=c?`style="--crop-w:${100/c.width}%;--crop-h:${100/c.height}%;--crop-x:${-100*c.x/c.width}%;--crop-y:${-100*c.y/c.height}%"`:'';return `<figure class="illustration ${c?'cropped':''}" ${style}><img src="${escape(m.image)}" alt="${escape(m.imageAlt)}"></figure>${m.imageNote?`<p class="image-note">${escape(m.imageNote)}</p>`:''}`;}
  function hintIdentity(material, position){
@@ -215,6 +135,8 @@
   const count=revealedHints.get(hintIdentity(material,position))??0;
   const shown=letters.slice(0,count).join('');
   button.textContent=shown||'？';
+  button.classList.toggle('has-reading',Boolean(shown));
+  button.style.setProperty('--hint-length',String(count||1));
   button.setAttribute('aria-label',shown?`${token.text}のヒント ${shown}`:`${token.text}の読みのヒント`);
   button.disabled=count===letters.length;
  }
@@ -230,8 +152,10 @@
  function describeHint(record){
   const material=byId.get(record.materialId);
   const reading=readingDetails(record);
-  const shown=[...record.reading].slice(0,record.count).join('');
-  return `<li>${escape(material.kanji)}（${reading.type}：${escape(reading.label)}）　${record.count}文字「${escape(shown)}」</li>`;
+  const label=reading.type==='音読み'
+   ? reading.label.replace(/[ぁ-ゖ]/g,character=>String.fromCharCode(character.charCodeAt(0)+96))
+   : reading.label;
+  return `<li>${escape(material.kanji)}（${escape(label)}）</li>`;
  }
 
  function readingDetails(record){
@@ -280,27 +204,32 @@
   const record={materialId:material.id,position,reading:token.ruby,count};
   const key=readingKey(record);
   const previousCount=hintRecords.get(key)?.count??0;
-  if(count<=previousCount)return;
-  hintRecords.set(key,record);
+  if(count>previousCount)hintRecords.set(key,record);
   $('hintSaveNotice').hidden=roster.record(record);
   renderHintRecords();
  }
  function applyStyles(){document.documentElement.style.setProperty('--text-size',$('fontSize').value+'px');if($('imageSize'))document.documentElement.style.setProperty('--image-width',$('imageSize').value+'mm');}
  function renderCards(){applyStyles();$('rubyGradeField').hidden=!$('rubyOther').checked;$('rubyGrade').disabled=!$('rubyOther').checked;const all=$('view')?.value==='list';$('cards').innerHTML=sequence.length?(all?sequence:[sequence[index]]).map(id=>card(byId.get(id))).join(''):'<p class="empty">教材を選ぶと、ここに文章が表示されます。</p>';$('position').textContent=sequence.length?(all?`${sequence.length}教材`:`${index+1} / ${sequence.length}`):'0教材';$('prev').disabled=all||index===0||!sequence.length;$('next').disabled=all||index>=sequence.length-1||!sequence.length;$('reshuffle').disabled=$('order').value!=='random'||sequence.length<2;if(flashcardMode){$('reshuffle').hidden=$('reshuffle').disabled;queueVerticalHints();}}
  function updateSelection(){syncSequence();renderCatalog();renderSelection();renderCards();if(!flashcardMode)save();}
- function header(page){const s=document.createElement('section');s.className='paper';s.innerHTML=`<header class="paper-header"><h2>漢字の読み分け</h2><div class="paper-meta"><span>名前：${escape($('studentName').value)||'＿＿＿＿＿＿＿＿'}</span><span>日付：＿＿月＿＿日</span></div></header><div class="paper-content"></div><footer class="paper-footer">${page}</footer>`;return s;}
+ function header(page,studentName){const s=document.createElement('section');s.className='paper';s.innerHTML=`<header class="paper-header"><h2>漢字の読み分け</h2><div class="paper-meta"><span>名前：${escape(studentName||'')||'＿＿＿＿＿＿＿＿'}</span><span>日付：＿＿月＿＿日</span></div></header><div class="paper-content"></div><footer class="paper-footer">${page}</footer>`;return s;}
  async function settleImages(root){let failed=false;await Promise.all([...root.querySelectorAll('img')].map(img=>new Promise(resolve=>{if(img.complete){if(!img.naturalWidth)failed=true;resolve();return;}const timer=setTimeout(()=>{failed=true;resolve();},15000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);failed=true;resolve();};})));if(document.fonts)await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return !failed;}
  function overflows(el){return el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1;}
  function fitVertical(item,content){if(!item.classList.contains('vertical'))return;const sentence=item.querySelector('.sentence'),wrap=item.querySelector('.text-wrap');let height=sentence.clientHeight;const limit=content.clientHeight-110;while(sentence.scrollWidth>sentence.clientWidth+1&&height+16<=limit){height+=16;sentence.style.height=height+'px';wrap.style.height=(height+24)+'px';}}
- async function buildPreview(){const serial=++previewSerial;document.body.classList.remove('print-ready');document.body.classList.add('preview');$('printWorkspace').hidden=false;$('print').disabled=true;$('printNotice').className='';$('printNotice').textContent='印刷の収まりを確認しています…';$('pages').innerHTML='';const landscape=$('paper').value==='landscape';document.documentElement.style.setProperty('--page-width',landscape?'297mm':'210mm');document.documentElement.style.setProperty('--page-height',landscape?'210mm':'297mm');$('pageStyle').textContent=`@page{size:A4 ${landscape?'landscape':'portrait'};margin:0}`;applyStyles();window.scrollTo(0,0);let p=header(1);$('pages').append(p);let content=p.querySelector('.paper-content'),count=0,error='';const pageCountSetting=$('perPage').value;const per=pageCountSetting==='auto'?Infinity:Number(pageCountSetting);
-  for(const id of sequence){if(serial!==previewSerial)return;let holder=document.createElement('div');holder.innerHTML=card(byId.get(id),true);const item=holder.firstElementChild;if(count>=per){p=header($('pages').children.length+1);$('pages').append(p);content=p.querySelector('.paper-content');count=0;}content.append(item);if(!await settleImages(item)){error='画像を読み込めませんでした。通信状態または画像ファイルを確認してください。';break;}
+ async function buildPreview(ids=sequence, {studentName=$('studentName')?.value, orientation=$('paper')?.value, focus=$('preview')}={}){if(!ids.length)return;previewReturn=focus;const serial=++previewSerial;document.body.classList.remove('print-ready');document.body.classList.add('preview');$('printWorkspace').hidden=false;$('print').disabled=true;$('printNotice').className='';$('printNotice').textContent='印刷の収まりを確認しています…';$('pages').innerHTML='';const landscape=orientation==='landscape';document.documentElement.style.setProperty('--page-width',landscape?'297mm':'210mm');document.documentElement.style.setProperty('--page-height',landscape?'210mm':'297mm');$('pageStyle').textContent=`@page{size:A4 ${landscape?'landscape':'portrait'};margin:0}`;applyStyles();window.scrollTo(0,0);let p=header(1,studentName);$('pages').append(p);let content=p.querySelector('.paper-content'),count=0,error='';const pageCountSetting=$('perPage')?.value??'auto';const per=pageCountSetting==='auto'?Infinity:Number(pageCountSetting);
+  for(const id of ids){if(serial!==previewSerial)return;let holder=document.createElement('div');holder.innerHTML=card(byId.get(id),true);const item=holder.firstElementChild;if(count>=per){p=header($('pages').children.length+1,studentName);$('pages').append(p);content=p.querySelector('.paper-content');count=0;}content.append(item);if(!await settleImages(item)){error='画像を読み込めませんでした。通信状態または画像ファイルを確認してください。';break;}
    fitVertical(item,content);
-   if(overflows(content)&&count>0){item.remove();p=header($('pages').children.length+1);$('pages').append(p);content=p.querySelector('.paper-content');content.append(item);count=0;}
+   if(overflows(content)&&count>0){item.remove();p=header($('pages').children.length+1,studentName);$('pages').append(p);content=p.querySelector('.paper-content');content.append(item);count=0;}
    if(overflows(content)||[...item.querySelectorAll('.text-wrap,.sentence')].some(overflows)){error=`「${byId.get(id).title}」が用紙に収まりません。文字・イラストを小さくするか、用紙の向きを変えてください。`;break;}count++;
   }
   if(serial!==previewSerial)return;const pages=[...$('pages').children];pages.forEach((page,i)=>page.querySelector('.paper-footer').textContent=`${i+1} / ${pages.length}`);$('pages').dataset.pageCount=pages.length;
   if(error){$('printNotice').className='print-error';$('printNotice').textContent=error;return;}
-  document.body.classList.add('print-ready');$('print').disabled=!sequence.length;$('printNotice').textContent=`${sequence.length}教材 ／ ${pages.length}ページ。教材の順番は現在の提示順です。`;
+  document.body.classList.add('print-ready');$('print').disabled=false;$('printNotice').textContent=`${ids.length}教材 ／ ${pages.length}ページ。${flashcardMode?'':'教材の順番は現在の提示順です。'}`;
+ }
+ function openPreview(ids,options){
+  return buildPreview(ids,options).catch(error=>{
+   $('printNotice').className='print-error';
+   $('printNotice').textContent='プレビューを作成できませんでした：'+error.message;
+  });
  }
  function bind(){for(const id of ['search','grade','sort','registered'])$(id).addEventListener(id==='search'?'input':'change',renderCatalog);
   $('catalog').addEventListener('change',e=>{const id=e.target.dataset.id;if(!byId.has(id))return;if(e.target.checked){if(!selected.includes(id))selected.push(id);}else selected=selected.filter(x=>x!==id);updateSelection();});
@@ -312,7 +241,6 @@
    selected=selected.filter(id=>id!==button.dataset.remove);
    updateSelection();
   };
-  bindReordering();
   if(flashcardMode){
    window.addEventListener('resize',queueVerticalHints);
    $('cards').addEventListener('scroll',queueVerticalHints,true);
@@ -328,14 +256,12 @@
    if(!flashcardMode)save();
   });
   $('reshuffle').onclick=()=>{syncSequence(true);renderCards();};$('prev').onclick=()=>{if(index>0){index--;renderCards();}};$('next').onclick=()=>{if(index<sequence.length-1){index++;renderCards();}};
-  if(!flashcardMode){
-  $('preview').onclick=()=>buildPreview().catch(e=>{$('printNotice').className='print-error';$('printNotice').textContent='プレビューを作成できませんでした：'+e.message;});
-  $('closePreview').onclick=()=>{previewSerial++;document.body.classList.remove('preview','print-ready');$('printWorkspace').hidden=true;$('preview').focus();};
+  if(!flashcardMode)$('preview').onclick=()=>openPreview();
+  $('closePreview').onclick=()=>{previewSerial++;document.body.classList.remove('preview','print-ready');$('printWorkspace').hidden=true;previewReturn?.focus();};
   $('print').onclick=()=>{if(document.body.classList.contains('print-ready'))window.print();};
-  }
   document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select')||$('practice').hidden||document.body.classList.contains('preview'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();});
  }
- async function init(){try{if(location.protocol==='file:')throw Error('このアプリは教材JSONを読み込みます。フォルダー内の「ローカル起動.cmd」で起動するか、フォルダー一式をWebサーバーに公開してください。');const results=await Promise.all(['data/catalog.json','data/materials.json?v=6'].map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p+' を読み込めません');return r.json();}));catalog=results[0].kanji;materials=results[1].materials;if(!Array.isArray(catalog)||!Array.isArray(materials))throw Error('教材ファイルの形式を確認してください。');const ids=new Set();for(const m of materials){if(!m.id||ids.has(m.id)||!Array.isArray(m.tokens)||m.tokens.map(t=>t.text).join('')!==m.text||!catalog.some(c=>c.kanji===m.kanji)||m.tokens.some(t=>t.text.includes(m.kanji)&&t.text!==m.kanji))throw Error('教材のID・本文・対象漢字の区切りを確認してください。');if(m.image&&!/^images\/[\w.\/-]+$/.test(m.image))throw Error('画像はimagesフォルダーの相対パスで指定してください。');ids.add(m.id);}
+ async function init(){try{if(location.protocol==='file:')throw Error('このアプリは教材JSONを読み込みます。フォルダー内の「ローカル起動.cmd」で起動するか、フォルダー一式をWebサーバーに公開してください。');const results=await Promise.all(['data/catalog.json','data/materials.json?v=7'].map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p+' を読み込めません');return r.json();}));catalog=results[0].kanji;materials=results[1].materials;if(!Array.isArray(catalog)||!Array.isArray(materials))throw Error('教材ファイルの形式を確認してください。');const ids=new Set();for(const m of materials){if(!m.id||ids.has(m.id)||!Array.isArray(m.tokens)||m.tokens.map(t=>t.text).join('')!==m.text||!catalog.some(c=>c.kanji===m.kanji)||m.tokens.some(t=>t.text.includes(m.kanji)&&t.text!==m.kanji))throw Error('教材のID・本文・対象漢字の区切りを確認してください。');if(m.image&&!/^images\/[\w.\/-]+$/.test(m.image))throw Error('画像はimagesフォルダーの相対パスで指定してください。');ids.add(m.id);}
   gradeByKanji=new Map(catalog.map(entry=>[entry.kanji,entry.grade]));
   byId=new Map(materials.map(material=>[material.id,material]));
   selected=flashcardMode?[]:materials.map(material=>material.id);
@@ -344,7 +270,7 @@
   if(flashcardMode){
    const defaults=settings();
    roster=window.startFlashcardRoster({
-    byId,escape,describeHint,groupHints,
+    byId,escape,describeHint,groupHints,openPreview,
     readSettings:settings,
     normalizeSettings:values=>normalizeSettings(values,defaults),
     editSettings(values){applySettings(normalizeSettings(values,defaults));renderCards();},

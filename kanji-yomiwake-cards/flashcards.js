@@ -1,6 +1,6 @@
 'use strict';
 
-window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, groupHints, readSettings, normalizeSettings, editSettings }) => {
+window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, groupHints, openPreview, readSettings, normalizeSettings, editSettings }) => {
  const $ = id => document.getElementById(id);
  const storageKey = 'kanji-yomiwake-roster-v1';
  const backupType = 'kanji-yomiwake-student';
@@ -109,6 +109,20 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
    const hints = groupHints(session.records).map(describeHint).join('');
    return `<section><h3>${escape(date)}</h3><ul>${hints||'<li>ヒントの使用はありません。</li>'}</ul></section>`;
   }).join('') || '<p>まだ練習の記録がありません。</p>';
+  const hinted = uniqueIds(sessions.flatMap(session => materialIdsWithHints(session))).filter(id => byId.has(id));
+  const inSet = set.materialIds.filter(id => hinted.includes(id));
+  const cards = [...inSet,...hinted.filter(id => !inSet.includes(id))];
+  $('hintPrintOptions').hidden = !cards.length;
+  $('hintPrint').disabled = !cards.length;
+  $('hintPrintChoices').innerHTML = cards.map(id => {
+   const material = byId.get(id);
+   return `<label class="check"><input type="checkbox" value="${escape(id)}" checked>${escape(material.title)}</label>`;
+  }).join('');
+ }
+
+ function materialIdsWithHints(session){
+  const savedIds = Array.isArray(session.hintMaterialIds) ? session.hintMaterialIds : [];
+  return uniqueIds([...savedIds,...session.records.map(record=>record?.materialId)]);
  }
 
  function download(student) {
@@ -130,7 +144,10 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
    if (typeof set?.name !== 'string' || !set.name.trim() || !Array.isArray(set.materialIds)) continue;
    const sessions = Array.isArray(set.sessions) ? set.sessions.filter(session =>
     session && Array.isArray(session.records) && Number.isFinite(Date.parse(session.startedAt))
-   ).map(session => ({ id:uid(), startedAt:session.startedAt, records:groupHints(session.records) })) : [];
+   ).map(session => ({
+    id:uid(),startedAt:session.startedAt,records:groupHints(session.records),
+    hintMaterialIds:materialIdsWithHints(session)
+   })) : [];
    student.sets.push({ id:uid(), name:set.name.trim().slice(0,60), materialIds:uniqueIds(set.materialIds), settings:normalizeSettings(set.settings), sessions });
   }
   return student;
@@ -222,7 +239,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
     showRecords(student,set);
     break;
    case 'practice': {
-    const session = { id:uid(), startedAt:new Date().toISOString(), records:[] };
+    const session = { id:uid(), startedAt:new Date().toISOString(), records:[], hintMaterialIds:[] };
     if (!attempt(data => {
      const entry = findSet(data,student.id,set.id);
      if (!entry) throw Error('練習セットが見つかりません。');
@@ -243,7 +260,22 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
   if(!recordsContext)return;
   const set = findSet(roster,recordsContext.studentId,recordsContext.setId);
   if (set) renderRecords(set);
-  else $('setRecords').textContent='練習セットが見つかりません。';
+  else{
+   $('setRecords').textContent='練習セットが見つかりません。';
+   $('hintPrintOptions').hidden=true;
+  }
+ };
+ $('hintPrintChoices').onchange=()=>{
+  $('hintPrint').disabled=!$('hintPrintChoices').querySelector('input:checked');
+ };
+ $('hintPrint').onclick=()=>{
+  if(!recordsContext)return;
+  const student=roster.students.find(entry=>entry.id===recordsContext.studentId);
+  const set=student?.sets.find(entry=>entry.id===recordsContext.setId);
+  const ids=[...$('hintPrintChoices').querySelectorAll('input:checked')].map(input=>input.value);
+  if(!set||!ids.length)return;
+  editSettings(set.settings);
+  openPreview(ids,{studentName:student.name,orientation:$('hintPrintPaper').value,focus:$('hintPrint')});
  };
  window.addEventListener('storage', event => {
   if (event.key !== storageKey) return;
@@ -270,6 +302,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
     const set = findSet(data,practice.studentId,practice.setId);
     const session = set?.sessions.find(entry => entry.id === practice.sessionId);
     if (!session) throw Error('練習の記録を保存できませんでした。');
+    session.hintMaterialIds = uniqueIds([...materialIdsWithHints(session),hint.materialId]);
     session.records = groupHints([...session.records,hint]);
    });
   }

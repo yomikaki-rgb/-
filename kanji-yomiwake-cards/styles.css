@@ -2,16 +2,6 @@
 @media(max-width:650px){.shell{padding:18px 12px}.panel{padding:18px 14px;border-radius:18px}.brand h1{font-size:28px}.pill{display:none}.kanji-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kanji-choice{padding:10px}.toolbar select{max-width:100%}.toolbar>label{max-width:100%}.reading-card{padding:14px}.sentence{font-size:var(--text-size)}.selection-row span{flex-basis:100%}#printWorkspace{padding:12px}#pages{margin-left:0}.legend{font-size:14px}}
 @media print{html,body{background:white!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#app,.print-controls{display:none!important}#printWorkspace{display:block!important;padding:0!important}#pagesViewport{overflow:visible!important;padding:0!important}#pages{margin:0!important;width:auto!important}.paper{box-shadow:none!important;margin:0!important;width:var(--page-width);height:var(--page-height);break-inside:avoid;page-break-inside:avoid}.paper .reading-card{break-inside:avoid;page-break-inside:avoid}body:not(.print-ready) #pages:before{content:'印刷プレビューを開いてから印刷してください。';display:block;padding:20mm}body:not(.print-ready) .paper{display:none}}
 :root .selection{padding-left:0;list-style:none}
-.selection li[data-selected-id]{position:relative;padding:4px 0}
-.selection-row{min-height:56px;padding:4px 8px;background:#f5f9fc;border:1px solid #dae5ee;border-radius:12px;flex-wrap:nowrap}
-.selection-row .selection-title{min-width:0;flex:1;overflow-wrap:anywhere}
-.selection-row .drag-handle{width:48px;min-height:48px;padding:0;flex:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.selection-row .drag-handle span{font-size:26px;line-height:1}
-.selection .dragging .selection-row{opacity:.45;background:#dbeefd}
-.selection .dragging .drag-handle{cursor:grabbing}
-.selection .drop-before::before,.selection .drop-after::after{content:"";position:absolute;inset-inline:0;height:3px;background:#1779be;border-radius:2px}
-.selection .drop-before::before{top:0}
-.selection .drop-after::after{bottom:0}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ruby-options{margin:0;padding:0 12px;border:1px solid #dae5ee;border-radius:12px}
 .ruby-options legend{padding:0 5px;font-weight:700}
@@ -50,3 +40,14 @@
  font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:auto;
 }
 .vertical-hint-button:disabled{opacity:1;background:#f0f8fd}
+.vertical-hint-button.has-reading{
+ display:grid;place-items:center;height:38px;writing-mode:vertical-rl;text-orientation:upright;
+ font-size:min(15px,calc(34px / var(--hint-length,1)));line-height:1;padding:0;
+}
+.selected-chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 0}
+.selected-chips li{padding:0}
+.selected-chips .selected-chip{min-height:36px;padding:4px 9px;border-radius:999px}
+.selected-chip span{margin-left:4px;color:#3d6081}
+.hint-print-options{margin:18px 0 0;padding:10px 14px;border:1px solid #dae5ee;border-radius:12px}
+.hint-print-options legend{font-weight:700}
+#hintPrintChoices{display:flex;flex-wrap:wrap;gap:8px 16px}

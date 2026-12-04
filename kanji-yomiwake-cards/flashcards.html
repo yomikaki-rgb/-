@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=6"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=6" defer></script><script src="app.js?v=6" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=7"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=7" defer></script><script src="app.js?v=7" defer></script></head>
 <body data-mode="flashcards">
 <div class="shell" id="app">
- <header class="top"><div class="brand"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=6">教材画面に戻る</a></header>
+ <header class="top"><div class="brand"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=7">教材画面に戻る</a></header>
  <p id="loadStatus" role="status">教材を読み込んでいます…</p>
  <main id="main" hidden>
  <p id="rosterNotice" class="print-error" role="status" hidden></p>
@@ -17,7 +17,7 @@
   <section class="panel" aria-labelledby="setsTitle"><div class="section-line"><h2 id="setsTitle">練習セット</h2><button class="primary" id="newSet" disabled>セットを作る</button></div><div id="setsList" class="practice-sets"></div></section>
   <details class="panel" id="oldHistory" hidden><summary>以前のヒント記録（生徒・セットの登録前）</summary><ul id="oldRecords"></ul></details>
  </div>
- <section class="panel" id="setRecordsPanel" hidden><div class="section-line"><h2 id="setRecordsTitle" tabindex="-1">ヒントの記録</h2><button id="closeRecords">一覧に戻る</button></div><label>表示 <select id="recordScope"><option value="latest">前回の練習</option><option value="all">すべての練習</option></select></label><div id="setRecords"></div></section>
+ <section class="panel" id="setRecordsPanel" hidden><div class="section-line"><h2 id="setRecordsTitle" tabindex="-1">ヒントの記録</h2><button id="closeRecords">一覧に戻る</button></div><label>表示 <select id="recordScope"><option value="latest">前回の練習</option><option value="all">すべての練習</option></select></label><div id="setRecords"></div><fieldset class="hint-print-options" id="hintPrintOptions" hidden><legend>ヒントを使ったカードを印刷</legend><div id="hintPrintChoices"></div><div class="toolbar"><label>用紙 <select id="hintPrintPaper"><option value="portrait">A4 縦</option><option value="landscape">A4 横</option></select></label><button id="hintPrint" class="primary" type="button">印刷プレビュー</button></div></fieldset></section>
  <section class="panel" id="setEditor" aria-labelledby="chooseTitle" hidden>
  <div class="section-line"><h2 id="chooseTitle">練習セットを作る</h2><button id="cancelSet" type="button">一覧に戻る</button><span class="muted" id="catalogCount"></span></div>
  <form class="toolbar" id="setForm"><label>セット名 <input class="field" id="setName" maxlength="60" required></label></form><p id="setNotice" class="print-error" role="status" hidden></p>
@@ -25,7 +25,7 @@
  <div class="toolbar"><label class="check"><input id="registered" type="checkbox" checked>教材がある漢字だけ</label><span class="legend">青：教材あり ／ 白：未登録</span></div>
  <div class="toolbar"><span id="resultCount" role="status" class="count"></span><button id="selectVisible">表示中の教材をすべて選択</button><button id="clear">選択を解除</button></div>
  <div class="kanji-grid" id="catalog"></div>
- <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count"></span></h3><p id="dragHelp" class="small muted">左端のつまみをドラッグして並べ替え</p></div><ol id="selection" class="selection"></ol><p id="reorderStatus" class="visually-hidden" role="status"></p><span id="keyboardSortHelp" class="visually-hidden">上・下キーで移動できます。</span>
+ <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count" aria-live="polite"></span></h3><ul id="selection" class="selection selected-chips"></ul></div>
  <section class="set-display-settings" aria-labelledby="settingsTitle"><h3 id="settingsTitle">表示の設定</h3>
  <fieldset class="ruby-options"><legend>ルビ</legend><div class="toolbar"><label class="check"><input id="rubyOther" type="checkbox" checked>対象漢字以外</label><label id="rubyGradeField">対象漢字以外の範囲 <select id="rubyGrade"><option value="all">すべて</option><option value="grade-1">1年生以上</option><option value="grade-2">2年生以上</option><option value="grade-3">3年生以上</option><option value="grade-4">4年生以上</option><option value="grade-5">5年生以上</option><option value="grade-6">6年生以上</option></select></label></div></fieldset>
  <div class="toolbar"><label class="check"><input id="pictures" type="checkbox" checked>イラスト</label><label class="check"><input id="highlight" type="checkbox" checked>対象漢字の強調</label><label>文字サイズ <select id="fontSize"><option value="24">小（24px）</option><option value="32" selected>中（32px）</option><option value="40">大（40px）</option><option value="48">特大（48px）</option></select></label></div>
@@ -37,4 +37,5 @@
  <footer><a href="README.html" target="_blank" rel="noopener">使い方</a></footer>
  </main>
 </div>
+<section id="printWorkspace" hidden><div class="print-controls"><div class="section-line"><h2>印刷プレビュー</h2><button id="closePreview">ヒントの記録に戻る</button></div><p id="printNotice" role="status"></p><div class="toolbar"><button id="print" class="primary">印刷・PDF保存</button></div><p class="small">用紙は A4、余白なし、倍率100%、ヘッダー・フッターなしを推奨。iPadでは共有メニューの「プリント」で用紙方向を合わせてください。PDFはプリント画面から共有・保存できます。</p></div><div id="pagesViewport"><div id="pages"></div></div></section>
 </body></html>
