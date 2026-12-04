@@ -30,19 +30,23 @@
 .practice-set .toolbar{gap:8px}
 .set-display-settings{margin-top:20px;padding-top:12px;border-top:1px solid #dae5ee}
 .sentence .target.emphasis{color:#b51f2e;text-decoration-color:currentColor}
-.vertical .sentence .target.emphasis{text-underline-position:right}
+.vertical .sentence .target.emphasis{text-decoration:none}
+.vertical ruby.target.emphasis .target-base{
+ padding-right:10px;
+ background:linear-gradient(to left,transparent 6px,currentColor 6px,currentColor 8px,transparent 8px);
+}
+.vertical ruby.target.emphasis .target-ruby{display:inline-block;transform:translateX(11px)}
 .vertical .reading-body.side-image{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(8px,2vw,24px);max-width:860px;margin-inline:auto}
 .side-image .text-wrap{grid-column:2;grid-row:1;min-width:0}
 .side-image .illustration{grid-column:1;grid-row:1;width:100%;margin:0}
 .side-image .image-note{grid-column:1;grid-row:2;margin:0;align-self:start}
-.flashcard.vertical .sentence{line-height:calc(1em + 64px);padding-right:68px}
-.flashcard.vertical .hint-token{display:inline;position:relative;writing-mode:inherit;line-height:inherit;margin:0}
-.flashcard.vertical .hint-token .target.emphasis{
- box-shadow:2px 0 currentColor;
- text-decoration:none;
+.flashcard.vertical .sentence{line-height:calc(1em + 66px);padding-right:72px}
+.flashcard.vertical .text-wrap{position:relative;min-width:0}
+.flashcard.vertical .target.emphasis{box-shadow:3px 0 currentColor}
+.vertical-hints{position:absolute;inset:0;pointer-events:none;writing-mode:horizontal-tb}
+.vertical-hint-button{
+ position:absolute;transform:translateY(-50%);visibility:hidden;
+ width:56px;min-height:34px;padding:1px 2px;border-radius:10px;
+ font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:auto;
 }
-.flashcard.vertical .hint-button,.flashcard.vertical .hint-reading{
- position:absolute;top:50%;transform:translateY(-50%);
-}
-.flashcard.vertical .hint-button{left:calc(100% + 5px);writing-mode:horizontal-tb;z-index:1}
-.flashcard.vertical .hint-reading{left:calc(100% + 42px);writing-mode:vertical-rl;text-orientation:upright;min-width:0}
+.vertical-hint-button:disabled{opacity:1;background:#f0f8fd}

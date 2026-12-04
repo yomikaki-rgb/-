@@ -32,7 +32,8 @@
         },
         {
           "text": "湖",
-          "ruby": "みずうみ"
+          "ruby": "みずうみ",
+          "readingType": "kun"
         },
         {
           "text": "へ"
@@ -46,7 +47,8 @@
         },
         {
           "text": "湖",
-          "ruby": "みずうみ"
+          "ruby": "みずうみ",
+          "readingType": "kun"
         },
         {
           "text": "は、"
@@ -61,7 +63,8 @@
         },
         {
           "text": "湖",
-          "ruby": "こ"
+          "ruby": "こ",
+          "readingType": "on"
         },
         {
           "text": "という"
@@ -93,7 +96,8 @@
       "tokens": [
         {
           "text": "漢",
-          "ruby": "かん"
+          "ruby": "かん",
+          "readingType": "on"
         },
         {
           "text": "字",
@@ -129,7 +133,8 @@
         },
         {
           "text": "漢",
-          "ruby": "かん"
+          "ruby": "かん",
+          "readingType": "on"
         },
         {
           "text": "字",
@@ -194,7 +199,8 @@
         },
         {
           "text": "酒",
-          "ruby": "さけ"
+          "ruby": "さけ",
+          "readingType": "kun"
         },
         {
           "text": "を"
@@ -208,7 +214,8 @@
         },
         {
           "text": "酒",
-          "ruby": "さけ"
+          "ruby": "さけ",
+          "readingType": "kun"
         },
         {
           "text": "は"
@@ -219,7 +226,8 @@
         },
         {
           "text": "酒",
-          "ruby": "しゅ"
+          "ruby": "しゅ",
+          "readingType": "on"
         },
         {
           "text": "といいます。"
@@ -256,7 +264,8 @@
         },
         {
           "text": "発",
-          "ruby": "ぱつ"
+          "ruby": "ぱつ",
+          "readingType": "on"
         },
         {
           "text": "しました。"
@@ -281,7 +290,8 @@
         },
         {
           "text": "発",
-          "ruby": "はっ"
+          "ruby": "はっ",
+          "readingType": "on"
         },
         {
           "text": "見",
@@ -307,7 +317,9 @@
       "tokens": [
         {
           "text": "平",
-          "ruby": "たい"
+          "ruby": "たい",
+          "readingType": "kun",
+          "readingLabel": "たいら"
         },
         {
           "text": "らな"
@@ -335,7 +347,8 @@
         },
         {
           "text": "平",
-          "ruby": "へい"
+          "ruby": "へい",
+          "readingType": "on"
         },
         {
           "text": "和",
@@ -397,7 +410,8 @@
         },
         {
           "text": "事",
-          "ruby": "こと"
+          "ruby": "こと",
+          "readingType": "kun"
         },
         {
           "text": "がありました。"
@@ -419,7 +433,8 @@
         },
         {
           "text": "事",
-          "ruby": "じ"
+          "ruby": "じ",
+          "readingType": "on"
         },
         {
           "text": "をしながら、その"
@@ -451,7 +466,8 @@
         },
         {
           "text": "相",
-          "ruby": "あい"
+          "ruby": "あい",
+          "readingType": "kun"
         },
         {
           "text": "手",
@@ -483,7 +499,8 @@
         },
         {
           "text": "相",
-          "ruby": "そう"
+          "ruby": "そう",
+          "readingType": "on"
         },
         {
           "text": "談",

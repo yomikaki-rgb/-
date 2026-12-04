@@ -1,6 +1,6 @@
 'use strict';
 
-window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, validHint, readSettings, normalizeSettings, editSettings }) => {
+window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, groupHints, readSettings, normalizeSettings, editSettings }) => {
  const $ = id => document.getElementById(id);
  const storageKey = 'kanji-yomiwake-roster-v1';
  const backupType = 'kanji-yomiwake-student';
@@ -72,11 +72,11 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
   $('setsTitle').textContent = student ? `${student.name}さんの練習セット` : '練習セット';
   $('setsList').innerHTML = student?.sets.map(set => {
    const materialCount = set.materialIds.filter(id => byId.has(id)).length;
-   const hintCount = new Set(set.sessions.flatMap(session => session.records.filter(validHint).map(record => record.materialId+':'+record.position))).size;
+   const hintCount = groupHints(set.sessions.flatMap(session => session.records)).length;
    return `<article class="practice-set" data-set="${escape(set.id)}">
     <h3>${escape(set.name)}</h3><p class="muted">${materialCount}教材</p>
     <div class="toolbar"><button class="primary" data-action="practice" ${materialCount?'':'disabled'}>練習開始</button><button data-action="edit">編集</button><button data-action="delete">削除</button></div>
-    <button data-action="records">ヒントの記録（${hintCount}箇所）</button>
+    <button data-action="records">ヒントの記録（${hintCount}件）</button>
    </article>`;
   }).join('') || '<p class="empty">練習セットがありません。</p>';
  }
@@ -106,7 +106,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
   const sessions = $('recordScope').value === 'all' ? [...set.sessions].reverse() : set.sessions.slice(-1);
   $('setRecords').innerHTML = sessions.map(session => {
    const date = new Date(session.startedAt).toLocaleString('ja-JP');
-   const hints = session.records.filter(validHint).map(describeHint).join('');
+   const hints = groupHints(session.records).map(describeHint).join('');
    return `<section><h3>${escape(date)}</h3><ul>${hints||'<li>ヒントの使用はありません。</li>'}</ul></section>`;
   }).join('') || '<p>まだ練習の記録がありません。</p>';
  }
@@ -130,7 +130,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
    if (typeof set?.name !== 'string' || !set.name.trim() || !Array.isArray(set.materialIds)) continue;
    const sessions = Array.isArray(set.sessions) ? set.sessions.filter(session =>
     session && Array.isArray(session.records) && Number.isFinite(Date.parse(session.startedAt))
-   ).map(session => ({ id:uid(), startedAt:session.startedAt, records:session.records.filter(validHint) })) : [];
+   ).map(session => ({ id:uid(), startedAt:session.startedAt, records:groupHints(session.records) })) : [];
    student.sets.push({ id:uid(), name:set.name.trim().slice(0,60), materialIds:uniqueIds(set.materialIds), settings:normalizeSettings(set.settings), sessions });
   }
   return student;
@@ -255,7 +255,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
 
  try {
   roster = getRoster();
-  const oldRecords = JSON.parse(localStorage.getItem('kanji-yomiwake-hints-v1') ?? '[]').filter(validHint);
+  const oldRecords = groupHints(JSON.parse(localStorage.getItem('kanji-yomiwake-hints-v1') ?? '[]'));
   if (oldRecords.length) {
    $('oldRecords').innerHTML = oldRecords.map(describeHint).join('');
    $('oldHistory').hidden = false;
@@ -270,9 +270,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
     const set = findSet(data,practice.studentId,practice.setId);
     const session = set?.sessions.find(entry => entry.id === practice.sessionId);
     if (!session) throw Error('練習の記録を保存できませんでした。');
-    const saved = session.records.find(entry => entry.materialId === hint.materialId && entry.position === hint.position);
-    if (saved) saved.count = Math.max(saved.count,hint.count);
-    else session.records.push(hint);
+    session.records = groupHints([...session.records,hint]);
    });
   }
  };
