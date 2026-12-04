@@ -28,3 +28,21 @@
 .practice-set{padding:16px;border:2px solid #dfe9f1;border-radius:16px}
 .practice-set h3{margin-top:0;overflow-wrap:anywhere}
 .practice-set .toolbar{gap:8px}
+.set-display-settings{margin-top:20px;padding-top:12px;border-top:1px solid #dae5ee}
+.sentence .target.emphasis{color:#b51f2e;text-decoration-color:currentColor}
+.vertical .sentence .target.emphasis{text-underline-position:right}
+.vertical .reading-body.side-image{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(8px,2vw,24px);max-width:860px;margin-inline:auto}
+.side-image .text-wrap{grid-column:2;grid-row:1;min-width:0}
+.side-image .illustration{grid-column:1;grid-row:1;width:100%;margin:0}
+.side-image .image-note{grid-column:1;grid-row:2;margin:0;align-self:start}
+.flashcard.vertical .sentence{line-height:calc(1em + 64px);padding-right:68px}
+.flashcard.vertical .hint-token{display:inline;position:relative;writing-mode:inherit;line-height:inherit;margin:0}
+.flashcard.vertical .hint-token .target.emphasis{
+ box-shadow:2px 0 currentColor;
+ text-decoration:none;
+}
+.flashcard.vertical .hint-button,.flashcard.vertical .hint-reading{
+ position:absolute;top:50%;transform:translateY(-50%);
+}
+.flashcard.vertical .hint-button{left:calc(100% + 5px);writing-mode:horizontal-tb;z-index:1}
+.flashcard.vertical .hint-reading{left:calc(100% + 42px);writing-mode:vertical-rl;text-orientation:upright;min-width:0}

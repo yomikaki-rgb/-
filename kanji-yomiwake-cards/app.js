@@ -11,8 +11,24 @@
  let catalog=[],materials=[],byId=new Map(),gradeByKanji=new Map(),selected=[],sequence=[],index=0,previewSerial=0;
  const kana=s=>s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase();
  function settings(){return Object.fromEntries(controls.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));}
+ function validSetting(id,value){
+  const field=$(id);
+  return field.type==='checkbox'
+   ? typeof value==='boolean'
+   : Array.from(field.options).some(option=>option.value===value);
+ }
+ function normalizeSettings(values,defaults){
+  return Object.fromEntries(controls.map(id=>[id,validSetting(id,values?.[id])?values[id]:defaults[id]]));
+ }
+ function applySettings(values){
+  for(const [id,value] of Object.entries(values)){
+   const field=$(id);
+   if(field.type==='checkbox')field.checked=value;
+   else field.value=value;
+  }
+ }
  function save(){try{localStorage.setItem(key,JSON.stringify({selected:flashcardMode?[]:selected,settings:settings()}));}catch{}}
- function restore(){try{const s=JSON.parse(localStorage.getItem(key)||'null');if(!s)return;if(!flashcardMode)selected=[...new Set((s.selected||[]).filter(id=>byId.has(id)))];for(const id of controls){const v=s.settings?.[id];if($(id).type==='checkbox'){if(typeof v==='boolean')$(id).checked=v;}else if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+ function restore(){try{const s=JSON.parse(localStorage.getItem(key)||'null');if(!s)return;if(!flashcardMode)selected=[...new Set((s.selected||[]).filter(id=>byId.has(id)))];applySettings(normalizeSettings(s.settings,settings()));
   const oldMode=s.settings?.ruby;
   if(!flashcardMode&&typeof s.settings?.rubyTarget!=='boolean'&&typeof oldMode==='string'){
    $('rubyTarget').checked=['all','target'].includes(oldMode);
@@ -125,9 +141,7 @@
  function hintMarkup(material, token, position, className){
   const reading=[...token.ruby];
   const count=revealedHints.get(hintIdentity(material,position))??0;
-  return `<span class="hint-token"><span ${className}>${escape(token.text)}</span>
-   <button type="button" class="hint-button" data-hint-position="${position}" aria-label="${escape(token.text)}の読みのヒント" ${count>=reading.length?'disabled':''}>?</button>
-   <span class="hint-reading">${escape(reading.slice(0,count).join(''))}</span></span>`;
+  return `<span class="hint-token"><span ${className}>${escape(token.text)}</span><button type="button" class="hint-button" data-hint-position="${position}" aria-label="${escape(token.text)}の読みのヒント" ${count>=reading.length?'disabled':''}>?</button><span class="hint-reading">${escape(reading.slice(0,count).join(''))}</span></span>`;
  }
 
  function sentence(material, flashcard){
@@ -147,7 +161,13 @@
  function card(material, forPrint=false){
   const flashcard=!forPrint&&flashcardMode;
   const grade=forPrint?'':`<span class="grade">${material.grade}年生</span>`;
-  return `<article class="reading-card ${$('direction').value}${flashcard?' flashcard':''}" data-material="${escape(material.id)}"><div class="card-head"><span class="target-glyph">${escape(material.kanji)}</span>${grade}</div><div class="reading-body"><div class="text-wrap"><p class="sentence">${sentence(material,flashcard)}</p></div>${picture(material)}</div></article>`;
+  const direction=$('direction').value;
+  const imageMarkup=picture(material);
+  const sideImage=!forPrint&&direction==='vertical'&&imageMarkup;
+  return `<article class="reading-card ${direction}${flashcard?' flashcard':''}" data-material="${escape(material.id)}">
+   <div class="card-head"><span class="target-glyph">${escape(material.kanji)}</span>${grade}</div>
+   <div class="reading-body${sideImage?' side-image':''}"><div class="text-wrap"><p class="sentence">${sentence(material,flashcard)}</p></div>${sideImage?`<div class="side-illustration">${imageMarkup}</div>`:imageMarkup}</div>
+  </article>`;
  }
 
  function validHint(record){
@@ -192,7 +212,7 @@
   renderHintRecords();
  }
  function applyStyles(){document.documentElement.style.setProperty('--text-size',$('fontSize').value+'px');if($('imageSize'))document.documentElement.style.setProperty('--image-width',$('imageSize').value+'mm');}
- function renderCards(){applyStyles();$('rubyGradeField').hidden=!$('rubyOther').checked;$('rubyGrade').disabled=!$('rubyOther').checked;const all=$('view')?.value==='list';$('cards').innerHTML=sequence.length?(all?sequence:[sequence[index]]).map(id=>card(byId.get(id))).join(''):'<p class="empty">教材を選ぶと、ここに文章が表示されます。</p>';$('position').textContent=sequence.length?(all?`${sequence.length}教材`:`${index+1} / ${sequence.length}`):'0教材';$('prev').disabled=all||index===0||!sequence.length;$('next').disabled=all||index>=sequence.length-1||!sequence.length;$('reshuffle').disabled=$('order').value!=='random'||sequence.length<2;}
+ function renderCards(){applyStyles();$('rubyGradeField').hidden=!$('rubyOther').checked;$('rubyGrade').disabled=!$('rubyOther').checked;const all=$('view')?.value==='list';$('cards').innerHTML=sequence.length?(all?sequence:[sequence[index]]).map(id=>card(byId.get(id))).join(''):'<p class="empty">教材を選ぶと、ここに文章が表示されます。</p>';$('position').textContent=sequence.length?(all?`${sequence.length}教材`:`${index+1} / ${sequence.length}`):'0教材';$('prev').disabled=all||index===0||!sequence.length;$('next').disabled=all||index>=sequence.length-1||!sequence.length;$('reshuffle').disabled=$('order').value!=='random'||sequence.length<2;if(flashcardMode)$('reshuffle').hidden=$('reshuffle').disabled;}
  function updateSelection(){syncSequence();renderCatalog();renderSelection();renderCards();if(!flashcardMode)save();}
  function header(page){const s=document.createElement('section');s.className='paper';s.innerHTML=`<header class="paper-header"><h2>漢字の読み分け</h2><div class="paper-meta"><span>名前：${escape($('studentName').value)||'＿＿＿＿＿＿＿＿'}</span><span>日付：＿＿月＿＿日</span></div></header><div class="paper-content"></div><footer class="paper-footer">${page}</footer>`;return s;}
  async function settleImages(root){let failed=false;await Promise.all([...root.querySelectorAll('img')].map(img=>new Promise(resolve=>{if(img.complete){if(!img.naturalWidth)failed=true;resolve();return;}const timer=setTimeout(()=>{failed=true;resolve();},15000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);failed=true;resolve();};})));if(document.fonts)await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return !failed;}
@@ -223,7 +243,11 @@
    const button=event.target.closest('[data-hint-position]');
    if(button)revealHint(button);
   });
-  for(const id of controls)$(id).addEventListener('change',()=>{if(id==='order')syncSequence(true);renderCards();save();});
+  for(const id of controls)$(id).addEventListener('change',()=>{
+   if(id==='order')syncSequence(true);
+   renderCards();
+   if(!flashcardMode)save();
+  });
   $('reshuffle').onclick=()=>{syncSequence(true);renderCards();};$('prev').onclick=()=>{if(index>0){index--;renderCards();}};$('next').onclick=()=>{if(index<sequence.length-1){index++;renderCards();}};
   if(!flashcardMode){
   $('preview').onclick=()=>buildPreview().catch(e=>{$('printNotice').className='print-error';$('printNotice').textContent='プレビューを作成できませんでした：'+e.message;});
@@ -239,13 +263,18 @@
   restore();syncSequence(true);bind();renderCatalog();renderSelection();renderCards();
   $('catalogCount').textContent=`${catalog.length.toLocaleString()}字 ／ ${materials.length}教材`;
   if(flashcardMode){
+   const defaults=settings();
    roster=window.startFlashcardRoster({
     byId,escape,describeHint,validHint,
+    readSettings:settings,
+    normalizeSettings:values=>normalizeSettings(values,defaults),
+    editSettings(values){applySettings(normalizeSettings(values,defaults));renderCards();},
     chooseMaterials(ids){
      if(ids){selected=ids.filter(id=>byId.has(id));updateSelection();}
      return [...selected];
     },
-    startPractice(ids){
+    startPractice(ids,values){
+     applySettings(normalizeSettings(values,defaults));
      selected=ids.filter(id=>byId.has(id));sequence=[];index=0;
      syncSequence(true);renderCards();renderHintRecords();
     },

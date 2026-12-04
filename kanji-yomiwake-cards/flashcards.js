@@ -1,12 +1,12 @@
 'use strict';
 
-window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, validHint }) => {
+window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, stopPractice, describeHint, validHint, readSettings, normalizeSettings, editSettings }) => {
  const $ = id => document.getElementById(id);
  const storageKey = 'kanji-yomiwake-roster-v1';
  const backupType = 'kanji-yomiwake-student';
  const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  const uniqueIds = ids => [...new Set(ids.filter(id => typeof id === 'string'))];
- const screens = ['rosterHome','setEditor','practiceSettings','practice','setRecordsPanel'];
+ const screens = ['rosterHome','setEditor','practice','setRecordsPanel'];
  let roster = { students: [], activeStudentId: null };
  let editingId = null;
  let recordsContext = null;
@@ -87,6 +87,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
   $('setName').value = set?.name ?? '';
   $('search').value = '';
   $('setNotice').hidden = true;
+  editSettings(set?.settings);
   chooseMaterials(set?.materialIds ?? []);
   show('setEditor');
   $('setName').focus();
@@ -130,7 +131,7 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
    const sessions = Array.isArray(set.sessions) ? set.sessions.filter(session =>
     session && Array.isArray(session.records) && Number.isFinite(Date.parse(session.startedAt))
    ).map(session => ({ id:uid(), startedAt:session.startedAt, records:session.records.filter(validHint) })) : [];
-   student.sets.push({ id:uid(), name:set.name.trim().slice(0,60), materialIds:uniqueIds(set.materialIds), sessions });
+   student.sets.push({ id:uid(), name:set.name.trim().slice(0,60), materialIds:uniqueIds(set.materialIds), settings:normalizeSettings(set.settings), sessions });
   }
   return student;
  }
@@ -186,15 +187,16 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
    $('setNotice').hidden = false;
    return;
   }
+  const settings = readSettings();
   if (attempt(data => {
    const student = data.students.find(entry => entry.id === editorStudentId);
    if (!student) throw Error('生徒の登録が見つかりません。');
    if (editingId) {
     const set = student.sets.find(entry => entry.id === editingId);
     if (!set) throw Error('練習セットが見つかりません。');
-    Object.assign(set,{ name, materialIds });
+    Object.assign(set,{ name, materialIds, settings });
    } else {
-    student.sets.push({ id:uid(), name, materialIds, sessions:[] });
+    student.sets.push({ id:uid(), name, materialIds, settings, sessions:[] });
    }
   })) home();
  });
@@ -228,8 +230,8 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
     })) return;
     practice = { studentId:student.id, setId:set.id, sessionId:session.id };
     $('practiceTitle').textContent = `${student.name}さん ／ ${set.name}`;
-    startPractice(set.materialIds);
-    show('practiceSettings','practice');
+    startPractice(set.materialIds,set.settings);
+    show('practice');
     $('practiceTitle').focus();
     break;
    }
