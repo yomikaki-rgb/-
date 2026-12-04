@@ -1,0 +1,10910 @@
+{
+  "source": "漢字ことばカード（保存版・1〜6年生対応）",
+  "textbooks": [
+    {
+      "id": "inherited",
+      "name": "既存カードの教科書順（出版社・年度未確認）"
+    }
+  ],
+  "kanji": [
+    {
+      "kanji": "信",
+      "grade": 4,
+      "kana": "しん",
+      "kanaRank": 107,
+      "textbookRank": 1,
+      "examples": [
+        "信用する"
+      ]
+    },
+    {
+      "kanji": "達",
+      "grade": 4,
+      "kana": "たつ",
+      "kanaRank": 132,
+      "textbookRank": 2,
+      "examples": [
+        "発達"
+      ]
+    },
+    {
+      "kanji": "飛",
+      "grade": 4,
+      "kana": "ひ",
+      "kanaRank": 159,
+      "textbookRank": 3,
+      "examples": [
+        "飛行機",
+        "飛ぶ"
+      ]
+    },
+    {
+      "kanji": "席",
+      "grade": 4,
+      "kana": "せき",
+      "kanaRank": 113,
+      "textbookRank": 4,
+      "examples": [
+        "座席"
+      ]
+    },
+    {
+      "kanji": "建",
+      "grade": 4,
+      "kana": "けん",
+      "kanaRank": 60,
+      "textbookRank": 5,
+      "examples": [
+        "建築",
+        "建てる"
+      ]
+    },
+    {
+      "kanji": "菜",
+      "grade": 4,
+      "kana": "さい",
+      "kanaRank": 71,
+      "textbookRank": 6,
+      "examples": [
+        "野菜",
+        "菜の花"
+      ]
+    },
+    {
+      "kanji": "例",
+      "grade": 4,
+      "kana": "れい",
+      "kanaRank": 198,
+      "textbookRank": 8,
+      "examples": [
+        "実例",
+        "例える"
+      ]
+    },
+    {
+      "kanji": "料",
+      "grade": 4,
+      "kana": "りょう",
+      "kanaRank": 192,
+      "textbookRank": 153,
+      "examples": [
+        "料理する"
+      ]
+    },
+    {
+      "kanji": "良",
+      "grade": 4,
+      "kana": "りょう",
+      "kanaRank": 191,
+      "textbookRank": 78,
+      "examples": [
+        "改良",
+        "良い"
+      ]
+    },
+    {
+      "kanji": "照",
+      "grade": 4,
+      "kana": "しょう",
+      "kanaRank": 103,
+      "textbookRank": 159,
+      "examples": [
+        "夜間照明",
+        "照らす"
+      ]
+    },
+    {
+      "kanji": "熱",
+      "grade": 4,
+      "kana": "ねつ",
+      "kanaRank": 152,
+      "textbookRank": 98,
+      "examples": [
+        "高熱",
+        "熱い"
+      ]
+    },
+    {
+      "kanji": "府",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 166,
+      "textbookRank": 31,
+      "examples": [
+        "都道府県"
+      ]
+    },
+    {
+      "kanji": "児",
+      "grade": 4,
+      "kana": "じ",
+      "kanaRank": 87,
+      "textbookRank": 75,
+      "examples": [
+        "児童生徒"
+      ]
+    },
+    {
+      "kanji": "関",
+      "grade": 4,
+      "kana": "かん",
+      "kanaRank": 30,
+      "textbookRank": 53,
+      "examples": [
+        "関係",
+        "関わる"
+      ]
+    },
+    {
+      "kanji": "辞",
+      "grade": 4,
+      "kana": "じ",
+      "kanaRank": 90,
+      "textbookRank": 17,
+      "examples": [
+        "漢字辞典",
+        "辞める"
+      ]
+    },
+    {
+      "kanji": "典",
+      "grade": 4,
+      "kana": "てん",
+      "kanaRank": 141,
+      "textbookRank": 14,
+      "examples": [
+        "国語辞典"
+      ]
+    },
+    {
+      "kanji": "成",
+      "grade": 4,
+      "kana": "せい",
+      "kanaRank": 109,
+      "textbookRank": 18,
+      "examples": [
+        "成人式",
+        "成り立ち"
+      ]
+    },
+    {
+      "kanji": "訓",
+      "grade": 4,
+      "kana": "くん",
+      "kanaRank": 51,
+      "textbookRank": 19,
+      "examples": [
+        "訓練"
+      ]
+    },
+    {
+      "kanji": "類",
+      "grade": 4,
+      "kana": "るい",
+      "kanaRank": 195,
+      "textbookRank": 10,
+      "examples": [
+        "人類"
+      ]
+    },
+    {
+      "kanji": "順",
+      "grade": 4,
+      "kana": "じゅん",
+      "kanaRank": 97,
+      "textbookRank": 15,
+      "examples": [
+        "順番"
+      ]
+    },
+    {
+      "kanji": "愛",
+      "grade": 4,
+      "kana": "あい",
+      "kanaRank": 1,
+      "textbookRank": 22,
+      "examples": [
+        "愛情"
+      ]
+    },
+    {
+      "kanji": "昨",
+      "grade": 4,
+      "kana": "さく",
+      "kanaRank": 76,
+      "textbookRank": 23,
+      "examples": [
+        "昨年"
+      ]
+    },
+    {
+      "kanji": "城",
+      "grade": 4,
+      "kana": "じょう",
+      "kanaRank": 104,
+      "textbookRank": 24,
+      "examples": [
+        "城下町",
+        "城"
+      ]
+    },
+    {
+      "kanji": "覚",
+      "grade": 4,
+      "kana": "かく",
+      "kanaRank": 25,
+      "textbookRank": 200,
+      "examples": [
+        "味覚",
+        "覚える"
+      ]
+    },
+    {
+      "kanji": "伝",
+      "grade": 4,
+      "kana": "でん",
+      "kanaRank": 142,
+      "textbookRank": 44,
+      "examples": [
+        "伝説",
+        "伝える"
+      ]
+    },
+    {
+      "kanji": "説",
+      "grade": 4,
+      "kana": "せつ",
+      "kanaRank": 117,
+      "textbookRank": 46,
+      "examples": [
+        "説明",
+        "説き伏せる"
+      ]
+    },
+    {
+      "kanji": "好",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 65,
+      "textbookRank": 160,
+      "examples": [
+        "好物",
+        "好き",
+        "好む"
+      ]
+    },
+    {
+      "kanji": "印",
+      "grade": 4,
+      "kana": "いん",
+      "kanaRank": 7,
+      "textbookRank": 20,
+      "examples": [
+        "印刷",
+        "印"
+      ]
+    },
+    {
+      "kanji": "要",
+      "grade": 4,
+      "kana": "よう",
+      "kanaRank": 186,
+      "textbookRank": 29,
+      "examples": [
+        "要求する",
+        "要"
+      ]
+    },
+    {
+      "kanji": "的",
+      "grade": 4,
+      "kana": "てき",
+      "kanaRank": 140,
+      "textbookRank": 30,
+      "examples": [
+        "目的",
+        "的"
+      ]
+    },
+    {
+      "kanji": "必",
+      "grade": 4,
+      "kana": "ひつ",
+      "kanaRank": 160,
+      "textbookRank": 28,
+      "examples": [
+        "必要",
+        "必ず"
+      ]
+    },
+    {
+      "kanji": "初",
+      "grade": 4,
+      "kana": "しょ",
+      "kanaRank": 98,
+      "textbookRank": 25,
+      "examples": [
+        "最初",
+        "初めて"
+      ]
+    },
+    {
+      "kanji": "案",
+      "grade": 4,
+      "kana": "あん",
+      "kanaRank": 2,
+      "textbookRank": 45,
+      "examples": [
+        "案内"
+      ]
+    },
+    {
+      "kanji": "街",
+      "grade": 4,
+      "kana": "がい",
+      "kanaRank": 23,
+      "textbookRank": 116,
+      "examples": [
+        "商店街",
+        "街"
+      ]
+    },
+    {
+      "kanji": "試",
+      "grade": 4,
+      "kana": "し",
+      "kanaRank": 86,
+      "textbookRank": 47,
+      "examples": [
+        "試験",
+        "試みる"
+      ]
+    },
+    {
+      "kanji": "選",
+      "grade": 4,
+      "kana": "せん",
+      "kanaRank": 120,
+      "textbookRank": 48,
+      "examples": [
+        "選挙",
+        "選ぶ"
+      ]
+    },
+    {
+      "kanji": "観",
+      "grade": 4,
+      "kana": "かん",
+      "kanaRank": 31,
+      "textbookRank": 49,
+      "examples": [
+        "観客"
+      ]
+    },
+    {
+      "kanji": "静",
+      "grade": 4,
+      "kana": "せい",
+      "kanaRank": 112,
+      "textbookRank": 21,
+      "examples": [
+        "静電気",
+        "静か"
+      ]
+    },
+    {
+      "kanji": "旗",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 36,
+      "textbookRank": 50,
+      "examples": [
+        "国旗",
+        "旗"
+      ]
+    },
+    {
+      "kanji": "材",
+      "grade": 4,
+      "kana": "ざい",
+      "kanaRank": 74,
+      "textbookRank": 52,
+      "examples": [
+        "材料"
+      ]
+    },
+    {
+      "kanji": "栃",
+      "grade": 4,
+      "kana": "とち",
+      "kanaRank": 149,
+      "textbookRank": 33,
+      "examples": [
+        "栃木県"
+      ]
+    },
+    {
+      "kanji": "埼",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 73,
+      "textbookRank": 34,
+      "examples": [
+        "埼玉県"
+      ]
+    },
+    {
+      "kanji": "群",
+      "grade": 4,
+      "kana": "ぐん",
+      "kanaRank": 54,
+      "textbookRank": 27,
+      "examples": [
+        "群馬県",
+        "群れる"
+      ]
+    },
+    {
+      "kanji": "潟",
+      "grade": 4,
+      "kana": "せき",
+      "kanaRank": 26,
+      "textbookRank": 36,
+      "examples": [
+        "新潟県"
+      ]
+    },
+    {
+      "kanji": "井",
+      "grade": 4,
+      "kana": "せい",
+      "kanaRank": 108,
+      "textbookRank": 38,
+      "examples": [
+        "井戸水"
+      ]
+    },
+    {
+      "kanji": "梨",
+      "grade": 4,
+      "kana": "り",
+      "kanaRank": 151,
+      "textbookRank": 39,
+      "examples": [
+        "山梨県"
+      ]
+    },
+    {
+      "kanji": "岡",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 12,
+      "textbookRank": 43,
+      "examples": [
+        "岡山県"
+      ]
+    },
+    {
+      "kanji": "奈",
+      "grade": 4,
+      "kana": "な",
+      "kanaRank": 150,
+      "textbookRank": 35,
+      "examples": [
+        "奈良県"
+      ]
+    },
+    {
+      "kanji": "茨",
+      "grade": 4,
+      "kana": "し",
+      "kanaRank": 6,
+      "textbookRank": 32,
+      "examples": [
+        "茨城県"
+      ]
+    },
+    {
+      "kanji": "富",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 168,
+      "textbookRank": 37,
+      "examples": [
+        "豊富",
+        "富",
+        "富む"
+      ]
+    },
+    {
+      "kanji": "岐",
+      "grade": 4,
+      "kana": "ぎ",
+      "kanaRank": 33,
+      "textbookRank": 41,
+      "examples": [
+        "岐阜県"
+      ]
+    },
+    {
+      "kanji": "阜",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 167,
+      "textbookRank": 42,
+      "examples": [
+        "岐阜県"
+      ]
+    },
+    {
+      "kanji": "季",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 35,
+      "textbookRank": 55,
+      "examples": [
+        "季節風"
+      ]
+    },
+    {
+      "kanji": "節",
+      "grade": 4,
+      "kana": "せつ",
+      "kanaRank": 116,
+      "textbookRank": 56,
+      "examples": [
+        "季節",
+        "節"
+      ]
+    },
+    {
+      "kanji": "別",
+      "grade": 4,
+      "kana": "べつ",
+      "kanaRank": 171,
+      "textbookRank": 185,
+      "examples": [
+        "特別",
+        "別れる"
+      ]
+    },
+    {
+      "kanji": "郡",
+      "grade": 4,
+      "kana": "ぐん",
+      "kanaRank": 53,
+      "textbookRank": 57,
+      "examples": [
+        "郡部"
+      ]
+    },
+    {
+      "kanji": "戦",
+      "grade": 4,
+      "kana": "せん",
+      "kanaRank": 119,
+      "textbookRank": 58,
+      "examples": [
+        "戦争",
+        "戦う"
+      ]
+    },
+    {
+      "kanji": "争",
+      "grade": 4,
+      "kana": "そう",
+      "kanaRank": 122,
+      "textbookRank": 59,
+      "examples": [
+        "戦争",
+        "争う"
+      ]
+    },
+    {
+      "kanji": "最",
+      "grade": 4,
+      "kana": "さい",
+      "kanaRank": 72,
+      "textbookRank": 161,
+      "examples": [
+        "最初",
+        "最も"
+      ]
+    },
+    {
+      "kanji": "給",
+      "grade": 4,
+      "kana": "きゅう",
+      "kanaRank": 42,
+      "textbookRank": 60,
+      "examples": [
+        "学校給食"
+      ]
+    },
+    {
+      "kanji": "機",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 38,
+      "textbookRank": 11,
+      "examples": [
+        "飛行機"
+      ]
+    },
+    {
+      "kanji": "包",
+      "grade": 4,
+      "kana": "ほう",
+      "kanaRank": 175,
+      "textbookRank": 62,
+      "examples": [
+        "包帯",
+        "包む"
+      ]
+    },
+    {
+      "kanji": "帯",
+      "grade": 4,
+      "kana": "たい",
+      "kanaRank": 130,
+      "textbookRank": 63,
+      "examples": [
+        "熱帯",
+        "帯"
+      ]
+    },
+    {
+      "kanji": "泣",
+      "grade": 4,
+      "kana": "きゅう",
+      "kanaRank": 41,
+      "textbookRank": 64,
+      "examples": [
+        "泣く"
+      ]
+    },
+    {
+      "kanji": "勇",
+      "grade": 4,
+      "kana": "ゆう",
+      "kanaRank": 185,
+      "textbookRank": 201,
+      "examples": [
+        "勇気",
+        "勇ましい"
+      ]
+    },
+    {
+      "kanji": "軍",
+      "grade": 4,
+      "kana": "ぐん",
+      "kanaRank": 52,
+      "textbookRank": 65,
+      "examples": [
+        "軍隊"
+      ]
+    },
+    {
+      "kanji": "兵",
+      "grade": 4,
+      "kana": "へい",
+      "kanaRank": 170,
+      "textbookRank": 66,
+      "examples": [
+        "兵隊"
+      ]
+    },
+    {
+      "kanji": "隊",
+      "grade": 4,
+      "kana": "たい",
+      "kanaRank": 131,
+      "textbookRank": 67,
+      "examples": [
+        "兵隊"
+      ]
+    },
+    {
+      "kanji": "輪",
+      "grade": 4,
+      "kana": "りん",
+      "kanaRank": 194,
+      "textbookRank": 68,
+      "examples": [
+        "三輪車",
+        "輪"
+      ]
+    },
+    {
+      "kanji": "特",
+      "grade": 4,
+      "kana": "とく",
+      "kanaRank": 147,
+      "textbookRank": 194,
+      "examples": [
+        "特別"
+      ]
+    },
+    {
+      "kanji": "夫",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 164,
+      "textbookRank": 71,
+      "examples": [
+        "夫妻",
+        "夫"
+      ]
+    },
+    {
+      "kanji": "衣",
+      "grade": 4,
+      "kana": "い",
+      "kanaRank": 4,
+      "textbookRank": 182,
+      "examples": [
+        "白衣",
+        "衣"
+      ]
+    },
+    {
+      "kanji": "氏",
+      "grade": 4,
+      "kana": "し",
+      "kanaRank": 84,
+      "textbookRank": 72,
+      "examples": [
+        "氏名"
+      ]
+    },
+    {
+      "kanji": "祝",
+      "grade": 4,
+      "kana": "しゅく",
+      "kanaRank": 96,
+      "textbookRank": 73,
+      "examples": [
+        "祝日",
+        "祝う"
+      ]
+    },
+    {
+      "kanji": "徒",
+      "grade": 4,
+      "kana": "と",
+      "kanaRank": 143,
+      "textbookRank": 79,
+      "examples": [
+        "徒歩"
+      ]
+    },
+    {
+      "kanji": "競",
+      "grade": 4,
+      "kana": "きょう",
+      "kanaRank": 48,
+      "textbookRank": 80,
+      "examples": [
+        "競争",
+        "競馬"
+      ]
+    },
+    {
+      "kanji": "約",
+      "grade": 4,
+      "kana": "やく",
+      "kanaRank": 184,
+      "textbookRank": 83,
+      "examples": [
+        "約束"
+      ]
+    },
+    {
+      "kanji": "清",
+      "grade": 4,
+      "kana": "せい",
+      "kanaRank": 111,
+      "textbookRank": 85,
+      "examples": [
+        "清潔",
+        "清い"
+      ]
+    },
+    {
+      "kanji": "完",
+      "grade": 4,
+      "kana": "かん",
+      "kanaRank": 27,
+      "textbookRank": 183,
+      "examples": [
+        "完全"
+      ]
+    },
+    {
+      "kanji": "法",
+      "grade": 4,
+      "kana": "ほう",
+      "kanaRank": 176,
+      "textbookRank": 9,
+      "examples": [
+        "法律"
+      ]
+    },
+    {
+      "kanji": "滋",
+      "grade": 4,
+      "kana": "し",
+      "kanaRank": 89,
+      "textbookRank": 86,
+      "examples": [
+        "滋賀県"
+      ]
+    },
+    {
+      "kanji": "阪",
+      "grade": 4,
+      "kana": "はん",
+      "kanaRank": 157,
+      "textbookRank": 87,
+      "examples": [
+        "大阪府"
+      ]
+    },
+    {
+      "kanji": "徳",
+      "grade": 4,
+      "kana": "とく",
+      "kanaRank": 148,
+      "textbookRank": 88,
+      "examples": [
+        "道徳"
+      ]
+    },
+    {
+      "kanji": "香",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 66,
+      "textbookRank": 89,
+      "examples": [
+        "香水",
+        "香り"
+      ]
+    },
+    {
+      "kanji": "佐",
+      "grade": 4,
+      "kana": "さ",
+      "kanaRank": 69,
+      "textbookRank": 91,
+      "examples": [
+        "佐賀県"
+      ]
+    },
+    {
+      "kanji": "賀",
+      "grade": 4,
+      "kana": "が",
+      "kanaRank": 19,
+      "textbookRank": 92,
+      "examples": [
+        "年賀状"
+      ]
+    },
+    {
+      "kanji": "崎",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 75,
+      "textbookRank": 93,
+      "examples": [
+        "長崎県"
+      ]
+    },
+    {
+      "kanji": "熊",
+      "grade": 4,
+      "kana": "ゆう",
+      "kanaRank": 50,
+      "textbookRank": 94,
+      "examples": [
+        "熊本県"
+      ]
+    },
+    {
+      "kanji": "沖",
+      "grade": 4,
+      "kana": "ちゅう",
+      "kanaRank": 136,
+      "textbookRank": 96,
+      "examples": [
+        "沖縄県"
+      ]
+    },
+    {
+      "kanji": "縄",
+      "grade": 4,
+      "kana": "じょう",
+      "kanaRank": 105,
+      "textbookRank": 97,
+      "examples": [
+        "沖縄県"
+      ]
+    },
+    {
+      "kanji": "媛",
+      "grade": 4,
+      "kana": "えん",
+      "kanaRank": 10,
+      "textbookRank": 90,
+      "examples": [
+        "愛媛県"
+      ]
+    },
+    {
+      "kanji": "鹿",
+      "grade": 4,
+      "kana": "ろく",
+      "kanaRank": 91,
+      "textbookRank": 95,
+      "examples": [
+        "鹿"
+      ]
+    },
+    {
+      "kanji": "未",
+      "grade": 4,
+      "kana": "み",
+      "kanaRank": 181,
+      "textbookRank": 150,
+      "examples": [
+        "未成年"
+      ]
+    },
+    {
+      "kanji": "希",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 34,
+      "textbookRank": 187,
+      "examples": [
+        "希望する"
+      ]
+    },
+    {
+      "kanji": "望",
+      "grade": 4,
+      "kana": "ぼう",
+      "kanaRank": 177,
+      "textbookRank": 172,
+      "examples": [
+        "希望",
+        "望む"
+      ]
+    },
+    {
+      "kanji": "民",
+      "grade": 4,
+      "kana": "みん",
+      "kanaRank": 182,
+      "textbookRank": 199,
+      "examples": [
+        "国民"
+      ]
+    },
+    {
+      "kanji": "働",
+      "grade": 4,
+      "kana": "どう",
+      "kanaRank": 146,
+      "textbookRank": 99,
+      "examples": [
+        "労働",
+        "働く"
+      ]
+    },
+    {
+      "kanji": "健",
+      "grade": 4,
+      "kana": "けん",
+      "kanaRank": 61,
+      "textbookRank": 69,
+      "examples": [
+        "保健室",
+        "健やか"
+      ]
+    },
+    {
+      "kanji": "康",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 68,
+      "textbookRank": 70,
+      "examples": [
+        "健康的"
+      ]
+    },
+    {
+      "kanji": "散",
+      "grade": 4,
+      "kana": "さん",
+      "kanaRank": 82,
+      "textbookRank": 198,
+      "examples": [
+        "散歩",
+        "散る"
+      ]
+    },
+    {
+      "kanji": "令",
+      "grade": 4,
+      "kana": "れい",
+      "kanaRank": 196,
+      "textbookRank": 103,
+      "examples": [
+        "命令"
+      ]
+    },
+    {
+      "kanji": "位",
+      "grade": 4,
+      "kana": "い",
+      "kanaRank": 5,
+      "textbookRank": 104,
+      "examples": [
+        "単位",
+        "位"
+      ]
+    },
+    {
+      "kanji": "置",
+      "grade": 4,
+      "kana": "ち",
+      "kanaRank": 134,
+      "textbookRank": 105,
+      "examples": [
+        "配置する",
+        "置く"
+      ]
+    },
+    {
+      "kanji": "欠",
+      "grade": 4,
+      "kana": "けつ",
+      "kanaRank": 58,
+      "textbookRank": 108,
+      "examples": [
+        "欠席",
+        "欠ける"
+      ]
+    },
+    {
+      "kanji": "満",
+      "grade": 4,
+      "kana": "まん",
+      "kanaRank": 180,
+      "textbookRank": 102,
+      "examples": [
+        "満月",
+        "満ちる"
+      ]
+    },
+    {
+      "kanji": "栄",
+      "grade": 4,
+      "kana": "えい",
+      "kanaRank": 9,
+      "textbookRank": 100,
+      "examples": [
+        "栄養",
+        "栄える"
+      ]
+    },
+    {
+      "kanji": "養",
+      "grade": 4,
+      "kana": "よう",
+      "kanaRank": 187,
+      "textbookRank": 101,
+      "examples": [
+        "栄養",
+        "養う"
+      ]
+    },
+    {
+      "kanji": "卒",
+      "grade": 4,
+      "kana": "そつ",
+      "kanaRank": 128,
+      "textbookRank": 109,
+      "examples": [
+        "卒業"
+      ]
+    },
+    {
+      "kanji": "単",
+      "grade": 4,
+      "kana": "たん",
+      "kanaRank": 133,
+      "textbookRank": 110,
+      "examples": [
+        "単位"
+      ]
+    },
+    {
+      "kanji": "結",
+      "grade": 4,
+      "kana": "けつ",
+      "kanaRank": 59,
+      "textbookRank": 111,
+      "examples": [
+        "結論",
+        "結ぶ"
+      ]
+    },
+    {
+      "kanji": "果",
+      "grade": 4,
+      "kana": "か",
+      "kanaRank": 15,
+      "textbookRank": 112,
+      "examples": [
+        "結果"
+      ]
+    },
+    {
+      "kanji": "漁",
+      "grade": 4,
+      "kana": "ぎょ",
+      "kanaRank": 44,
+      "textbookRank": 106,
+      "examples": [
+        "漁業",
+        "漁師"
+      ]
+    },
+    {
+      "kanji": "径",
+      "grade": 4,
+      "kana": "けい",
+      "kanaRank": 55,
+      "textbookRank": 113,
+      "examples": [
+        "半径"
+      ]
+    },
+    {
+      "kanji": "副",
+      "grade": 4,
+      "kana": "ふく",
+      "kanaRank": 169,
+      "textbookRank": 114,
+      "examples": [
+        "副会長"
+      ]
+    },
+    {
+      "kanji": "臣",
+      "grade": 4,
+      "kana": "しん",
+      "kanaRank": 106,
+      "textbookRank": 115,
+      "examples": [
+        "家臣",
+        "大臣"
+      ]
+    },
+    {
+      "kanji": "梅",
+      "grade": 4,
+      "kana": "ばい",
+      "kanaRank": 155,
+      "textbookRank": 82,
+      "examples": [
+        "梅雨前線",
+        "梅"
+      ]
+    },
+    {
+      "kanji": "灯",
+      "grade": 4,
+      "kana": "とう",
+      "kanaRank": 145,
+      "textbookRank": 117,
+      "examples": [
+        "蛍光灯"
+      ]
+    },
+    {
+      "kanji": "貨",
+      "grade": 4,
+      "kana": "か",
+      "kanaRank": 16,
+      "textbookRank": 74,
+      "examples": [
+        "貨物"
+      ]
+    },
+    {
+      "kanji": "変",
+      "grade": 4,
+      "kana": "へん",
+      "kanaRank": 173,
+      "textbookRank": 124,
+      "examples": [
+        "変化",
+        "変わる"
+      ]
+    },
+    {
+      "kanji": "種",
+      "grade": 4,
+      "kana": "しゅ",
+      "kanaRank": 94,
+      "textbookRank": 126,
+      "examples": [
+        "種類",
+        "種"
+      ]
+    },
+    {
+      "kanji": "続",
+      "grade": 4,
+      "kana": "ぞく",
+      "kanaRank": 127,
+      "textbookRank": 127,
+      "examples": [
+        "連続",
+        "続く"
+      ]
+    },
+    {
+      "kanji": "折",
+      "grade": 4,
+      "kana": "せつ",
+      "kanaRank": 115,
+      "textbookRank": 128,
+      "examples": [
+        "右折",
+        "折る"
+      ]
+    },
+    {
+      "kanji": "積",
+      "grade": 4,
+      "kana": "せき",
+      "kanaRank": 114,
+      "textbookRank": 129,
+      "examples": [
+        "面積",
+        "積む"
+      ]
+    },
+    {
+      "kanji": "飯",
+      "grade": 4,
+      "kana": "はん",
+      "kanaRank": 158,
+      "textbookRank": 61,
+      "examples": [
+        "ご飯",
+        "飯"
+      ]
+    },
+    {
+      "kanji": "松",
+      "grade": 4,
+      "kana": "しょう",
+      "kanaRank": 99,
+      "textbookRank": 130,
+      "examples": [
+        "松ばやし"
+      ]
+    },
+    {
+      "kanji": "不",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 163,
+      "textbookRank": 131,
+      "examples": [
+        "不安",
+        "不器用"
+      ]
+    },
+    {
+      "kanji": "議",
+      "grade": 4,
+      "kana": "ぎ",
+      "kanaRank": 39,
+      "textbookRank": 132,
+      "examples": [
+        "議会"
+      ]
+    },
+    {
+      "kanji": "差",
+      "grade": 4,
+      "kana": "さ",
+      "kanaRank": 70,
+      "textbookRank": 133,
+      "examples": [
+        "差別",
+        "傘を差す"
+      ]
+    },
+    {
+      "kanji": "念",
+      "grade": 4,
+      "kana": "ねん",
+      "kanaRank": 153,
+      "textbookRank": 134,
+      "examples": [
+        "残念"
+      ]
+    },
+    {
+      "kanji": "連",
+      "grade": 4,
+      "kana": "れん",
+      "kanaRank": 199,
+      "textbookRank": 170,
+      "examples": [
+        "連絡",
+        "連なる"
+      ]
+    },
+    {
+      "kanji": "景",
+      "grade": 4,
+      "kana": "けい",
+      "kanaRank": 56,
+      "textbookRank": 26,
+      "examples": [
+        "風景"
+      ]
+    },
+    {
+      "kanji": "末",
+      "grade": 4,
+      "kana": "まつ",
+      "kanaRank": 179,
+      "textbookRank": 125,
+      "examples": [
+        "年末",
+        "末"
+      ]
+    },
+    {
+      "kanji": "司",
+      "grade": 4,
+      "kana": "し",
+      "kanaRank": 85,
+      "textbookRank": 13,
+      "examples": [
+        "司会者"
+      ]
+    },
+    {
+      "kanji": "録",
+      "grade": 4,
+      "kana": "ろく",
+      "kanaRank": 202,
+      "textbookRank": 16,
+      "examples": [
+        "記録"
+      ]
+    },
+    {
+      "kanji": "参",
+      "grade": 4,
+      "kana": "さん",
+      "kanaRank": 80,
+      "textbookRank": 119,
+      "examples": [
+        "参加",
+        "参る"
+      ]
+    },
+    {
+      "kanji": "加",
+      "grade": 4,
+      "kana": "か",
+      "kanaRank": 14,
+      "textbookRank": 143,
+      "examples": [
+        "加入",
+        "加える"
+      ]
+    },
+    {
+      "kanji": "挙",
+      "grade": 4,
+      "kana": "きょ",
+      "kanaRank": 43,
+      "textbookRank": 146,
+      "examples": [
+        "選挙",
+        "挙げる"
+      ]
+    },
+    {
+      "kanji": "協",
+      "grade": 4,
+      "kana": "きょう",
+      "kanaRank": 46,
+      "textbookRank": 147,
+      "examples": [
+        "協力"
+      ]
+    },
+    {
+      "kanji": "験",
+      "grade": 4,
+      "kana": "けん",
+      "kanaRank": 62,
+      "textbookRank": 184,
+      "examples": [
+        "入学試験"
+      ]
+    },
+    {
+      "kanji": "極",
+      "grade": 4,
+      "kana": "きょく",
+      "kanaRank": 49,
+      "textbookRank": 148,
+      "examples": [
+        "北極",
+        "極める"
+      ]
+    },
+    {
+      "kanji": "芸",
+      "grade": 4,
+      "kana": "げい",
+      "kanaRank": 57,
+      "textbookRank": 151,
+      "examples": [
+        "芸術"
+      ]
+    },
+    {
+      "kanji": "無",
+      "grade": 4,
+      "kana": "む",
+      "kanaRank": 183,
+      "textbookRank": 164,
+      "examples": [
+        "無理",
+        "無事",
+        "無い"
+      ]
+    },
+    {
+      "kanji": "械",
+      "grade": 4,
+      "kana": "かい",
+      "kanaRank": 21,
+      "textbookRank": 12,
+      "examples": [
+        "機械的"
+      ]
+    },
+    {
+      "kanji": "以",
+      "grade": 4,
+      "kana": "い",
+      "kanaRank": 3,
+      "textbookRank": 54,
+      "examples": [
+        "より以上"
+      ]
+    },
+    {
+      "kanji": "博",
+      "grade": 4,
+      "kana": "はく",
+      "kanaRank": 156,
+      "textbookRank": 137,
+      "examples": [
+        "博物館"
+      ]
+    },
+    {
+      "kanji": "管",
+      "grade": 4,
+      "kana": "かん",
+      "kanaRank": 29,
+      "textbookRank": 181,
+      "examples": [
+        "水道管",
+        "管"
+      ]
+    },
+    {
+      "kanji": "便",
+      "grade": 4,
+      "kana": "べん",
+      "kanaRank": 174,
+      "textbookRank": 136,
+      "examples": [
+        "便利",
+        "郵便",
+        "便り"
+      ]
+    },
+    {
+      "kanji": "孫",
+      "grade": 4,
+      "kana": "そん",
+      "kanaRank": 129,
+      "textbookRank": 141,
+      "examples": [
+        "子孫",
+        "孫"
+      ]
+    },
+    {
+      "kanji": "量",
+      "grade": 4,
+      "kana": "りょう",
+      "kanaRank": 193,
+      "textbookRank": 40,
+      "examples": [
+        "増量する",
+        "量る"
+      ]
+    },
+    {
+      "kanji": "借",
+      "grade": 4,
+      "kana": "しゃく",
+      "kanaRank": 93,
+      "textbookRank": 145,
+      "examples": [
+        "借りる"
+      ]
+    },
+    {
+      "kanji": "仲",
+      "grade": 4,
+      "kana": "ちゅう",
+      "kanaRank": 135,
+      "textbookRank": 155,
+      "examples": [
+        "仲間"
+      ]
+    },
+    {
+      "kanji": "底",
+      "grade": 4,
+      "kana": "てい",
+      "kanaRank": 139,
+      "textbookRank": 178,
+      "examples": [
+        "海底",
+        "底"
+      ]
+    },
+    {
+      "kanji": "浅",
+      "grade": 4,
+      "kana": "せん",
+      "kanaRank": 118,
+      "textbookRank": 138,
+      "examples": [
+        "浅い"
+      ]
+    },
+    {
+      "kanji": "焼",
+      "grade": 4,
+      "kana": "しょう",
+      "kanaRank": 102,
+      "textbookRank": 157,
+      "examples": [
+        "夕焼け"
+      ]
+    },
+    {
+      "kanji": "利",
+      "grade": 4,
+      "kana": "り",
+      "kanaRank": 189,
+      "textbookRank": 51,
+      "examples": [
+        "利用する"
+      ]
+    },
+    {
+      "kanji": "笑",
+      "grade": 4,
+      "kana": "しょう",
+      "kanaRank": 100,
+      "textbookRank": 202,
+      "examples": [
+        "爆笑",
+        "笑う"
+      ]
+    },
+    {
+      "kanji": "省",
+      "grade": 4,
+      "kana": "せい",
+      "kanaRank": 110,
+      "textbookRank": 162,
+      "examples": [
+        "反省",
+        "省略",
+        "省く"
+      ]
+    },
+    {
+      "kanji": "残",
+      "grade": 4,
+      "kana": "ざん",
+      "kanaRank": 83,
+      "textbookRank": 186,
+      "examples": [
+        "残念",
+        "残る"
+      ]
+    },
+    {
+      "kanji": "周",
+      "grade": 4,
+      "kana": "しゅう",
+      "kanaRank": 95,
+      "textbookRank": 167,
+      "examples": [
+        "周囲",
+        "周り"
+      ]
+    },
+    {
+      "kanji": "課",
+      "grade": 4,
+      "kana": "か",
+      "kanaRank": 17,
+      "textbookRank": 163,
+      "examples": [
+        "放課後"
+      ]
+    },
+    {
+      "kanji": "然",
+      "grade": 4,
+      "kana": "ぜん",
+      "kanaRank": 121,
+      "textbookRank": 154,
+      "examples": [
+        "大自然",
+        "天然"
+      ]
+    },
+    {
+      "kanji": "浴",
+      "grade": 4,
+      "kana": "よく",
+      "kanaRank": 188,
+      "textbookRank": 107,
+      "examples": [
+        "入浴",
+        "浴びる"
+      ]
+    },
+    {
+      "kanji": "芽",
+      "grade": 4,
+      "kana": "が",
+      "kanaRank": 18,
+      "textbookRank": 81,
+      "examples": [
+        "発芽",
+        "芽"
+      ]
+    },
+    {
+      "kanji": "改",
+      "grade": 4,
+      "kana": "かい",
+      "kanaRank": 20,
+      "textbookRank": 166,
+      "examples": [
+        "改革",
+        "改める"
+      ]
+    },
+    {
+      "kanji": "共",
+      "grade": 4,
+      "kana": "きょう",
+      "kanaRank": 45,
+      "textbookRank": 169,
+      "examples": [
+        "共通",
+        "共"
+      ]
+    },
+    {
+      "kanji": "願",
+      "grade": 4,
+      "kana": "がん",
+      "kanaRank": 32,
+      "textbookRank": 171,
+      "examples": [
+        "願望",
+        "願う"
+      ]
+    },
+    {
+      "kanji": "失",
+      "grade": 4,
+      "kana": "しつ",
+      "kanaRank": 92,
+      "textbookRank": 173,
+      "examples": [
+        "失礼",
+        "失う"
+      ]
+    },
+    {
+      "kanji": "辺",
+      "grade": 4,
+      "kana": "へん",
+      "kanaRank": 172,
+      "textbookRank": 174,
+      "examples": [
+        "周辺",
+        "辺り"
+      ]
+    },
+    {
+      "kanji": "低",
+      "grade": 4,
+      "kana": "てい",
+      "kanaRank": 138,
+      "textbookRank": 175,
+      "examples": [
+        "低学年",
+        "低い"
+      ]
+    },
+    {
+      "kanji": "敗",
+      "grade": 4,
+      "kana": "はい",
+      "kanaRank": 154,
+      "textbookRank": 176,
+      "examples": [
+        "敗北",
+        "敗れる"
+      ]
+    },
+    {
+      "kanji": "老",
+      "grade": 4,
+      "kana": "ろう",
+      "kanaRank": 200,
+      "textbookRank": 177,
+      "examples": [
+        "老人",
+        "老いる"
+      ]
+    },
+    {
+      "kanji": "束",
+      "grade": 4,
+      "kana": "そく",
+      "kanaRank": 125,
+      "textbookRank": 189,
+      "examples": [
+        "約束",
+        "束"
+      ]
+    },
+    {
+      "kanji": "票",
+      "grade": 4,
+      "kana": "ひょう",
+      "kanaRank": 161,
+      "textbookRank": 179,
+      "examples": [
+        "投票する"
+      ]
+    },
+    {
+      "kanji": "陸",
+      "grade": 4,
+      "kana": "りく",
+      "kanaRank": 190,
+      "textbookRank": 180,
+      "examples": [
+        "大陸"
+      ]
+    },
+    {
+      "kanji": "各",
+      "grade": 4,
+      "kana": "かく",
+      "kanaRank": 24,
+      "textbookRank": 152,
+      "examples": [
+        "各自"
+      ]
+    },
+    {
+      "kanji": "産",
+      "grade": 4,
+      "kana": "さん",
+      "kanaRank": 81,
+      "textbookRank": 191,
+      "examples": [
+        "出産",
+        "産む"
+      ]
+    },
+    {
+      "kanji": "求",
+      "grade": 4,
+      "kana": "きゅう",
+      "kanaRank": 40,
+      "textbookRank": 149,
+      "examples": [
+        "要求",
+        "求める"
+      ]
+    },
+    {
+      "kanji": "付",
+      "grade": 4,
+      "kana": "ふ",
+      "kanaRank": 165,
+      "textbookRank": 84,
+      "examples": [
+        "付録",
+        "付ける"
+      ]
+    },
+    {
+      "kanji": "固",
+      "grade": 4,
+      "kana": "こ",
+      "kanaRank": 63,
+      "textbookRank": 135,
+      "examples": [
+        "固定する",
+        "固い"
+      ]
+    },
+    {
+      "kanji": "塩",
+      "grade": 4,
+      "kana": "えん",
+      "kanaRank": 11,
+      "textbookRank": 121,
+      "examples": [
+        "食塩",
+        "塩"
+      ]
+    },
+    {
+      "kanji": "側",
+      "grade": 4,
+      "kana": "そく",
+      "kanaRank": 126,
+      "textbookRank": 165,
+      "examples": [
+        "側面",
+        "外側"
+      ]
+    },
+    {
+      "kanji": "労",
+      "grade": 4,
+      "kana": "ろう",
+      "kanaRank": 201,
+      "textbookRank": 156,
+      "examples": [
+        "苦労"
+      ]
+    },
+    {
+      "kanji": "標",
+      "grade": 4,
+      "kana": "ひょう",
+      "kanaRank": 162,
+      "textbookRank": 7,
+      "examples": [
+        "目標"
+      ]
+    },
+    {
+      "kanji": "官",
+      "grade": 4,
+      "kana": "かん",
+      "kanaRank": 28,
+      "textbookRank": 77,
+      "examples": [
+        "警察官"
+      ]
+    },
+    {
+      "kanji": "巣",
+      "grade": 4,
+      "kana": "そう",
+      "kanaRank": 124,
+      "textbookRank": 190,
+      "examples": [
+        "巣箱"
+      ]
+    },
+    {
+      "kanji": "候",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 67,
+      "textbookRank": 192,
+      "examples": [
+        "立候補"
+      ]
+    },
+    {
+      "kanji": "察",
+      "grade": 4,
+      "kana": "さつ",
+      "kanaRank": 79,
+      "textbookRank": 193,
+      "examples": [
+        "警察"
+      ]
+    },
+    {
+      "kanji": "兆",
+      "grade": 4,
+      "kana": "ちょう",
+      "kanaRank": 137,
+      "textbookRank": 195,
+      "examples": [
+        "一兆円"
+      ]
+    },
+    {
+      "kanji": "億",
+      "grade": 4,
+      "kana": "おく",
+      "kanaRank": 13,
+      "textbookRank": 196,
+      "examples": [
+        "一億円"
+      ]
+    },
+    {
+      "kanji": "鏡",
+      "grade": 4,
+      "kana": "きょう",
+      "kanaRank": 47,
+      "textbookRank": 197,
+      "examples": [
+        "望遠鏡",
+        "鏡"
+      ]
+    },
+    {
+      "kanji": "害",
+      "grade": 4,
+      "kana": "がい",
+      "kanaRank": 22,
+      "textbookRank": 168,
+      "examples": [
+        "被害"
+      ]
+    },
+    {
+      "kanji": "刷",
+      "grade": 4,
+      "kana": "さつ",
+      "kanaRank": 78,
+      "textbookRank": 123,
+      "examples": [
+        "印刷",
+        "刷る"
+      ]
+    },
+    {
+      "kanji": "治",
+      "grade": 4,
+      "kana": "じ",
+      "kanaRank": 88,
+      "textbookRank": 122,
+      "examples": [
+        "政治",
+        "治療",
+        "治める"
+      ]
+    },
+    {
+      "kanji": "努",
+      "grade": 4,
+      "kana": "ど",
+      "kanaRank": 144,
+      "textbookRank": 188,
+      "examples": [
+        "努力",
+        "努める"
+      ]
+    },
+    {
+      "kanji": "倉",
+      "grade": 4,
+      "kana": "そう",
+      "kanaRank": 123,
+      "textbookRank": 139,
+      "examples": [
+        "倉庫"
+      ]
+    },
+    {
+      "kanji": "札",
+      "grade": 4,
+      "kana": "さつ",
+      "kanaRank": 77,
+      "textbookRank": 140,
+      "examples": [
+        "札束",
+        "札"
+      ]
+    },
+    {
+      "kanji": "功",
+      "grade": 4,
+      "kana": "こう",
+      "kanaRank": 64,
+      "textbookRank": 142,
+      "examples": [
+        "不成功"
+      ]
+    },
+    {
+      "kanji": "器",
+      "grade": 4,
+      "kana": "き",
+      "kanaRank": 37,
+      "textbookRank": 76,
+      "examples": [
+        "食器",
+        "器"
+      ]
+    },
+    {
+      "kanji": "英",
+      "grade": 4,
+      "kana": "えい",
+      "kanaRank": 8,
+      "textbookRank": 118,
+      "examples": [
+        "英語"
+      ]
+    },
+    {
+      "kanji": "牧",
+      "grade": 4,
+      "kana": "ぼく",
+      "kanaRank": 178,
+      "textbookRank": 144,
+      "examples": [
+        "牧場"
+      ]
+    },
+    {
+      "kanji": "冷",
+      "grade": 4,
+      "kana": "れい",
+      "kanaRank": 197,
+      "textbookRank": 158,
+      "examples": [
+        "冷蔵庫",
+        "冷たい"
+      ]
+    },
+    {
+      "kanji": "唱",
+      "grade": 4,
+      "kana": "しょう",
+      "kanaRank": 101,
+      "textbookRank": 120,
+      "examples": [
+        "合唱",
+        "唱える"
+      ]
+    },
+    {
+      "kanji": "百",
+      "grade": 1,
+      "kana": "ひゃく",
+      "kanaRank": 71,
+      "textbookRank": 69,
+      "examples": [
+        "百円玉"
+      ]
+    },
+    {
+      "kanji": "雨",
+      "grade": 1,
+      "kana": "う",
+      "kanaRank": 3,
+      "textbookRank": 31,
+      "examples": [
+        "雨ふり",
+        "雨天"
+      ]
+    },
+    {
+      "kanji": "千",
+      "grade": 1,
+      "kana": "せん",
+      "kanaRank": 49,
+      "textbookRank": 71,
+      "examples": [
+        "千円さつ"
+      ]
+    },
+    {
+      "kanji": "石",
+      "grade": 1,
+      "kana": "せき",
+      "kanaRank": 47,
+      "textbookRank": 78,
+      "examples": [
+        "石",
+        "ほう石"
+      ]
+    },
+    {
+      "kanji": "九",
+      "grade": 1,
+      "kana": "きゅう",
+      "kanaRank": 13,
+      "textbookRank": 12,
+      "examples": [
+        "九こ",
+        "九月",
+        "九つ"
+      ]
+    },
+    {
+      "kanji": "川",
+      "grade": 1,
+      "kana": "せん",
+      "kanaRank": 50,
+      "textbookRank": 37,
+      "examples": [
+        "川あそび"
+      ]
+    },
+    {
+      "kanji": "十",
+      "grade": 1,
+      "kana": "じゅう",
+      "kanaRank": 35,
+      "textbookRank": 13,
+      "examples": [
+        "十月",
+        "十日"
+      ]
+    },
+    {
+      "kanji": "空",
+      "grade": 1,
+      "kana": "くう",
+      "kanaRank": 17,
+      "textbookRank": 15,
+      "examples": [
+        "空",
+        "空気"
+      ]
+    },
+    {
+      "kanji": "八",
+      "grade": 1,
+      "kana": "はち",
+      "kanaRank": 70,
+      "textbookRank": 11,
+      "examples": [
+        "八月",
+        "八つ",
+        "八日"
+      ]
+    },
+    {
+      "kanji": "天",
+      "grade": 1,
+      "kana": "てん",
+      "kanaRank": 62,
+      "textbookRank": 21,
+      "examples": [
+        "天気"
+      ]
+    },
+    {
+      "kanji": "七",
+      "grade": 1,
+      "kana": "しち",
+      "kanaRank": 32,
+      "textbookRank": 10,
+      "examples": [
+        "七月",
+        "七つ",
+        "七日"
+      ]
+    },
+    {
+      "kanji": "山",
+      "grade": 1,
+      "kana": "さん",
+      "kanaRank": 26,
+      "textbookRank": 29,
+      "examples": [
+        "山",
+        "ふじ山"
+      ]
+    },
+    {
+      "kanji": "六",
+      "grade": 1,
+      "kana": "ろく",
+      "kanaRank": 80,
+      "textbookRank": 9,
+      "examples": [
+        "六月",
+        "六つ",
+        "六日"
+      ]
+    },
+    {
+      "kanji": "夕",
+      "grade": 1,
+      "kana": "せき",
+      "kanaRank": 46,
+      "textbookRank": 68,
+      "examples": [
+        "夕がた"
+      ]
+    },
+    {
+      "kanji": "五",
+      "grade": 1,
+      "kana": "ご",
+      "kanaRank": 21,
+      "textbookRank": 8,
+      "examples": [
+        "五円玉",
+        "五つ"
+      ]
+    },
+    {
+      "kanji": "気",
+      "grade": 1,
+      "kana": "き",
+      "kanaRank": 12,
+      "textbookRank": 42,
+      "examples": [
+        "空気"
+      ]
+    },
+    {
+      "kanji": "四",
+      "grade": 1,
+      "kana": "し",
+      "kanaRank": 28,
+      "textbookRank": 7,
+      "examples": [
+        "四月",
+        "四つ",
+        "四かい"
+      ]
+    },
+    {
+      "kanji": "学",
+      "grade": 1,
+      "kana": "がく",
+      "kanaRank": 11,
+      "textbookRank": 27,
+      "examples": [
+        "小学生",
+        "学ぶ"
+      ]
+    },
+    {
+      "kanji": "三",
+      "grade": 1,
+      "kana": "さん",
+      "kanaRank": 25,
+      "textbookRank": 6,
+      "examples": [
+        "三月",
+        "三つ"
+      ]
+    },
+    {
+      "kanji": "校",
+      "grade": 1,
+      "kana": "こう",
+      "kanaRank": 23,
+      "textbookRank": 28,
+      "examples": [
+        "学校"
+      ]
+    },
+    {
+      "kanji": "二",
+      "grade": 1,
+      "kana": "に",
+      "kanaRank": 65,
+      "textbookRank": 5,
+      "examples": [
+        "二月",
+        "二つ"
+      ]
+    },
+    {
+      "kanji": "本",
+      "grade": 1,
+      "kana": "ほん",
+      "kanaRank": 74,
+      "textbookRank": 54,
+      "examples": [
+        "本もの"
+      ]
+    },
+    {
+      "kanji": "一",
+      "grade": 1,
+      "kana": "いち",
+      "kanaRank": 1,
+      "textbookRank": 4,
+      "examples": [
+        "一年生",
+        "一つ"
+      ]
+    },
+    {
+      "kanji": "文",
+      "grade": 1,
+      "kana": "ぶん",
+      "kanaRank": 72,
+      "textbookRank": 23,
+      "examples": [
+        "さく文"
+      ]
+    },
+    {
+      "kanji": "左",
+      "grade": 1,
+      "kana": "さ",
+      "kanaRank": 24,
+      "textbookRank": 79,
+      "examples": [
+        "左",
+        "左右"
+      ]
+    },
+    {
+      "kanji": "人",
+      "grade": 1,
+      "kana": "じん",
+      "kanaRank": 41,
+      "textbookRank": 41,
+      "examples": [
+        "日本人",
+        "人げん",
+        "人"
+      ]
+    },
+    {
+      "kanji": "右",
+      "grade": 1,
+      "kana": "う",
+      "kanaRank": 2,
+      "textbookRank": 76,
+      "examples": [
+        "右",
+        "右せつ",
+        "左右"
+      ]
+    },
+    {
+      "kanji": "王",
+      "grade": 1,
+      "kana": "おう",
+      "kanaRank": 5,
+      "textbookRank": 62,
+      "examples": [
+        "王さま"
+      ]
+    },
+    {
+      "kanji": "正",
+      "grade": 1,
+      "kana": "せい",
+      "kanaRank": 43,
+      "textbookRank": 25,
+      "examples": [
+        "正しい",
+        "正ほうけい"
+      ]
+    },
+    {
+      "kanji": "女",
+      "grade": 1,
+      "kana": "じょ",
+      "kanaRank": 37,
+      "textbookRank": 19,
+      "examples": [
+        "女",
+        "男女"
+      ]
+    },
+    {
+      "kanji": "中",
+      "grade": 1,
+      "kana": "ちゅう",
+      "kanaRank": 59,
+      "textbookRank": 57,
+      "examples": [
+        "中",
+        "中学校"
+      ]
+    },
+    {
+      "kanji": "男",
+      "grade": 1,
+      "kana": "だん",
+      "kanaRank": 57,
+      "textbookRank": 18,
+      "examples": [
+        "男",
+        "男女"
+      ]
+    },
+    {
+      "kanji": "小",
+      "grade": 1,
+      "kana": "しょう",
+      "kanaRank": 38,
+      "textbookRank": 3,
+      "examples": [
+        "小学校",
+        "小さい"
+      ]
+    },
+    {
+      "kanji": "子",
+      "grade": 1,
+      "kana": "し",
+      "kanaRank": 27,
+      "textbookRank": 14,
+      "examples": [
+        "男子",
+        "子ども"
+      ]
+    },
+    {
+      "kanji": "大",
+      "grade": 1,
+      "kana": "だい",
+      "kanaRank": 56,
+      "textbookRank": 2,
+      "examples": [
+        "大学",
+        "大きい",
+        "大せつ"
+      ]
+    },
+    {
+      "kanji": "口",
+      "grade": 1,
+      "kana": "こう",
+      "kanaRank": 22,
+      "textbookRank": 63,
+      "examples": [
+        "口ぶえ"
+      ]
+    },
+    {
+      "kanji": "下",
+      "grade": 1,
+      "kana": "か",
+      "kanaRank": 7,
+      "textbookRank": 33,
+      "examples": [
+        "下",
+        "ち下てつ",
+        "上下",
+        "下げる"
+      ]
+    },
+    {
+      "kanji": "目",
+      "grade": 1,
+      "kana": "もく",
+      "kanaRank": 76,
+      "textbookRank": 44,
+      "examples": [
+        "目",
+        "目てき"
+      ]
+    },
+    {
+      "kanji": "上",
+      "grade": 1,
+      "kana": "じょう",
+      "kanaRank": 39,
+      "textbookRank": 32,
+      "examples": [
+        "上",
+        "おく上",
+        "上げる"
+      ]
+    },
+    {
+      "kanji": "耳",
+      "grade": 1,
+      "kana": "じ",
+      "kanaRank": 31,
+      "textbookRank": 61,
+      "examples": [
+        "耳たぶ"
+      ]
+    },
+    {
+      "kanji": "円",
+      "grade": 1,
+      "kana": "えん",
+      "kanaRank": 4,
+      "textbookRank": 70,
+      "examples": [
+        "百円"
+      ]
+    },
+    {
+      "kanji": "足",
+      "grade": 1,
+      "kana": "そく",
+      "kanaRank": 54,
+      "textbookRank": 77,
+      "examples": [
+        "足",
+        "えん足"
+      ]
+    },
+    {
+      "kanji": "白",
+      "grade": 1,
+      "kana": "はく",
+      "kanaRank": 69,
+      "textbookRank": 47,
+      "examples": [
+        "白",
+        "白い"
+      ]
+    },
+    {
+      "kanji": "手",
+      "grade": 1,
+      "kana": "しゅ",
+      "kanaRank": 34,
+      "textbookRank": 20,
+      "examples": [
+        "手がみ",
+        "はく手"
+      ]
+    },
+    {
+      "kanji": "青",
+      "grade": 1,
+      "kana": "せい",
+      "kanaRank": 45,
+      "textbookRank": 22,
+      "examples": [
+        "青空",
+        "青しゅん"
+      ]
+    },
+    {
+      "kanji": "力",
+      "grade": 1,
+      "kana": "りょく",
+      "kanaRank": 78,
+      "textbookRank": 80,
+      "examples": [
+        "力",
+        "ど力"
+      ]
+    },
+    {
+      "kanji": "赤",
+      "grade": 1,
+      "kana": "せき",
+      "kanaRank": 48,
+      "textbookRank": 60,
+      "examples": [
+        "赤い",
+        "赤はん"
+      ]
+    },
+    {
+      "kanji": "名",
+      "grade": 1,
+      "kana": "めい",
+      "kanaRank": 75,
+      "textbookRank": 67,
+      "examples": [
+        "名人",
+        "名まえ"
+      ]
+    },
+    {
+      "kanji": "早",
+      "grade": 1,
+      "kana": "そう",
+      "kanaRank": 52,
+      "textbookRank": 73,
+      "examples": [
+        "早い",
+        "早ちょう"
+      ]
+    },
+    {
+      "kanji": "先",
+      "grade": 1,
+      "kana": "せん",
+      "kanaRank": 51,
+      "textbookRank": 16,
+      "examples": [
+        "先生",
+        "先"
+      ]
+    },
+    {
+      "kanji": "日",
+      "grade": 1,
+      "kana": "にち",
+      "kanaRank": 66,
+      "textbookRank": 34,
+      "examples": [
+        "まい日",
+        "日のまる"
+      ]
+    },
+    {
+      "kanji": "字",
+      "grade": 1,
+      "kana": "じ",
+      "kanaRank": 30,
+      "textbookRank": 24,
+      "examples": [
+        "文字"
+      ]
+    },
+    {
+      "kanji": "土",
+      "grade": 1,
+      "kana": "ど",
+      "kanaRank": 64,
+      "textbookRank": 48,
+      "examples": [
+        "土",
+        "土よう日"
+      ]
+    },
+    {
+      "kanji": "村",
+      "grade": 1,
+      "kana": "そん",
+      "kanaRank": 55,
+      "textbookRank": 46,
+      "examples": [
+        "し町村",
+        "村"
+      ]
+    },
+    {
+      "kanji": "金",
+      "grade": 1,
+      "kana": "きん",
+      "kanaRank": 16,
+      "textbookRank": 53,
+      "examples": [
+        "お金",
+        "金よう日"
+      ]
+    },
+    {
+      "kanji": "町",
+      "grade": 1,
+      "kana": "ちょう",
+      "kanaRank": 61,
+      "textbookRank": 58,
+      "examples": [
+        "町ないかい",
+        "町"
+      ]
+    },
+    {
+      "kanji": "木",
+      "grade": 1,
+      "kana": "もく",
+      "kanaRank": 73,
+      "textbookRank": 1,
+      "examples": [
+        "木",
+        "木よう日"
+      ]
+    },
+    {
+      "kanji": "玉",
+      "grade": 1,
+      "kana": "ぎょく",
+      "kanaRank": 15,
+      "textbookRank": 45,
+      "examples": [
+        "水玉"
+      ]
+    },
+    {
+      "kanji": "水",
+      "grade": 1,
+      "kana": "すい",
+      "kanaRank": 42,
+      "textbookRank": 30,
+      "examples": [
+        "水",
+        "水よう日"
+      ]
+    },
+    {
+      "kanji": "糸",
+      "grade": 1,
+      "kana": "し",
+      "kanaRank": 29,
+      "textbookRank": 43,
+      "examples": [
+        "け糸"
+      ]
+    },
+    {
+      "kanji": "火",
+      "grade": 1,
+      "kana": "か",
+      "kanaRank": 8,
+      "textbookRank": 35,
+      "examples": [
+        "火",
+        "火よう日"
+      ]
+    },
+    {
+      "kanji": "出",
+      "grade": 1,
+      "kana": "しゅつ",
+      "kanaRank": 36,
+      "textbookRank": 56,
+      "examples": [
+        "出る",
+        "出す",
+        "出じょう"
+      ]
+    },
+    {
+      "kanji": "月",
+      "grade": 1,
+      "kana": "げつ",
+      "kanaRank": 18,
+      "textbookRank": 39,
+      "examples": [
+        "月",
+        "月よう日"
+      ]
+    },
+    {
+      "kanji": "入",
+      "grade": 1,
+      "kana": "にゅう",
+      "kanaRank": 67,
+      "textbookRank": 59,
+      "examples": [
+        "入学",
+        "入れる",
+        "入る"
+      ]
+    },
+    {
+      "kanji": "車",
+      "grade": 1,
+      "kana": "しゃ",
+      "kanaRank": 33,
+      "textbookRank": 40,
+      "examples": [
+        "車",
+        "でん車"
+      ]
+    },
+    {
+      "kanji": "立",
+      "grade": 1,
+      "kana": "りつ",
+      "kanaRank": 77,
+      "textbookRank": 65,
+      "examples": [
+        "き立",
+        "立つ"
+      ]
+    },
+    {
+      "kanji": "貝",
+      "grade": 1,
+      "kana": "かい",
+      "kanaRank": 10,
+      "textbookRank": 74,
+      "examples": [
+        "貝がら"
+      ]
+    },
+    {
+      "kanji": "休",
+      "grade": 1,
+      "kana": "きゅう",
+      "kanaRank": 14,
+      "textbookRank": 51,
+      "examples": [
+        "休日",
+        "休む"
+      ]
+    },
+    {
+      "kanji": "虫",
+      "grade": 1,
+      "kana": "ちゅう",
+      "kanaRank": 60,
+      "textbookRank": 52,
+      "examples": [
+        "虫",
+        "こん虫"
+      ]
+    },
+    {
+      "kanji": "見",
+      "grade": 1,
+      "kana": "けん",
+      "kanaRank": 20,
+      "textbookRank": 26,
+      "examples": [
+        "見学",
+        "見る"
+      ]
+    },
+    {
+      "kanji": "犬",
+      "grade": 1,
+      "kana": "けん",
+      "kanaRank": 19,
+      "textbookRank": 72,
+      "examples": [
+        "子犬",
+        "あい犬"
+      ]
+    },
+    {
+      "kanji": "音",
+      "grade": 1,
+      "kana": "おん",
+      "kanaRank": 6,
+      "textbookRank": 49,
+      "examples": [
+        "音がく",
+        "音"
+      ]
+    },
+    {
+      "kanji": "生",
+      "grade": 1,
+      "kana": "せい",
+      "kanaRank": 44,
+      "textbookRank": 17,
+      "examples": [
+        "生かつ",
+        "生きる",
+        "生まれる"
+      ]
+    },
+    {
+      "kanji": "花",
+      "grade": 1,
+      "kana": "か",
+      "kanaRank": 9,
+      "textbookRank": 50,
+      "examples": [
+        "花たば",
+        "花ふん"
+      ]
+    },
+    {
+      "kanji": "年",
+      "grade": 1,
+      "kana": "ねん",
+      "kanaRank": 68,
+      "textbookRank": 64,
+      "examples": [
+        "年",
+        "らい年"
+      ]
+    },
+    {
+      "kanji": "草",
+      "grade": 1,
+      "kana": "そう",
+      "kanaRank": 53,
+      "textbookRank": 66,
+      "examples": [
+        "草",
+        "ざっ草"
+      ]
+    },
+    {
+      "kanji": "竹",
+      "grade": 1,
+      "kana": "ちく",
+      "kanaRank": 58,
+      "textbookRank": 38,
+      "examples": [
+        "竹うま",
+        "竹わ"
+      ]
+    },
+    {
+      "kanji": "森",
+      "grade": 1,
+      "kana": "しん",
+      "kanaRank": 40,
+      "textbookRank": 55,
+      "examples": [
+        "森",
+        "森林"
+      ]
+    },
+    {
+      "kanji": "田",
+      "grade": 1,
+      "kana": "でん",
+      "kanaRank": 63,
+      "textbookRank": 36,
+      "examples": [
+        "田んぼ",
+        "水田"
+      ]
+    },
+    {
+      "kanji": "林",
+      "grade": 1,
+      "kana": "りん",
+      "kanaRank": 79,
+      "textbookRank": 75,
+      "examples": [
+        "林",
+        "森林"
+      ]
+    },
+    {
+      "kanji": "夜",
+      "grade": 2,
+      "kana": "や",
+      "kanaRank": 152,
+      "textbookRank": 97,
+      "examples": [
+        "今夜",
+        "夜中",
+        "夜"
+      ]
+    },
+    {
+      "kanji": "心",
+      "grade": 2,
+      "kana": "しん",
+      "kanaRank": 84,
+      "textbookRank": 138,
+      "examples": [
+        "あん心",
+        "心"
+      ]
+    },
+    {
+      "kanji": "南",
+      "grade": 2,
+      "kana": "なん",
+      "kanaRank": 128,
+      "textbookRank": 6,
+      "examples": [
+        "南きょく",
+        "南"
+      ]
+    },
+    {
+      "kanji": "北",
+      "grade": 2,
+      "kana": "ほく",
+      "kanaRank": 144,
+      "textbookRank": 155,
+      "examples": [
+        "東北",
+        "北"
+      ]
+    },
+    {
+      "kanji": "春",
+      "grade": 2,
+      "kana": "しゅん",
+      "kanaRank": 78,
+      "textbookRank": 12,
+      "examples": [
+        "春分の日",
+        "春"
+      ]
+    },
+    {
+      "kanji": "夏",
+      "grade": 2,
+      "kana": "か",
+      "kanaRank": 8,
+      "textbookRank": 66,
+      "examples": [
+        "しょ夏",
+        "夏"
+      ]
+    },
+    {
+      "kanji": "地",
+      "grade": 2,
+      "kana": "ち",
+      "kanaRank": 104,
+      "textbookRank": 143,
+      "examples": [
+        "土地",
+        "地めん"
+      ]
+    },
+    {
+      "kanji": "池",
+      "grade": 2,
+      "kana": "ち",
+      "kanaRank": 105,
+      "textbookRank": 56,
+      "examples": [
+        "電池",
+        "池"
+      ]
+    },
+    {
+      "kanji": "谷",
+      "grade": 2,
+      "kana": "こく",
+      "kanaRank": 55,
+      "textbookRank": 134,
+      "examples": [
+        "谷間"
+      ]
+    },
+    {
+      "kanji": "風",
+      "grade": 2,
+      "kana": "ふう",
+      "kanaRank": 137,
+      "textbookRank": 25,
+      "examples": [
+        "風船",
+        "風"
+      ]
+    },
+    {
+      "kanji": "晴",
+      "grade": 2,
+      "kana": "せい",
+      "kanaRank": 92,
+      "textbookRank": 26,
+      "examples": [
+        "晴天",
+        "晴れる"
+      ]
+    },
+    {
+      "kanji": "星",
+      "grade": 2,
+      "kana": "せい",
+      "kanaRank": 91,
+      "textbookRank": 117,
+      "examples": [
+        "星ざ",
+        "星"
+      ]
+    },
+    {
+      "kanji": "雲",
+      "grade": 2,
+      "kana": "うん",
+      "kanaRank": 3,
+      "textbookRank": 65,
+      "examples": [
+        "雲海",
+        "雲"
+      ]
+    },
+    {
+      "kanji": "雪",
+      "grade": 2,
+      "kana": "せつ",
+      "kanaRank": 94,
+      "textbookRank": 2,
+      "examples": [
+        "雪だるま"
+      ]
+    },
+    {
+      "kanji": "朝",
+      "grade": 2,
+      "kana": "ちょう",
+      "kanaRank": 111,
+      "textbookRank": 81,
+      "examples": [
+        "朝食",
+        "朝"
+      ]
+    },
+    {
+      "kanji": "昼",
+      "grade": 2,
+      "kana": "ちゅう",
+      "kanaRank": 108,
+      "textbookRank": 86,
+      "examples": [
+        "昼食",
+        "昼"
+      ]
+    },
+    {
+      "kanji": "野",
+      "grade": 2,
+      "kana": "や",
+      "kanaRank": 153,
+      "textbookRank": 125,
+      "examples": [
+        "野さい",
+        "野原"
+      ]
+    },
+    {
+      "kanji": "原",
+      "grade": 2,
+      "kana": "げん",
+      "kanaRank": 39,
+      "textbookRank": 126,
+      "examples": [
+        "草原",
+        "原"
+      ]
+    },
+    {
+      "kanji": "岩",
+      "grade": 2,
+      "kana": "がん",
+      "kanaRank": 22,
+      "textbookRank": 51,
+      "examples": [
+        "岩石",
+        "岩"
+      ]
+    },
+    {
+      "kanji": "海",
+      "grade": 2,
+      "kana": "かい",
+      "kanaRank": 14,
+      "textbookRank": 46,
+      "examples": [
+        "海外",
+        "海"
+      ]
+    },
+    {
+      "kanji": "内",
+      "grade": 2,
+      "kana": "ない",
+      "kanaRank": 127,
+      "textbookRank": 40,
+      "examples": [
+        "あん内",
+        "内"
+      ]
+    },
+    {
+      "kanji": "外",
+      "grade": 2,
+      "kana": "がい",
+      "kanaRank": 16,
+      "textbookRank": 89,
+      "examples": [
+        "外国",
+        "外"
+      ]
+    },
+    {
+      "kanji": "回",
+      "grade": 2,
+      "kana": "かい",
+      "kanaRank": 12,
+      "textbookRank": 76,
+      "examples": [
+        "回数",
+        "回る"
+      ]
+    },
+    {
+      "kanji": "里",
+      "grade": 2,
+      "kana": "り",
+      "kanaRank": 158,
+      "textbookRank": 109,
+      "examples": [
+        "里いも"
+      ]
+    },
+    {
+      "kanji": "秋",
+      "grade": 2,
+      "kana": "しゅう",
+      "kanaRank": 76,
+      "textbookRank": 130,
+      "examples": [
+        "秋分の日",
+        "秋"
+      ]
+    },
+    {
+      "kanji": "冬",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 119,
+      "textbookRank": 139,
+      "examples": [
+        "だん冬",
+        "冬"
+      ]
+    },
+    {
+      "kanji": "色",
+      "grade": 2,
+      "kana": "しょく",
+      "kanaRank": 82,
+      "textbookRank": 20,
+      "examples": [
+        "ちゃく色",
+        "色"
+      ]
+    },
+    {
+      "kanji": "黄",
+      "grade": 2,
+      "kana": "おう",
+      "kanaRank": 53,
+      "textbookRank": 19,
+      "examples": [
+        "黄色"
+      ]
+    },
+    {
+      "kanji": "東",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 121,
+      "textbookRank": 118,
+      "examples": [
+        "東京",
+        "東"
+      ]
+    },
+    {
+      "kanji": "西",
+      "grade": 2,
+      "kana": "せい",
+      "kanaRank": 89,
+      "textbookRank": 122,
+      "examples": [
+        "西がわ"
+      ]
+    },
+    {
+      "kanji": "黒",
+      "grade": 2,
+      "kana": "こく",
+      "kanaRank": 57,
+      "textbookRank": 21,
+      "examples": [
+        "黒ばん",
+        "黒い"
+      ]
+    },
+    {
+      "kanji": "茶",
+      "grade": 2,
+      "kana": "ちゃ",
+      "kanaRank": 107,
+      "textbookRank": 142,
+      "examples": [
+        "お茶"
+      ]
+    },
+    {
+      "kanji": "点",
+      "grade": 2,
+      "kana": "てん",
+      "kanaRank": 116,
+      "textbookRank": 61,
+      "examples": [
+        "点数"
+      ]
+    },
+    {
+      "kanji": "線",
+      "grade": 2,
+      "kana": "せん",
+      "kanaRank": 96,
+      "textbookRank": 44,
+      "examples": [
+        "線ろ"
+      ]
+    },
+    {
+      "kanji": "丸",
+      "grade": 2,
+      "kana": "がん",
+      "kanaRank": 21,
+      "textbookRank": 60,
+      "examples": [
+        "だん丸",
+        "丸い"
+      ]
+    },
+    {
+      "kanji": "形",
+      "grade": 2,
+      "kana": "けい",
+      "kanaRank": 35,
+      "textbookRank": 30,
+      "examples": [
+        "三角形",
+        "形"
+      ]
+    },
+    {
+      "kanji": "紙",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 68,
+      "textbookRank": 78,
+      "examples": [
+        "画用紙",
+        "紙"
+      ]
+    },
+    {
+      "kanji": "画",
+      "grade": 2,
+      "kana": "が",
+      "kanaRank": 11,
+      "textbookRank": 112,
+      "examples": [
+        "えい画かん",
+        "計画"
+      ]
+    },
+    {
+      "kanji": "図",
+      "grade": 2,
+      "kana": "ず",
+      "kanaRank": 87,
+      "textbookRank": 7,
+      "examples": [
+        "地図",
+        "図書かん"
+      ]
+    },
+    {
+      "kanji": "絵",
+      "grade": 2,
+      "kana": "かい",
+      "kanaRank": 15,
+      "textbookRank": 10,
+      "examples": [
+        "絵本"
+      ]
+    },
+    {
+      "kanji": "自",
+      "grade": 2,
+      "kana": "じ",
+      "kanaRank": 70,
+      "textbookRank": 104,
+      "examples": [
+        "自分",
+        "自ぜん"
+      ]
+    },
+    {
+      "kanji": "分",
+      "grade": 2,
+      "kana": "ぶん",
+      "kanaRank": 138,
+      "textbookRank": 75,
+      "examples": [
+        "半分",
+        "15分",
+        "分ける"
+      ]
+    },
+    {
+      "kanji": "時",
+      "grade": 2,
+      "kana": "じ",
+      "kanaRank": 71,
+      "textbookRank": 105,
+      "examples": [
+        "時間",
+        "時"
+      ]
+    },
+    {
+      "kanji": "間",
+      "grade": 2,
+      "kana": "かん",
+      "kanaRank": 20,
+      "textbookRank": 85,
+      "examples": [
+        "時間",
+        "間"
+      ]
+    },
+    {
+      "kanji": "今",
+      "grade": 2,
+      "kana": "こん",
+      "kanaRank": 58,
+      "textbookRank": 35,
+      "examples": [
+        "今週",
+        "今"
+      ]
+    },
+    {
+      "kanji": "午",
+      "grade": 2,
+      "kana": "ご",
+      "kanaRank": 42,
+      "textbookRank": 96,
+      "examples": [
+        "午前中"
+      ]
+    },
+    {
+      "kanji": "会",
+      "grade": 2,
+      "kana": "かい",
+      "kanaRank": 13,
+      "textbookRank": 36,
+      "examples": [
+        "会社",
+        "会う"
+      ]
+    },
+    {
+      "kanji": "話",
+      "grade": 2,
+      "kana": "わ",
+      "kanaRank": 160,
+      "textbookRank": 17,
+      "examples": [
+        "電話",
+        "話",
+        "話す"
+      ]
+    },
+    {
+      "kanji": "聞",
+      "grade": 2,
+      "kana": "ぶん",
+      "kanaRank": 139,
+      "textbookRank": 18,
+      "examples": [
+        "新聞",
+        "聞く"
+      ]
+    },
+    {
+      "kanji": "読",
+      "grade": 2,
+      "kana": "どく",
+      "kanaRank": 126,
+      "textbookRank": 1,
+      "examples": [
+        "読書",
+        "読む"
+      ]
+    },
+    {
+      "kanji": "書",
+      "grade": 2,
+      "kana": "しょ",
+      "kanaRank": 79,
+      "textbookRank": 8,
+      "examples": [
+        "読書",
+        "書く"
+      ]
+    },
+    {
+      "kanji": "記",
+      "grade": 2,
+      "kana": "き",
+      "kanaRank": 25,
+      "textbookRank": 14,
+      "examples": [
+        "日記"
+      ]
+    },
+    {
+      "kanji": "曜",
+      "grade": 2,
+      "kana": "よう",
+      "kanaRank": 156,
+      "textbookRank": 15,
+      "examples": [
+        "月曜日"
+      ]
+    },
+    {
+      "kanji": "週",
+      "grade": 2,
+      "kana": "しゅう",
+      "kanaRank": 77,
+      "textbookRank": 110,
+      "examples": [
+        "一週間"
+      ]
+    },
+    {
+      "kanji": "行",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 51,
+      "textbookRank": 5,
+      "examples": [
+        "りょ行",
+        "行れつ",
+        "行く"
+      ]
+    },
+    {
+      "kanji": "活",
+      "grade": 2,
+      "kana": "かつ",
+      "kanaRank": 19,
+      "textbookRank": 102,
+      "examples": [
+        "生活"
+      ]
+    },
+    {
+      "kanji": "言",
+      "grade": 2,
+      "kana": "げん",
+      "kanaRank": 38,
+      "textbookRank": 4,
+      "examples": [
+        "はつ言",
+        "言う"
+      ]
+    },
+    {
+      "kanji": "思",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 67,
+      "textbookRank": 13,
+      "examples": [
+        "ふ思ぎ",
+        "思う"
+      ]
+    },
+    {
+      "kanji": "作",
+      "grade": 2,
+      "kana": "さく",
+      "kanaRank": 61,
+      "textbookRank": 131,
+      "examples": [
+        "作ひん",
+        "作る"
+      ]
+    },
+    {
+      "kanji": "教",
+      "grade": 2,
+      "kana": "きょう",
+      "kanaRank": 32,
+      "textbookRank": 53,
+      "examples": [
+        "教室",
+        "教える"
+      ]
+    },
+    {
+      "kanji": "食",
+      "grade": 2,
+      "kana": "しょく",
+      "kanaRank": 83,
+      "textbookRank": 52,
+      "examples": [
+        "朝食",
+        "食べる"
+      ]
+    },
+    {
+      "kanji": "合",
+      "grade": 2,
+      "kana": "ごう",
+      "kanaRank": 54,
+      "textbookRank": 108,
+      "examples": [
+        "合計",
+        "合う"
+      ]
+    },
+    {
+      "kanji": "知",
+      "grade": 2,
+      "kana": "ち",
+      "kanaRank": 106,
+      "textbookRank": 11,
+      "examples": [
+        "知しき",
+        "知る"
+      ]
+    },
+    {
+      "kanji": "来",
+      "grade": 2,
+      "kana": "らい",
+      "kanaRank": 157,
+      "textbookRank": 72,
+      "examples": [
+        "来年",
+        "来る"
+      ]
+    },
+    {
+      "kanji": "切",
+      "grade": 2,
+      "kana": "せつ",
+      "kanaRank": 93,
+      "textbookRank": 39,
+      "examples": [
+        "大切",
+        "切る"
+      ]
+    },
+    {
+      "kanji": "引",
+      "grade": 2,
+      "kana": "いん",
+      "kanaRank": 1,
+      "textbookRank": 63,
+      "examples": [
+        "引力",
+        "引く"
+      ]
+    },
+    {
+      "kanji": "用",
+      "grade": 2,
+      "kana": "よう",
+      "kanaRank": 155,
+      "textbookRank": 113,
+      "examples": [
+        "用いする"
+      ]
+    },
+    {
+      "kanji": "当",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 120,
+      "textbookRank": 84,
+      "examples": [
+        "当番",
+        "当たる"
+      ]
+    },
+    {
+      "kanji": "歩",
+      "grade": 2,
+      "kana": "ほ",
+      "kanaRank": 141,
+      "textbookRank": 147,
+      "examples": [
+        "歩道きょう",
+        "歩く"
+      ]
+    },
+    {
+      "kanji": "走",
+      "grade": 2,
+      "kana": "そう",
+      "kanaRank": 99,
+      "textbookRank": 157,
+      "examples": [
+        "だっ走",
+        "走る"
+      ]
+    },
+    {
+      "kanji": "通",
+      "grade": 2,
+      "kana": "つう",
+      "kanaRank": 113,
+      "textbookRank": 69,
+      "examples": [
+        "交通",
+        "通る",
+        "通う"
+      ]
+    },
+    {
+      "kanji": "帰",
+      "grade": 2,
+      "kana": "き",
+      "kanaRank": 26,
+      "textbookRank": 106,
+      "examples": [
+        "帰国",
+        "帰る"
+      ]
+    },
+    {
+      "kanji": "答",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 122,
+      "textbookRank": 146,
+      "examples": [
+        "答あん",
+        "答える"
+      ]
+    },
+    {
+      "kanji": "考",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 50,
+      "textbookRank": 29,
+      "examples": [
+        "さん考書",
+        "考える"
+      ]
+    },
+    {
+      "kanji": "交",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 48,
+      "textbookRank": 115,
+      "examples": [
+        "交通"
+      ]
+    },
+    {
+      "kanji": "止",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 63,
+      "textbookRank": 123,
+      "examples": [
+        "きん止する",
+        "止める"
+      ]
+    },
+    {
+      "kanji": "売",
+      "grade": 2,
+      "kana": "ばい",
+      "kanaRank": 131,
+      "textbookRank": 158,
+      "examples": [
+        "しょう売",
+        "売る"
+      ]
+    },
+    {
+      "kanji": "買",
+      "grade": 2,
+      "kana": "ばい",
+      "kanaRank": 132,
+      "textbookRank": 62,
+      "examples": [
+        "買いもの"
+      ]
+    },
+    {
+      "kanji": "鳴",
+      "grade": 2,
+      "kana": "めい",
+      "kanaRank": 149,
+      "textbookRank": 137,
+      "examples": [
+        "鳴く"
+      ]
+    },
+    {
+      "kanji": "友",
+      "grade": 2,
+      "kana": "ゆう",
+      "kanaRank": 154,
+      "textbookRank": 80,
+      "examples": [
+        "親友",
+        "友"
+      ]
+    },
+    {
+      "kanji": "姉",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 66,
+      "textbookRank": 42,
+      "examples": [
+        "姉"
+      ]
+    },
+    {
+      "kanji": "妹",
+      "grade": 2,
+      "kana": "まい",
+      "kanaRank": 146,
+      "textbookRank": 43,
+      "examples": [
+        "妹"
+      ]
+    },
+    {
+      "kanji": "親",
+      "grade": 2,
+      "kana": "しん",
+      "kanaRank": 86,
+      "textbookRank": 91,
+      "examples": [
+        "りょう親",
+        "親",
+        "親しい"
+      ]
+    },
+    {
+      "kanji": "元",
+      "grade": 2,
+      "kana": "げん",
+      "kanaRank": 37,
+      "textbookRank": 50,
+      "examples": [
+        "元気",
+        "元"
+      ]
+    },
+    {
+      "kanji": "体",
+      "grade": 2,
+      "kana": "たい",
+      "kanaRank": 102,
+      "textbookRank": 31,
+      "examples": [
+        "体じゅう",
+        "体"
+      ]
+    },
+    {
+      "kanji": "首",
+      "grade": 2,
+      "kana": "しゅ",
+      "kanaRank": 75,
+      "textbookRank": 136,
+      "examples": [
+        "首と",
+        "首"
+      ]
+    },
+    {
+      "kanji": "頭",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 123,
+      "textbookRank": 71,
+      "examples": [
+        "先頭",
+        "頭つう",
+        "頭"
+      ]
+    },
+    {
+      "kanji": "顔",
+      "grade": 2,
+      "kana": "がん",
+      "kanaRank": 23,
+      "textbookRank": 82,
+      "examples": [
+        "顔めん",
+        "顔"
+      ]
+    },
+    {
+      "kanji": "声",
+      "grade": 2,
+      "kana": "せい",
+      "kanaRank": 90,
+      "textbookRank": 3,
+      "examples": [
+        "音声",
+        "声"
+      ]
+    },
+    {
+      "kanji": "歌",
+      "grade": 2,
+      "kana": "か",
+      "kanaRank": 10,
+      "textbookRank": 74,
+      "examples": [
+        "歌手",
+        "歌う"
+      ]
+    },
+    {
+      "kanji": "肉",
+      "grade": 2,
+      "kana": "にく",
+      "kanaRank": 129,
+      "textbookRank": 16,
+      "examples": [
+        "牛肉"
+      ]
+    },
+    {
+      "kanji": "光",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 49,
+      "textbookRank": 54,
+      "examples": [
+        "日光",
+        "光",
+        "光る"
+      ]
+    },
+    {
+      "kanji": "遠",
+      "grade": 2,
+      "kana": "えん",
+      "kanaRank": 5,
+      "textbookRank": 79,
+      "examples": [
+        "遠足",
+        "遠い"
+      ]
+    },
+    {
+      "kanji": "近",
+      "grade": 2,
+      "kana": "きん",
+      "kanaRank": 33,
+      "textbookRank": 33,
+      "examples": [
+        "近じょ",
+        "近い"
+      ]
+    },
+    {
+      "kanji": "強",
+      "grade": 2,
+      "kana": "きょう",
+      "kanaRank": 31,
+      "textbookRank": 160,
+      "examples": [
+        "べん強",
+        "強い"
+      ]
+    },
+    {
+      "kanji": "弱",
+      "grade": 2,
+      "kana": "じゃく",
+      "kanaRank": 74,
+      "textbookRank": 159,
+      "examples": [
+        "弱点",
+        "弱い"
+      ]
+    },
+    {
+      "kanji": "兄",
+      "grade": 2,
+      "kana": "きょう",
+      "kanaRank": 34,
+      "textbookRank": 94,
+      "examples": [
+        "兄弟",
+        "兄"
+      ]
+    },
+    {
+      "kanji": "弟",
+      "grade": 2,
+      "kana": "だい",
+      "kanaRank": 114,
+      "textbookRank": 95,
+      "examples": [
+        "兄弟",
+        "弟"
+      ]
+    },
+    {
+      "kanji": "細",
+      "grade": 2,
+      "kana": "さい",
+      "kanaRank": 60,
+      "textbookRank": 135,
+      "examples": [
+        "細ぼう",
+        "細い",
+        "細かい"
+      ]
+    },
+    {
+      "kanji": "太",
+      "grade": 2,
+      "kana": "たい",
+      "kanaRank": 101,
+      "textbookRank": 22,
+      "examples": [
+        "太よう",
+        "太い"
+      ]
+    },
+    {
+      "kanji": "少",
+      "grade": 2,
+      "kana": "しょう",
+      "kanaRank": 80,
+      "textbookRank": 133,
+      "examples": [
+        "少年",
+        "少ない",
+        "少し"
+      ]
+    },
+    {
+      "kanji": "多",
+      "grade": 2,
+      "kana": "た",
+      "kanaRank": 100,
+      "textbookRank": 27,
+      "examples": [
+        "多数けつ",
+        "多い"
+      ]
+    },
+    {
+      "kanji": "前",
+      "grade": 2,
+      "kana": "ぜん",
+      "kanaRank": 97,
+      "textbookRank": 49,
+      "examples": [
+        "前後",
+        "前"
+      ]
+    },
+    {
+      "kanji": "後",
+      "grade": 2,
+      "kana": "ご",
+      "kanaRank": 43,
+      "textbookRank": 58,
+      "examples": [
+        "前後",
+        "後",
+        "後ろ"
+      ]
+    },
+    {
+      "kanji": "新",
+      "grade": 2,
+      "kana": "しん",
+      "kanaRank": 85,
+      "textbookRank": 28,
+      "examples": [
+        "新聞",
+        "新しい"
+      ]
+    },
+    {
+      "kanji": "古",
+      "grade": 2,
+      "kana": "こ",
+      "kanaRank": 41,
+      "textbookRank": 120,
+      "examples": [
+        "中古車",
+        "古い"
+      ]
+    },
+    {
+      "kanji": "半",
+      "grade": 2,
+      "kana": "はん",
+      "kanaRank": 134,
+      "textbookRank": 87,
+      "examples": [
+        "半分"
+      ]
+    },
+    {
+      "kanji": "長",
+      "grade": 2,
+      "kana": "ちょう",
+      "kanaRank": 109,
+      "textbookRank": 32,
+      "examples": [
+        "社長",
+        "長い"
+      ]
+    },
+    {
+      "kanji": "高",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 52,
+      "textbookRank": 24,
+      "examples": [
+        "さい高",
+        "高い"
+      ]
+    },
+    {
+      "kanji": "直",
+      "grade": 2,
+      "kana": "ちょく",
+      "kanaRank": 112,
+      "textbookRank": 77,
+      "examples": [
+        "直線",
+        "直す"
+      ]
+    },
+    {
+      "kanji": "明",
+      "grade": 2,
+      "kana": "めい",
+      "kanaRank": 148,
+      "textbookRank": 116,
+      "examples": [
+        "せつ明",
+        "明るい"
+      ]
+    },
+    {
+      "kanji": "楽",
+      "grade": 2,
+      "kana": "がく",
+      "kanaRank": 18,
+      "textbookRank": 90,
+      "examples": [
+        "音楽",
+        "楽しい"
+      ]
+    },
+    {
+      "kanji": "毎",
+      "grade": 2,
+      "kana": "まい",
+      "kanaRank": 145,
+      "textbookRank": 83,
+      "examples": [
+        "毎日"
+      ]
+    },
+    {
+      "kanji": "同",
+      "grade": 2,
+      "kana": "どう",
+      "kanaRank": 124,
+      "textbookRank": 34,
+      "examples": [
+        "同時",
+        "同じ"
+      ]
+    },
+    {
+      "kanji": "家",
+      "grade": 2,
+      "kana": "か",
+      "kanaRank": 9,
+      "textbookRank": 55,
+      "examples": [
+        "家ぞく",
+        "家"
+      ]
+    },
+    {
+      "kanji": "門",
+      "grade": 2,
+      "kana": "もん",
+      "kanaRank": 151,
+      "textbookRank": 149,
+      "examples": [
+        "入門"
+      ]
+    },
+    {
+      "kanji": "父",
+      "grade": 2,
+      "kana": "ふ",
+      "kanaRank": 136,
+      "textbookRank": 92,
+      "examples": [
+        "父母",
+        "父"
+      ]
+    },
+    {
+      "kanji": "母",
+      "grade": 2,
+      "kana": "ぼ",
+      "kanaRank": 142,
+      "textbookRank": 93,
+      "examples": [
+        "父母",
+        "母"
+      ]
+    },
+    {
+      "kanji": "公",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 46,
+      "textbookRank": 67,
+      "examples": [
+        "しゅ人公"
+      ]
+    },
+    {
+      "kanji": "園",
+      "grade": 2,
+      "kana": "えん",
+      "kanaRank": 4,
+      "textbookRank": 68,
+      "examples": [
+        "どうぶつ園"
+      ]
+    },
+    {
+      "kanji": "京",
+      "grade": 2,
+      "kana": "きょう",
+      "kanaRank": 30,
+      "textbookRank": 119,
+      "examples": [
+        "京都"
+      ]
+    },
+    {
+      "kanji": "国",
+      "grade": 2,
+      "kana": "こく",
+      "kanaRank": 56,
+      "textbookRank": 99,
+      "examples": [
+        "国語",
+        "国"
+      ]
+    },
+    {
+      "kanji": "市",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 64,
+      "textbookRank": 144,
+      "examples": [
+        "市やくしょ",
+        "市場"
+      ]
+    },
+    {
+      "kanji": "船",
+      "grade": 2,
+      "kana": "せん",
+      "kanaRank": 95,
+      "textbookRank": 128,
+      "examples": [
+        "風船",
+        "船"
+      ]
+    },
+    {
+      "kanji": "広",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 47,
+      "textbookRank": 48,
+      "examples": [
+        "広こく",
+        "広い"
+      ]
+    },
+    {
+      "kanji": "場",
+      "grade": 2,
+      "kana": "じょう",
+      "kanaRank": 81,
+      "textbookRank": 145,
+      "examples": [
+        "出場",
+        "場しょ"
+      ]
+    },
+    {
+      "kanji": "店",
+      "grade": 2,
+      "kana": "てん",
+      "kanaRank": 115,
+      "textbookRank": 41,
+      "examples": [
+        "売店",
+        "店"
+      ]
+    },
+    {
+      "kanji": "道",
+      "grade": 2,
+      "kana": "どう",
+      "kanaRank": 125,
+      "textbookRank": 124,
+      "examples": [
+        "北海道",
+        "道"
+      ]
+    },
+    {
+      "kanji": "室",
+      "grade": 2,
+      "kana": "しつ",
+      "kanaRank": 72,
+      "textbookRank": 153,
+      "examples": [
+        "教室"
+      ]
+    },
+    {
+      "kanji": "戸",
+      "grade": 2,
+      "kana": "こ",
+      "kanaRank": 40,
+      "textbookRank": 140,
+      "examples": [
+        "戸だな"
+      ]
+    },
+    {
+      "kanji": "社",
+      "grade": 2,
+      "kana": "しゃ",
+      "kanaRank": 73,
+      "textbookRank": 37,
+      "examples": [
+        "会社",
+        "社"
+      ]
+    },
+    {
+      "kanji": "寺",
+      "grade": 2,
+      "kana": "じ",
+      "kanaRank": 69,
+      "textbookRank": 121,
+      "examples": [
+        "寺いん",
+        "寺"
+      ]
+    },
+    {
+      "kanji": "数",
+      "grade": 2,
+      "kana": "すう",
+      "kanaRank": 88,
+      "textbookRank": 59,
+      "examples": [
+        "数字",
+        "数",
+        "数える"
+      ]
+    },
+    {
+      "kanji": "万",
+      "grade": 2,
+      "kana": "まん",
+      "kanaRank": 147,
+      "textbookRank": 70,
+      "examples": [
+        "一万円"
+      ]
+    },
+    {
+      "kanji": "計",
+      "grade": 2,
+      "kana": "けい",
+      "kanaRank": 36,
+      "textbookRank": 152,
+      "examples": [
+        "計算",
+        "計る"
+      ]
+    },
+    {
+      "kanji": "算",
+      "grade": 2,
+      "kana": "さん",
+      "kanaRank": 62,
+      "textbookRank": 101,
+      "examples": [
+        "算数"
+      ]
+    },
+    {
+      "kanji": "工",
+      "grade": 2,
+      "kana": "こう",
+      "kanaRank": 45,
+      "textbookRank": 103,
+      "examples": [
+        "図工",
+        "工ふう"
+      ]
+    },
+    {
+      "kanji": "刀",
+      "grade": 2,
+      "kana": "とう",
+      "kanaRank": 118,
+      "textbookRank": 38,
+      "examples": [
+        "日本刀",
+        "刀"
+      ]
+    },
+    {
+      "kanji": "弓",
+      "grade": 2,
+      "kana": "きゅう",
+      "kanaRank": 27,
+      "textbookRank": 150,
+      "examples": [
+        "弓矢"
+      ]
+    },
+    {
+      "kanji": "矢",
+      "grade": 2,
+      "kana": "し",
+      "kanaRank": 65,
+      "textbookRank": 151,
+      "examples": [
+        "弓矢"
+      ]
+    },
+    {
+      "kanji": "何",
+      "grade": 2,
+      "kana": "か",
+      "kanaRank": 6,
+      "textbookRank": 107,
+      "examples": [
+        "何か",
+        "何人"
+      ]
+    },
+    {
+      "kanji": "組",
+      "grade": 2,
+      "kana": "そ",
+      "kanaRank": 98,
+      "textbookRank": 57,
+      "examples": [
+        "一組",
+        "組む"
+      ]
+    },
+    {
+      "kanji": "理",
+      "grade": 2,
+      "kana": "り",
+      "kanaRank": 159,
+      "textbookRank": 132,
+      "examples": [
+        "理ゆう"
+      ]
+    },
+    {
+      "kanji": "科",
+      "grade": 2,
+      "kana": "か",
+      "kanaRank": 7,
+      "textbookRank": 98,
+      "examples": [
+        "教科書"
+      ]
+    },
+    {
+      "kanji": "才",
+      "grade": 2,
+      "kana": "さい",
+      "kanaRank": 59,
+      "textbookRank": 148,
+      "examples": [
+        "才のう"
+      ]
+    },
+    {
+      "kanji": "番",
+      "grade": 2,
+      "kana": "ばん",
+      "kanaRank": 135,
+      "textbookRank": 111,
+      "examples": [
+        "番ごう"
+      ]
+    },
+    {
+      "kanji": "汽",
+      "grade": 2,
+      "kana": "き",
+      "kanaRank": 24,
+      "textbookRank": 45,
+      "examples": [
+        "汽てき"
+      ]
+    },
+    {
+      "kanji": "電",
+      "grade": 2,
+      "kana": "でん",
+      "kanaRank": 117,
+      "textbookRank": 88,
+      "examples": [
+        "電話"
+      ]
+    },
+    {
+      "kanji": "方",
+      "grade": 2,
+      "kana": "ほう",
+      "kanaRank": 143,
+      "textbookRank": 9,
+      "examples": [
+        "正方形",
+        "方"
+      ]
+    },
+    {
+      "kanji": "米",
+      "grade": 2,
+      "kana": "べい",
+      "kanaRank": 140,
+      "textbookRank": 129,
+      "examples": [
+        "新米",
+        "米"
+      ]
+    },
+    {
+      "kanji": "麦",
+      "grade": 2,
+      "kana": "ばく",
+      "kanaRank": 133,
+      "textbookRank": 141,
+      "examples": [
+        "麦茶"
+      ]
+    },
+    {
+      "kanji": "語",
+      "grade": 2,
+      "kana": "ご",
+      "kanaRank": 44,
+      "textbookRank": 100,
+      "examples": [
+        "国語",
+        "語る"
+      ]
+    },
+    {
+      "kanji": "馬",
+      "grade": 2,
+      "kana": "ば",
+      "kanaRank": 130,
+      "textbookRank": 154,
+      "examples": [
+        "馬車",
+        "馬"
+      ]
+    },
+    {
+      "kanji": "牛",
+      "grade": 2,
+      "kana": "ぎゅう",
+      "kanaRank": 28,
+      "textbookRank": 156,
+      "examples": [
+        "牛肉",
+        "牛"
+      ]
+    },
+    {
+      "kanji": "角",
+      "grade": 2,
+      "kana": "かく",
+      "kanaRank": 17,
+      "textbookRank": 114,
+      "examples": [
+        "三角",
+        "角",
+        "角"
+      ]
+    },
+    {
+      "kanji": "台",
+      "grade": 2,
+      "kana": "だい",
+      "kanaRank": 103,
+      "textbookRank": 127,
+      "examples": [
+        "台どころ",
+        "台風"
+      ]
+    },
+    {
+      "kanji": "魚",
+      "grade": 2,
+      "kana": "ぎょ",
+      "kanaRank": 29,
+      "textbookRank": 47,
+      "examples": [
+        "金魚",
+        "魚"
+      ]
+    },
+    {
+      "kanji": "鳥",
+      "grade": 2,
+      "kana": "ちょう",
+      "kanaRank": 110,
+      "textbookRank": 73,
+      "examples": [
+        "白鳥",
+        "鳥"
+      ]
+    },
+    {
+      "kanji": "羽",
+      "grade": 2,
+      "kana": "う",
+      "kanaRank": 2,
+      "textbookRank": 64,
+      "examples": [
+        "羽",
+        "羽子いた"
+      ]
+    },
+    {
+      "kanji": "毛",
+      "grade": 2,
+      "kana": "もう",
+      "kanaRank": 150,
+      "textbookRank": 23,
+      "examples": [
+        "毛ふ",
+        "かみの毛"
+      ]
+    },
+    {
+      "kanji": "詩",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 67,
+      "textbookRank": 1,
+      "examples": [
+        "詩人"
+      ]
+    },
+    {
+      "kanji": "習",
+      "grade": 3,
+      "kana": "しゅう",
+      "kanaRank": 83,
+      "textbookRank": 3,
+      "examples": [
+        "練習",
+        "習う"
+      ]
+    },
+    {
+      "kanji": "商",
+      "grade": 3,
+      "kana": "しょう",
+      "kanaRank": 93,
+      "textbookRank": 84,
+      "examples": [
+        "商売"
+      ]
+    },
+    {
+      "kanji": "動",
+      "grade": 3,
+      "kana": "どう",
+      "kanaRank": 144,
+      "textbookRank": 11,
+      "examples": [
+        "動物",
+        "動く"
+      ]
+    },
+    {
+      "kanji": "物",
+      "grade": 3,
+      "kana": "もつ",
+      "kanaRank": 170,
+      "textbookRank": 6,
+      "examples": [
+        "動物",
+        "荷物",
+        "物"
+      ]
+    },
+    {
+      "kanji": "開",
+      "grade": 3,
+      "kana": "かい",
+      "kanaRank": 21,
+      "textbookRank": 69,
+      "examples": [
+        "開発",
+        "開く",
+        "開く"
+      ]
+    },
+    {
+      "kanji": "族",
+      "grade": 3,
+      "kana": "ぞく",
+      "kanaRank": 113,
+      "textbookRank": 172,
+      "examples": [
+        "家族"
+      ]
+    },
+    {
+      "kanji": "葉",
+      "grade": 3,
+      "kana": "よう",
+      "kanaRank": 188,
+      "textbookRank": 2,
+      "examples": [
+        "葉っぱ"
+      ]
+    },
+    {
+      "kanji": "実",
+      "grade": 3,
+      "kana": "じつ",
+      "kanaRank": 72,
+      "textbookRank": 195,
+      "examples": [
+        "実力",
+        "木の実",
+        "実る"
+      ]
+    },
+    {
+      "kanji": "所",
+      "grade": 3,
+      "kana": "しょ",
+      "kanaRank": 88,
+      "textbookRank": 38,
+      "examples": [
+        "場所",
+        "所"
+      ]
+    },
+    {
+      "kanji": "面",
+      "grade": 3,
+      "kana": "めん",
+      "kanaRank": 177,
+      "textbookRank": 14,
+      "examples": [
+        "場面"
+      ]
+    },
+    {
+      "kanji": "登",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 142,
+      "textbookRank": 5,
+      "examples": [
+        "登校",
+        "登山",
+        "登る"
+      ]
+    },
+    {
+      "kanji": "事",
+      "grade": 3,
+      "kana": "じ",
+      "kanaRank": 69,
+      "textbookRank": 32,
+      "examples": [
+        "事件",
+        "事"
+      ]
+    },
+    {
+      "kanji": "館",
+      "grade": 3,
+      "kana": "かん",
+      "kanaRank": 26,
+      "textbookRank": 15,
+      "examples": [
+        "図書館",
+        "館"
+      ]
+    },
+    {
+      "kanji": "号",
+      "grade": 3,
+      "kana": "ごう",
+      "kanaRank": 57,
+      "textbookRank": 16,
+      "examples": [
+        "番号"
+      ]
+    },
+    {
+      "kanji": "使",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 63,
+      "textbookRank": 18,
+      "examples": [
+        "使用する",
+        "使う"
+      ]
+    },
+    {
+      "kanji": "深",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 102,
+      "textbookRank": 12,
+      "examples": [
+        "深夜",
+        "深い"
+      ]
+    },
+    {
+      "kanji": "意",
+      "grade": 3,
+      "kana": "い",
+      "kanaRank": 6,
+      "textbookRank": 20,
+      "examples": [
+        "意味"
+      ]
+    },
+    {
+      "kanji": "味",
+      "grade": 3,
+      "kana": "み",
+      "kanaRank": 175,
+      "textbookRank": 21,
+      "examples": [
+        "意味",
+        "味わう"
+      ]
+    },
+    {
+      "kanji": "漢",
+      "grade": 3,
+      "kana": "かん",
+      "kanaRank": 25,
+      "textbookRank": 23,
+      "examples": [
+        "漢数字"
+      ]
+    },
+    {
+      "kanji": "調",
+      "grade": 3,
+      "kana": "ちょう",
+      "kanaRank": 129,
+      "textbookRank": 17,
+      "examples": [
+        "調査",
+        "調べる"
+      ]
+    },
+    {
+      "kanji": "由",
+      "grade": 3,
+      "kana": "ゆう",
+      "kanaRank": 181,
+      "textbookRank": 24,
+      "examples": [
+        "理由"
+      ]
+    },
+    {
+      "kanji": "温",
+      "grade": 3,
+      "kana": "おん",
+      "kanaRank": 17,
+      "textbookRank": 25,
+      "examples": [
+        "温泉",
+        "温かい"
+      ]
+    },
+    {
+      "kanji": "酒",
+      "grade": 3,
+      "kana": "しゅ",
+      "kanaRank": 78,
+      "textbookRank": 26,
+      "examples": [
+        "日本酒",
+        "酒"
+      ]
+    },
+    {
+      "kanji": "問",
+      "grade": 3,
+      "kana": "もん",
+      "kanaRank": 178,
+      "textbookRank": 19,
+      "examples": [
+        "問題",
+        "問う"
+      ]
+    },
+    {
+      "kanji": "題",
+      "grade": 3,
+      "kana": "だい",
+      "kanaRank": 120,
+      "textbookRank": 27,
+      "examples": [
+        "問題"
+      ]
+    },
+    {
+      "kanji": "章",
+      "grade": 3,
+      "kana": "しょう",
+      "kanaRank": 94,
+      "textbookRank": 29,
+      "examples": [
+        "文章を読む"
+      ]
+    },
+    {
+      "kanji": "平",
+      "grade": 3,
+      "kana": "へい",
+      "kanaRank": 171,
+      "textbookRank": 30,
+      "examples": [
+        "平和",
+        "平泳ぎ"
+      ]
+    },
+    {
+      "kanji": "次",
+      "grade": 3,
+      "kana": "じ",
+      "kanaRank": 68,
+      "textbookRank": 37,
+      "examples": [
+        "目次",
+        "次"
+      ]
+    },
+    {
+      "kanji": "昔",
+      "grade": 3,
+      "kana": "せき",
+      "kanaRank": 106,
+      "textbookRank": 50,
+      "examples": [
+        "昔話"
+      ]
+    },
+    {
+      "kanji": "表",
+      "grade": 3,
+      "kana": "ひょう",
+      "kanaRank": 162,
+      "textbookRank": 49,
+      "examples": [
+        "代表",
+        "表",
+        "表す"
+      ]
+    },
+    {
+      "kanji": "発",
+      "grade": 3,
+      "kana": "はつ",
+      "kanaRank": 152,
+      "textbookRank": 28,
+      "examples": [
+        "発明"
+      ]
+    },
+    {
+      "kanji": "県",
+      "grade": 3,
+      "kana": "けん",
+      "kanaRank": 51,
+      "textbookRank": 39,
+      "examples": [
+        "都道府県"
+      ]
+    },
+    {
+      "kanji": "有",
+      "grade": 3,
+      "kana": "ゆう",
+      "kanaRank": 183,
+      "textbookRank": 40,
+      "examples": [
+        "有名人",
+        "有る"
+      ]
+    },
+    {
+      "kanji": "氷",
+      "grade": 3,
+      "kana": "ひょう",
+      "kanaRank": 161,
+      "textbookRank": 41,
+      "examples": [
+        "氷山",
+        "氷"
+      ]
+    },
+    {
+      "kanji": "秒",
+      "grade": 3,
+      "kana": "びょう",
+      "kanaRank": 163,
+      "textbookRank": 42,
+      "examples": [
+        "秒読み"
+      ]
+    },
+    {
+      "kanji": "農",
+      "grade": 3,
+      "kana": "のう",
+      "kanaRank": 146,
+      "textbookRank": 43,
+      "examples": [
+        "農業"
+      ]
+    },
+    {
+      "kanji": "球",
+      "grade": 3,
+      "kana": "きゅう",
+      "kanaRank": 35,
+      "textbookRank": 45,
+      "examples": [
+        "地球",
+        "球"
+      ]
+    },
+    {
+      "kanji": "局",
+      "grade": 3,
+      "kana": "きょく",
+      "kanaRank": 40,
+      "textbookRank": 46,
+      "examples": [
+        "薬局"
+      ]
+    },
+    {
+      "kanji": "決",
+      "grade": 3,
+      "kana": "けつ",
+      "kanaRank": 49,
+      "textbookRank": 31,
+      "examples": [
+        "多数決",
+        "決める"
+      ]
+    },
+    {
+      "kanji": "整",
+      "grade": 3,
+      "kana": "せい",
+      "kanaRank": 105,
+      "textbookRank": 76,
+      "examples": [
+        "整理する",
+        "整える"
+      ]
+    },
+    {
+      "kanji": "相",
+      "grade": 3,
+      "kana": "そう",
+      "kanaRank": 108,
+      "textbookRank": 34,
+      "examples": [
+        "相談する",
+        "相手"
+      ]
+    },
+    {
+      "kanji": "落",
+      "grade": 3,
+      "kana": "らく",
+      "kanaRank": 191,
+      "textbookRank": 33,
+      "examples": [
+        "落書き",
+        "落ちる"
+      ]
+    },
+    {
+      "kanji": "着",
+      "grade": 3,
+      "kana": "ちゃく",
+      "kanaRank": 124,
+      "textbookRank": 4,
+      "examples": [
+        "到着",
+        "着る",
+        "着く"
+      ]
+    },
+    {
+      "kanji": "洋",
+      "grade": 3,
+      "kana": "よう",
+      "kanaRank": 187,
+      "textbookRank": 35,
+      "examples": [
+        "洋服"
+      ]
+    },
+    {
+      "kanji": "服",
+      "grade": 3,
+      "kana": "ふく",
+      "kanaRank": 168,
+      "textbookRank": 36,
+      "examples": [
+        "洋服"
+      ]
+    },
+    {
+      "kanji": "遊",
+      "grade": 3,
+      "kana": "ゆう",
+      "kanaRank": 184,
+      "textbookRank": 48,
+      "examples": [
+        "遊園地",
+        "遊ぶ"
+      ]
+    },
+    {
+      "kanji": "全",
+      "grade": 3,
+      "kana": "ぜん",
+      "kanaRank": 107,
+      "textbookRank": 47,
+      "examples": [
+        "全体",
+        "全く",
+        "全て"
+      ]
+    },
+    {
+      "kanji": "短",
+      "grade": 3,
+      "kana": "たん",
+      "kanaRank": 122,
+      "textbookRank": 160,
+      "examples": [
+        "短時間",
+        "短い"
+      ]
+    },
+    {
+      "kanji": "世",
+      "grade": 3,
+      "kana": "せ",
+      "kanaRank": 104,
+      "textbookRank": 51,
+      "examples": [
+        "世界",
+        "世の中"
+      ]
+    },
+    {
+      "kanji": "界",
+      "grade": 3,
+      "kana": "かい",
+      "kanaRank": 20,
+      "textbookRank": 52,
+      "examples": [
+        "世界"
+      ]
+    },
+    {
+      "kanji": "横",
+      "grade": 3,
+      "kana": "おう",
+      "kanaRank": 15,
+      "textbookRank": 54,
+      "examples": [
+        "横断する",
+        "横"
+      ]
+    },
+    {
+      "kanji": "指",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 65,
+      "textbookRank": 55,
+      "examples": [
+        "指定する",
+        "指"
+      ]
+    },
+    {
+      "kanji": "鉄",
+      "grade": 3,
+      "kana": "てつ",
+      "kanaRank": 134,
+      "textbookRank": 56,
+      "examples": [
+        "鉄道"
+      ]
+    },
+    {
+      "kanji": "安",
+      "grade": 3,
+      "kana": "あん",
+      "kanaRank": 2,
+      "textbookRank": 57,
+      "examples": [
+        "安心",
+        "安い"
+      ]
+    },
+    {
+      "kanji": "定",
+      "grade": 3,
+      "kana": "てい",
+      "kanaRank": 131,
+      "textbookRank": 58,
+      "examples": [
+        "予定",
+        "定規"
+      ]
+    },
+    {
+      "kanji": "様",
+      "grade": 3,
+      "kana": "よう",
+      "kanaRank": 190,
+      "textbookRank": 13,
+      "examples": [
+        "様子",
+        "様"
+      ]
+    },
+    {
+      "kanji": "運",
+      "grade": 3,
+      "kana": "うん",
+      "kanaRank": 11,
+      "textbookRank": 59,
+      "examples": [
+        "運動",
+        "運ぶ"
+      ]
+    },
+    {
+      "kanji": "予",
+      "grade": 3,
+      "kana": "よ",
+      "kanaRank": 185,
+      "textbookRank": 60,
+      "examples": [
+        "予定"
+      ]
+    },
+    {
+      "kanji": "返",
+      "grade": 3,
+      "kana": "へん",
+      "kanaRank": 172,
+      "textbookRank": 128,
+      "examples": [
+        "返事",
+        "返す"
+      ]
+    },
+    {
+      "kanji": "緑",
+      "grade": 3,
+      "kana": "りょく",
+      "kanaRank": 195,
+      "textbookRank": 68,
+      "examples": [
+        "緑茶",
+        "緑"
+      ]
+    },
+    {
+      "kanji": "送",
+      "grade": 3,
+      "kana": "そう",
+      "kanaRank": 109,
+      "textbookRank": 61,
+      "examples": [
+        "送別会",
+        "送る"
+      ]
+    },
+    {
+      "kanji": "住",
+      "grade": 3,
+      "kana": "じゅう",
+      "kanaRank": 85,
+      "textbookRank": 62,
+      "examples": [
+        "住所",
+        "住む"
+      ]
+    },
+    {
+      "kanji": "感",
+      "grade": 3,
+      "kana": "かん",
+      "kanaRank": 24,
+      "textbookRank": 72,
+      "examples": [
+        "感想文"
+      ]
+    },
+    {
+      "kanji": "想",
+      "grade": 3,
+      "kana": "そう",
+      "kanaRank": 110,
+      "textbookRank": 116,
+      "examples": [
+        "感想文"
+      ]
+    },
+    {
+      "kanji": "具",
+      "grade": 3,
+      "kana": "ぐ",
+      "kanaRank": 44,
+      "textbookRank": 63,
+      "examples": [
+        "道具"
+      ]
+    },
+    {
+      "kanji": "悪",
+      "grade": 3,
+      "kana": "あく",
+      "kanaRank": 1,
+      "textbookRank": 109,
+      "examples": [
+        "悪人",
+        "悪い"
+      ]
+    },
+    {
+      "kanji": "拾",
+      "grade": 3,
+      "kana": "しゅう",
+      "kanaRank": 81,
+      "textbookRank": 64,
+      "examples": [
+        "拾う"
+      ]
+    },
+    {
+      "kanji": "持",
+      "grade": 3,
+      "kana": "じ",
+      "kanaRank": 70,
+      "textbookRank": 7,
+      "examples": [
+        "持続する",
+        "持つ"
+      ]
+    },
+    {
+      "kanji": "向",
+      "grade": 3,
+      "kana": "こう",
+      "kanaRank": 54,
+      "textbookRank": 65,
+      "examples": [
+        "向上心",
+        "向く"
+      ]
+    },
+    {
+      "kanji": "坂",
+      "grade": 3,
+      "kana": "はん",
+      "kanaRank": 154,
+      "textbookRank": 66,
+      "examples": [
+        "坂道"
+      ]
+    },
+    {
+      "kanji": "悲",
+      "grade": 3,
+      "kana": "ひ",
+      "kanaRank": 157,
+      "textbookRank": 67,
+      "examples": [
+        "悲劇",
+        "悲しい"
+      ]
+    },
+    {
+      "kanji": "岸",
+      "grade": 3,
+      "kana": "がん",
+      "kanaRank": 27,
+      "textbookRank": 70,
+      "examples": [
+        "海岸",
+        "岸"
+      ]
+    },
+    {
+      "kanji": "路",
+      "grade": 3,
+      "kana": "ろ",
+      "kanaRank": 199,
+      "textbookRank": 71,
+      "examples": [
+        "道路"
+      ]
+    },
+    {
+      "kanji": "区",
+      "grade": 3,
+      "kana": "く",
+      "kanaRank": 42,
+      "textbookRank": 74,
+      "examples": [
+        "区別"
+      ]
+    },
+    {
+      "kanji": "陽",
+      "grade": 3,
+      "kana": "よう",
+      "kanaRank": 189,
+      "textbookRank": 75,
+      "examples": [
+        "太陽系"
+      ]
+    },
+    {
+      "kanji": "泳",
+      "grade": 3,
+      "kana": "えい",
+      "kanaRank": 12,
+      "textbookRank": 78,
+      "examples": [
+        "水泳",
+        "泳ぐ"
+      ]
+    },
+    {
+      "kanji": "練",
+      "grade": 3,
+      "kana": "れん",
+      "kanaRank": 198,
+      "textbookRank": 79,
+      "examples": [
+        "練習"
+      ]
+    },
+    {
+      "kanji": "助",
+      "grade": 3,
+      "kana": "じょ",
+      "kanaRank": 90,
+      "textbookRank": 80,
+      "examples": [
+        "救助",
+        "助ける"
+      ]
+    },
+    {
+      "kanji": "童",
+      "grade": 3,
+      "kana": "どう",
+      "kanaRank": 145,
+      "textbookRank": 81,
+      "examples": [
+        "童話"
+      ]
+    },
+    {
+      "kanji": "申",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 98,
+      "textbookRank": 82,
+      "examples": [
+        "申し込む"
+      ]
+    },
+    {
+      "kanji": "仕",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 61,
+      "textbookRank": 44,
+      "examples": [
+        "仕事"
+      ]
+    },
+    {
+      "kanji": "身",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 99,
+      "textbookRank": 200,
+      "examples": [
+        "自分自身",
+        "身分"
+      ]
+    },
+    {
+      "kanji": "品",
+      "grade": 3,
+      "kana": "ひん",
+      "kanaRank": 165,
+      "textbookRank": 83,
+      "examples": [
+        "作品",
+        "品物"
+      ]
+    },
+    {
+      "kanji": "客",
+      "grade": 3,
+      "kana": "きゃく",
+      "kanaRank": 30,
+      "textbookRank": 85,
+      "examples": [
+        "お客さん"
+      ]
+    },
+    {
+      "kanji": "終",
+      "grade": 3,
+      "kana": "しゅう",
+      "kanaRank": 82,
+      "textbookRank": 142,
+      "examples": [
+        "終点",
+        "終わる"
+      ]
+    },
+    {
+      "kanji": "銀",
+      "grade": 3,
+      "kana": "ぎん",
+      "kanaRank": 41,
+      "textbookRank": 90,
+      "examples": [
+        "銀色"
+      ]
+    },
+    {
+      "kanji": "去",
+      "grade": 3,
+      "kana": "きょ",
+      "kanaRank": 36,
+      "textbookRank": 87,
+      "examples": [
+        "去年",
+        "過去",
+        "去る"
+      ]
+    },
+    {
+      "kanji": "筆",
+      "grade": 3,
+      "kana": "ひつ",
+      "kanaRank": 160,
+      "textbookRank": 89,
+      "examples": [
+        "毛筆",
+        "筆"
+      ]
+    },
+    {
+      "kanji": "式",
+      "grade": 3,
+      "kana": "しき",
+      "kanaRank": 71,
+      "textbookRank": 86,
+      "examples": [
+        "入学式"
+      ]
+    },
+    {
+      "kanji": "植",
+      "grade": 3,
+      "kana": "しょく",
+      "kanaRank": 97,
+      "textbookRank": 91,
+      "examples": [
+        "植物",
+        "植える"
+      ]
+    },
+    {
+      "kanji": "集",
+      "grade": 3,
+      "kana": "しゅう",
+      "kanaRank": 84,
+      "textbookRank": 92,
+      "examples": [
+        "集合",
+        "集まる"
+      ]
+    },
+    {
+      "kanji": "化",
+      "grade": 3,
+      "kana": "か",
+      "kanaRank": 18,
+      "textbookRank": 93,
+      "examples": [
+        "化石",
+        "化ける"
+      ]
+    },
+    {
+      "kanji": "死",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 62,
+      "textbookRank": 94,
+      "examples": [
+        "死亡する",
+        "死ぬ"
+      ]
+    },
+    {
+      "kanji": "都",
+      "grade": 3,
+      "kana": "と",
+      "kanaRank": 136,
+      "textbookRank": 95,
+      "examples": [
+        "都会",
+        "都"
+      ]
+    },
+    {
+      "kanji": "両",
+      "grade": 3,
+      "kana": "りょう",
+      "kanaRank": 194,
+      "textbookRank": 96,
+      "examples": [
+        "両側"
+      ]
+    },
+    {
+      "kanji": "負",
+      "grade": 3,
+      "kana": "ふ",
+      "kanaRank": 166,
+      "textbookRank": 97,
+      "examples": [
+        "負担",
+        "負ける"
+      ]
+    },
+    {
+      "kanji": "対",
+      "grade": 3,
+      "kana": "たい",
+      "kanaRank": 116,
+      "textbookRank": 73,
+      "examples": [
+        "反対"
+      ]
+    },
+    {
+      "kanji": "屋",
+      "grade": 3,
+      "kana": "おく",
+      "kanaRank": 16,
+      "textbookRank": 131,
+      "examples": [
+        "屋上",
+        "屋根"
+      ]
+    },
+    {
+      "kanji": "員",
+      "grade": 3,
+      "kana": "いん",
+      "kanaRank": 8,
+      "textbookRank": 99,
+      "examples": [
+        "全員"
+      ]
+    },
+    {
+      "kanji": "写",
+      "grade": 3,
+      "kana": "しゃ",
+      "kanaRank": 73,
+      "textbookRank": 117,
+      "examples": [
+        "写真",
+        "写す"
+      ]
+    },
+    {
+      "kanji": "真",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 101,
+      "textbookRank": 118,
+      "examples": [
+        "真実",
+        "真夏"
+      ]
+    },
+    {
+      "kanji": "祭",
+      "grade": 3,
+      "kana": "さい",
+      "kanaRank": 59,
+      "textbookRank": 100,
+      "examples": [
+        "文化祭",
+        "祭り"
+      ]
+    },
+    {
+      "kanji": "部",
+      "grade": 3,
+      "kana": "ぶ",
+      "kanaRank": 167,
+      "textbookRank": 77,
+      "examples": [
+        "野球部"
+      ]
+    },
+    {
+      "kanji": "係",
+      "grade": 3,
+      "kana": "けい",
+      "kanaRank": 46,
+      "textbookRank": 98,
+      "examples": [
+        "関係",
+        "係"
+      ]
+    },
+    {
+      "kanji": "板",
+      "grade": 3,
+      "kana": "ばん",
+      "kanaRank": 155,
+      "textbookRank": 102,
+      "examples": [
+        "黒板",
+        "板"
+      ]
+    },
+    {
+      "kanji": "柱",
+      "grade": 3,
+      "kana": "ちゅう",
+      "kanaRank": 126,
+      "textbookRank": 103,
+      "examples": [
+        "電柱",
+        "柱"
+      ]
+    },
+    {
+      "kanji": "油",
+      "grade": 3,
+      "kana": "ゆ",
+      "kanaRank": 182,
+      "textbookRank": 104,
+      "examples": [
+        "石油",
+        "油"
+      ]
+    },
+    {
+      "kanji": "港",
+      "grade": 3,
+      "kana": "こう",
+      "kanaRank": 56,
+      "textbookRank": 105,
+      "examples": [
+        "空港",
+        "港"
+      ]
+    },
+    {
+      "kanji": "起",
+      "grade": 3,
+      "kana": "き",
+      "kanaRank": 28,
+      "textbookRank": 145,
+      "examples": [
+        "起立する",
+        "起きる"
+      ]
+    },
+    {
+      "kanji": "列",
+      "grade": 3,
+      "kana": "れつ",
+      "kanaRank": 197,
+      "textbookRank": 119,
+      "examples": [
+        "行列"
+      ]
+    },
+    {
+      "kanji": "乗",
+      "grade": 3,
+      "kana": "じょう",
+      "kanaRank": 96,
+      "textbookRank": 187,
+      "examples": [
+        "乗車券",
+        "乗る"
+      ]
+    },
+    {
+      "kanji": "急",
+      "grade": 3,
+      "kana": "きゅう",
+      "kanaRank": 32,
+      "textbookRank": 144,
+      "examples": [
+        "急行電車",
+        "急ぐ"
+      ]
+    },
+    {
+      "kanji": "追",
+      "grade": 3,
+      "kana": "つい",
+      "kanaRank": 130,
+      "textbookRank": 194,
+      "examples": [
+        "追加",
+        "追う"
+      ]
+    },
+    {
+      "kanji": "血",
+      "grade": 3,
+      "kana": "けつ",
+      "kanaRank": 48,
+      "textbookRank": 120,
+      "examples": [
+        "血液",
+        "血"
+      ]
+    },
+    {
+      "kanji": "暗",
+      "grade": 3,
+      "kana": "あん",
+      "kanaRank": 3,
+      "textbookRank": 121,
+      "examples": [
+        "暗記する",
+        "暗い"
+      ]
+    },
+    {
+      "kanji": "橋",
+      "grade": 3,
+      "kana": "きょう",
+      "kanaRank": 37,
+      "textbookRank": 122,
+      "examples": [
+        "歩道橋",
+        "橋"
+      ]
+    },
+    {
+      "kanji": "暑",
+      "grade": 3,
+      "kana": "しょ",
+      "kanaRank": 89,
+      "textbookRank": 123,
+      "examples": [
+        "残暑",
+        "暑い"
+      ]
+    },
+    {
+      "kanji": "寒",
+      "grade": 3,
+      "kana": "かん",
+      "kanaRank": 23,
+      "textbookRank": 124,
+      "examples": [
+        "防寒着",
+        "寒い"
+      ]
+    },
+    {
+      "kanji": "軽",
+      "grade": 3,
+      "kana": "けい",
+      "kanaRank": 47,
+      "textbookRank": 125,
+      "examples": [
+        "軽食",
+        "軽い"
+      ]
+    },
+    {
+      "kanji": "命",
+      "grade": 3,
+      "kana": "めい",
+      "kanaRank": 176,
+      "textbookRank": 126,
+      "examples": [
+        "運命",
+        "命"
+      ]
+    },
+    {
+      "kanji": "第",
+      "grade": 3,
+      "kana": "だい",
+      "kanaRank": 119,
+      "textbookRank": 127,
+      "examples": [
+        "第一回"
+      ]
+    },
+    {
+      "kanji": "主",
+      "grade": 3,
+      "kana": "しゅ",
+      "kanaRank": 75,
+      "textbookRank": 129,
+      "examples": [
+        "主人",
+        "持ち主"
+      ]
+    },
+    {
+      "kanji": "州",
+      "grade": 3,
+      "kana": "しゅう",
+      "kanaRank": 80,
+      "textbookRank": 130,
+      "examples": [
+        "九州"
+      ]
+    },
+    {
+      "kanji": "根",
+      "grade": 3,
+      "kana": "こん",
+      "kanaRank": 58,
+      "textbookRank": 132,
+      "examples": [
+        "根気",
+        "屋根"
+      ]
+    },
+    {
+      "kanji": "流",
+      "grade": 3,
+      "kana": "りゅう",
+      "kanaRank": 192,
+      "textbookRank": 171,
+      "examples": [
+        "流行",
+        "流れる"
+      ]
+    },
+    {
+      "kanji": "荷",
+      "grade": 3,
+      "kana": "か",
+      "kanaRank": 19,
+      "textbookRank": 133,
+      "examples": [
+        "荷物"
+      ]
+    },
+    {
+      "kanji": "君",
+      "grade": 3,
+      "kana": "くん",
+      "kanaRank": 45,
+      "textbookRank": 186,
+      "examples": [
+        "諸君",
+        "君"
+      ]
+    },
+    {
+      "kanji": "守",
+      "grade": 3,
+      "kana": "しゅ",
+      "kanaRank": 76,
+      "textbookRank": 134,
+      "examples": [
+        "守備",
+        "守る"
+      ]
+    },
+    {
+      "kanji": "進",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 103,
+      "textbookRank": 10,
+      "examples": [
+        "進歩",
+        "進む"
+      ]
+    },
+    {
+      "kanji": "役",
+      "grade": 3,
+      "kana": "やく",
+      "kanaRank": 179,
+      "textbookRank": 135,
+      "examples": [
+        "役割"
+      ]
+    },
+    {
+      "kanji": "他",
+      "grade": 3,
+      "kana": "た",
+      "kanaRank": 114,
+      "textbookRank": 199,
+      "examples": [
+        "他人",
+        "他の人"
+      ]
+    },
+    {
+      "kanji": "豆",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 139,
+      "textbookRank": 136,
+      "examples": [
+        "豆腐",
+        "豆"
+      ]
+    },
+    {
+      "kanji": "者",
+      "grade": 3,
+      "kana": "しゃ",
+      "kanaRank": 74,
+      "textbookRank": 110,
+      "examples": [
+        "作者",
+        "者"
+      ]
+    },
+    {
+      "kanji": "育",
+      "grade": 3,
+      "kana": "いく",
+      "kanaRank": 7,
+      "textbookRank": 137,
+      "examples": [
+        "教育",
+        "育つ"
+      ]
+    },
+    {
+      "kanji": "消",
+      "grade": 3,
+      "kana": "しょう",
+      "kanaRank": 92,
+      "textbookRank": 138,
+      "examples": [
+        "消防車",
+        "消える",
+        "消す"
+      ]
+    },
+    {
+      "kanji": "取",
+      "grade": 3,
+      "kana": "しゅ",
+      "kanaRank": 77,
+      "textbookRank": 139,
+      "examples": [
+        "取材",
+        "取る"
+      ]
+    },
+    {
+      "kanji": "期",
+      "grade": 3,
+      "kana": "き",
+      "kanaRank": 29,
+      "textbookRank": 140,
+      "examples": [
+        "短期間"
+      ]
+    },
+    {
+      "kanji": "畑",
+      "grade": 3,
+      "kana": "はた",
+      "kanaRank": 151,
+      "textbookRank": 141,
+      "examples": [
+        "田畑",
+        "畑"
+      ]
+    },
+    {
+      "kanji": "福",
+      "grade": 3,
+      "kana": "ふく",
+      "kanaRank": 169,
+      "textbookRank": 143,
+      "examples": [
+        "祝福"
+      ]
+    },
+    {
+      "kanji": "苦",
+      "grade": 3,
+      "kana": "く",
+      "kanaRank": 43,
+      "textbookRank": 146,
+      "examples": [
+        "苦労",
+        "苦しい",
+        "苦い"
+      ]
+    },
+    {
+      "kanji": "倍",
+      "grade": 3,
+      "kana": "ばい",
+      "kanaRank": 149,
+      "textbookRank": 88,
+      "examples": [
+        "倍率"
+      ]
+    },
+    {
+      "kanji": "談",
+      "grade": 3,
+      "kana": "だん",
+      "kanaRank": 123,
+      "textbookRank": 148,
+      "examples": [
+        "雑談"
+      ]
+    },
+    {
+      "kanji": "鼻",
+      "grade": 3,
+      "kana": "び",
+      "kanaRank": 159,
+      "textbookRank": 149,
+      "examples": [
+        "鼻血"
+      ]
+    },
+    {
+      "kanji": "歯",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 66,
+      "textbookRank": 150,
+      "examples": [
+        "永久歯",
+        "歯"
+      ]
+    },
+    {
+      "kanji": "階",
+      "grade": 3,
+      "kana": "かい",
+      "kanaRank": 22,
+      "textbookRank": 152,
+      "examples": [
+        "階段をのぼる"
+      ]
+    },
+    {
+      "kanji": "央",
+      "grade": 3,
+      "kana": "おう",
+      "kanaRank": 14,
+      "textbookRank": 151,
+      "examples": [
+        "中央"
+      ]
+    },
+    {
+      "kanji": "旅",
+      "grade": 3,
+      "kana": "りょ",
+      "kanaRank": 193,
+      "textbookRank": 8,
+      "examples": [
+        "旅行",
+        "旅"
+      ]
+    },
+    {
+      "kanji": "委",
+      "grade": 3,
+      "kana": "い",
+      "kanaRank": 5,
+      "textbookRank": 153,
+      "examples": [
+        "委員会"
+      ]
+    },
+    {
+      "kanji": "級",
+      "grade": 3,
+      "kana": "きゅう",
+      "kanaRank": 33,
+      "textbookRank": 154,
+      "examples": [
+        "上級"
+      ]
+    },
+    {
+      "kanji": "昭",
+      "grade": 3,
+      "kana": "しょう",
+      "kanaRank": 91,
+      "textbookRank": 155,
+      "examples": [
+        "昭和"
+      ]
+    },
+    {
+      "kanji": "和",
+      "grade": 3,
+      "kana": "わ",
+      "kanaRank": 200,
+      "textbookRank": 156,
+      "examples": [
+        "和食"
+      ]
+    },
+    {
+      "kanji": "駅",
+      "grade": 3,
+      "kana": "えき",
+      "kanaRank": 13,
+      "textbookRank": 157,
+      "examples": [
+        "駅前"
+      ]
+    },
+    {
+      "kanji": "業",
+      "grade": 3,
+      "kana": "ぎょう",
+      "kanaRank": 38,
+      "textbookRank": 101,
+      "examples": [
+        "授業"
+      ]
+    },
+    {
+      "kanji": "皮",
+      "grade": 3,
+      "kana": "ひ",
+      "kanaRank": 156,
+      "textbookRank": 158,
+      "examples": [
+        "皮膚",
+        "皮"
+      ]
+    },
+    {
+      "kanji": "皿",
+      "grade": 3,
+      "kana": "さら",
+      "kanaRank": 60,
+      "textbookRank": 159,
+      "examples": [
+        "皿洗い"
+      ]
+    },
+    {
+      "kanji": "息",
+      "grade": 3,
+      "kana": "そく",
+      "kanaRank": 111,
+      "textbookRank": 161,
+      "examples": [
+        "利息",
+        "息"
+      ]
+    },
+    {
+      "kanji": "美",
+      "grade": 3,
+      "kana": "び",
+      "kanaRank": 158,
+      "textbookRank": 162,
+      "examples": [
+        "美人",
+        "美しい"
+      ]
+    },
+    {
+      "kanji": "転",
+      "grade": 3,
+      "kana": "てん",
+      "kanaRank": 135,
+      "textbookRank": 163,
+      "examples": [
+        "自転車",
+        "転ぶ"
+      ]
+    },
+    {
+      "kanji": "病",
+      "grade": 3,
+      "kana": "びょう",
+      "kanaRank": 164,
+      "textbookRank": 164,
+      "examples": [
+        "病気",
+        "病"
+      ]
+    },
+    {
+      "kanji": "医",
+      "grade": 3,
+      "kana": "い",
+      "kanaRank": 4,
+      "textbookRank": 165,
+      "examples": [
+        "医者"
+      ]
+    },
+    {
+      "kanji": "薬",
+      "grade": 3,
+      "kana": "やく",
+      "kanaRank": 180,
+      "textbookRank": 106,
+      "examples": [
+        "薬品",
+        "薬"
+      ]
+    },
+    {
+      "kanji": "飲",
+      "grade": 3,
+      "kana": "いん",
+      "kanaRank": 10,
+      "textbookRank": 166,
+      "examples": [
+        "飲食",
+        "飲む"
+      ]
+    },
+    {
+      "kanji": "重",
+      "grade": 3,
+      "kana": "じゅう",
+      "kanaRank": 86,
+      "textbookRank": 167,
+      "examples": [
+        "体重",
+        "重い"
+      ]
+    },
+    {
+      "kanji": "配",
+      "grade": 3,
+      "kana": "はい",
+      "kanaRank": 148,
+      "textbookRank": 168,
+      "examples": [
+        "配達",
+        "配る"
+      ]
+    },
+    {
+      "kanji": "度",
+      "grade": 3,
+      "kana": "ど",
+      "kanaRank": 137,
+      "textbookRank": 169,
+      "examples": [
+        "温度計"
+      ]
+    },
+    {
+      "kanji": "幸",
+      "grade": 3,
+      "kana": "こう",
+      "kanaRank": 55,
+      "textbookRank": 170,
+      "examples": [
+        "幸福",
+        "幸せ"
+      ]
+    },
+    {
+      "kanji": "始",
+      "grade": 3,
+      "kana": "し",
+      "kanaRank": 64,
+      "textbookRank": 9,
+      "examples": [
+        "開始する",
+        "始める"
+      ]
+    },
+    {
+      "kanji": "島",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 140,
+      "textbookRank": 193,
+      "examples": [
+        "半島",
+        "島"
+      ]
+    },
+    {
+      "kanji": "待",
+      "grade": 3,
+      "kana": "たい",
+      "kanaRank": 117,
+      "textbookRank": 147,
+      "examples": [
+        "期待する",
+        "待つ"
+      ]
+    },
+    {
+      "kanji": "受",
+      "grade": 3,
+      "kana": "じゅ",
+      "kanaRank": 79,
+      "textbookRank": 192,
+      "examples": [
+        "受験",
+        "受ける"
+      ]
+    },
+    {
+      "kanji": "代",
+      "grade": 3,
+      "kana": "だい",
+      "kanaRank": 118,
+      "textbookRank": 174,
+      "examples": [
+        "代表",
+        "交代",
+        "代わる"
+      ]
+    },
+    {
+      "kanji": "曲",
+      "grade": 3,
+      "kana": "きょく",
+      "kanaRank": 39,
+      "textbookRank": 175,
+      "examples": [
+        "曲線",
+        "曲がる"
+      ]
+    },
+    {
+      "kanji": "投",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 138,
+      "textbookRank": 176,
+      "examples": [
+        "投手",
+        "投げる"
+      ]
+    },
+    {
+      "kanji": "炭",
+      "grade": 3,
+      "kana": "たん",
+      "kanaRank": 121,
+      "textbookRank": 177,
+      "examples": [
+        "石炭",
+        "炭"
+      ]
+    },
+    {
+      "kanji": "庫",
+      "grade": 3,
+      "kana": "こ",
+      "kanaRank": 52,
+      "textbookRank": 112,
+      "examples": [
+        "冷蔵庫"
+      ]
+    },
+    {
+      "kanji": "羊",
+      "grade": 3,
+      "kana": "よう",
+      "kanaRank": 186,
+      "textbookRank": 178,
+      "examples": [
+        "羊毛",
+        "羊"
+      ]
+    },
+    {
+      "kanji": "勝",
+      "grade": 3,
+      "kana": "しょう",
+      "kanaRank": 95,
+      "textbookRank": 111,
+      "examples": [
+        "勝利",
+        "勝つ"
+      ]
+    },
+    {
+      "kanji": "宿",
+      "grade": 3,
+      "kana": "しゅく",
+      "kanaRank": 87,
+      "textbookRank": 179,
+      "examples": [
+        "宿題",
+        "宿"
+      ]
+    },
+    {
+      "kanji": "丁",
+      "grade": 3,
+      "kana": "ちょう",
+      "kanaRank": 127,
+      "textbookRank": 180,
+      "examples": [
+        "一丁目"
+      ]
+    },
+    {
+      "kanji": "帳",
+      "grade": 3,
+      "kana": "ちょう",
+      "kanaRank": 128,
+      "textbookRank": 173,
+      "examples": [
+        "手帳"
+      ]
+    },
+    {
+      "kanji": "宮",
+      "grade": 3,
+      "kana": "きゅう",
+      "kanaRank": 34,
+      "textbookRank": 181,
+      "examples": [
+        "宮殿",
+        "宮"
+      ]
+    },
+    {
+      "kanji": "院",
+      "grade": 3,
+      "kana": "いん",
+      "kanaRank": 9,
+      "textbookRank": 182,
+      "examples": [
+        "入院"
+      ]
+    },
+    {
+      "kanji": "笛",
+      "grade": 3,
+      "kana": "てき",
+      "kanaRank": 133,
+      "textbookRank": 107,
+      "examples": [
+        "汽笛",
+        "笛"
+      ]
+    },
+    {
+      "kanji": "礼",
+      "grade": 3,
+      "kana": "れい",
+      "kanaRank": 196,
+      "textbookRank": 183,
+      "examples": [
+        "失礼"
+      ]
+    },
+    {
+      "kanji": "研",
+      "grade": 3,
+      "kana": "けん",
+      "kanaRank": 50,
+      "textbookRank": 189,
+      "examples": [
+        "研究"
+      ]
+    },
+    {
+      "kanji": "究",
+      "grade": 3,
+      "kana": "きゅう",
+      "kanaRank": 31,
+      "textbookRank": 190,
+      "examples": [
+        "研究"
+      ]
+    },
+    {
+      "kanji": "庭",
+      "grade": 3,
+      "kana": "てい",
+      "kanaRank": 132,
+      "textbookRank": 188,
+      "examples": [
+        "庭園",
+        "庭"
+      ]
+    },
+    {
+      "kanji": "等",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 143,
+      "textbookRank": 184,
+      "examples": [
+        "高等学校",
+        "等しい"
+      ]
+    },
+    {
+      "kanji": "湖",
+      "grade": 3,
+      "kana": "こ",
+      "kanaRank": 53,
+      "textbookRank": 22,
+      "examples": [
+        "びわ湖",
+        "湖"
+      ]
+    },
+    {
+      "kanji": "注",
+      "grade": 3,
+      "kana": "ちゅう",
+      "kanaRank": 125,
+      "textbookRank": 108,
+      "examples": [
+        "注意する"
+      ]
+    },
+    {
+      "kanji": "反",
+      "grade": 3,
+      "kana": "はん",
+      "kanaRank": 153,
+      "textbookRank": 185,
+      "examples": [
+        "反対",
+        "反る"
+      ]
+    },
+    {
+      "kanji": "波",
+      "grade": 3,
+      "kana": "は",
+      "kanaRank": 147,
+      "textbookRank": 113,
+      "examples": [
+        "脳波",
+        "波"
+      ]
+    },
+    {
+      "kanji": "勉",
+      "grade": 3,
+      "kana": "べん",
+      "kanaRank": 173,
+      "textbookRank": 115,
+      "examples": [
+        "勉強"
+      ]
+    },
+    {
+      "kanji": "放",
+      "grade": 3,
+      "kana": "ほう",
+      "kanaRank": 174,
+      "textbookRank": 114,
+      "examples": [
+        "放送局"
+      ]
+    },
+    {
+      "kanji": "打",
+      "grade": 3,
+      "kana": "だ",
+      "kanaRank": 115,
+      "textbookRank": 191,
+      "examples": [
+        "打球",
+        "打つ"
+      ]
+    },
+    {
+      "kanji": "速",
+      "grade": 3,
+      "kana": "そく",
+      "kanaRank": 112,
+      "textbookRank": 53,
+      "examples": [
+        "高速道路",
+        "速い"
+      ]
+    },
+    {
+      "kanji": "神",
+      "grade": 3,
+      "kana": "しん",
+      "kanaRank": 100,
+      "textbookRank": 196,
+      "examples": [
+        "神経",
+        "神社",
+        "神"
+      ]
+    },
+    {
+      "kanji": "箱",
+      "grade": 3,
+      "kana": "はこ",
+      "kanaRank": 150,
+      "textbookRank": 197,
+      "examples": [
+        "筆箱"
+      ]
+    },
+    {
+      "kanji": "湯",
+      "grade": 3,
+      "kana": "とう",
+      "kanaRank": 141,
+      "textbookRank": 198,
+      "examples": [
+        "熱湯",
+        "湯"
+      ]
+    },
+    {
+      "kanji": "任",
+      "grade": 5,
+      "kana": "にん",
+      "kanaRank": 152,
+      "textbookRank": 129,
+      "examples": [
+        "責任",
+        "任せる"
+      ]
+    },
+    {
+      "kanji": "現",
+      "grade": 5,
+      "kana": "げん",
+      "kanaRank": 53,
+      "textbookRank": 44,
+      "examples": [
+        "現実",
+        "現れる"
+      ]
+    },
+    {
+      "kanji": "際",
+      "grade": 5,
+      "kana": "さい",
+      "kanaRank": 73,
+      "textbookRank": 31,
+      "examples": [
+        "実際"
+      ]
+    },
+    {
+      "kanji": "態",
+      "grade": 5,
+      "kana": "たい",
+      "kanaRank": 135,
+      "textbookRank": 83,
+      "examples": [
+        "態度"
+      ]
+    },
+    {
+      "kanji": "飼",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 88,
+      "textbookRank": 161,
+      "examples": [
+        "飼育",
+        "飼う"
+      ]
+    },
+    {
+      "kanji": "似",
+      "grade": 5,
+      "kana": "じ",
+      "kanaRank": 90,
+      "textbookRank": 41,
+      "examples": [
+        "似る"
+      ]
+    },
+    {
+      "kanji": "格",
+      "grade": 5,
+      "kana": "かく",
+      "kanaRank": 22,
+      "textbookRank": 151,
+      "examples": [
+        "合格"
+      ]
+    },
+    {
+      "kanji": "情",
+      "grade": 5,
+      "kana": "じょう",
+      "kanaRank": 108,
+      "textbookRank": 3,
+      "examples": [
+        "友情",
+        "情け"
+      ]
+    },
+    {
+      "kanji": "像",
+      "grade": 5,
+      "kana": "ぞう",
+      "kanaRank": 127,
+      "textbookRank": 1,
+      "examples": [
+        "仏像"
+      ]
+    },
+    {
+      "kanji": "象",
+      "grade": 5,
+      "kana": "しょう",
+      "kanaRank": 103,
+      "textbookRank": 4,
+      "examples": [
+        "印象",
+        "象"
+      ]
+    },
+    {
+      "kanji": "解",
+      "grade": 5,
+      "kana": "かい",
+      "kanaRank": 21,
+      "textbookRank": 10,
+      "examples": [
+        "理解",
+        "解く"
+      ]
+    },
+    {
+      "kanji": "技",
+      "grade": 5,
+      "kana": "ぎ",
+      "kanaRank": 34,
+      "textbookRank": 12,
+      "examples": [
+        "技術"
+      ]
+    },
+    {
+      "kanji": "術",
+      "grade": 5,
+      "kana": "じゅつ",
+      "kanaRank": 98,
+      "textbookRank": 13,
+      "examples": [
+        "芸術"
+      ]
+    },
+    {
+      "kanji": "複",
+      "grade": 5,
+      "kana": "ふく",
+      "kanaRank": 170,
+      "textbookRank": 17,
+      "examples": [
+        "複雑"
+      ]
+    },
+    {
+      "kanji": "興",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 64,
+      "textbookRank": 90,
+      "examples": [
+        "興奮",
+        "興味"
+      ]
+    },
+    {
+      "kanji": "許",
+      "grade": 5,
+      "kana": "きょ",
+      "kanaRank": 41,
+      "textbookRank": 15,
+      "examples": [
+        "許可",
+        "許す"
+      ]
+    },
+    {
+      "kanji": "可",
+      "grade": 5,
+      "kana": "か",
+      "kanaRank": 15,
+      "textbookRank": 16,
+      "examples": [
+        "可能性"
+      ]
+    },
+    {
+      "kanji": "河",
+      "grade": 5,
+      "kana": "か",
+      "kanaRank": 18,
+      "textbookRank": 48,
+      "examples": [
+        "河川",
+        "河"
+      ]
+    },
+    {
+      "kanji": "銅",
+      "grade": 5,
+      "kana": "どう",
+      "kanaRank": 147,
+      "textbookRank": 20,
+      "examples": [
+        "銅メダル"
+      ]
+    },
+    {
+      "kanji": "修",
+      "grade": 5,
+      "kana": "しゅう",
+      "kanaRank": 96,
+      "textbookRank": 22,
+      "examples": [
+        "修理",
+        "修める"
+      ]
+    },
+    {
+      "kanji": "復",
+      "grade": 5,
+      "kana": "ふく",
+      "kanaRank": 169,
+      "textbookRank": 23,
+      "examples": [
+        "往復"
+      ]
+    },
+    {
+      "kanji": "防",
+      "grade": 5,
+      "kana": "ぼう",
+      "kanaRank": 179,
+      "textbookRank": 73,
+      "examples": [
+        "予防",
+        "防ぐ"
+      ]
+    },
+    {
+      "kanji": "災",
+      "grade": 5,
+      "kana": "さい",
+      "kanaRank": 70,
+      "textbookRank": 175,
+      "examples": [
+        "災害"
+      ]
+    },
+    {
+      "kanji": "検",
+      "grade": 5,
+      "kana": "けん",
+      "kanaRank": 51,
+      "textbookRank": 99,
+      "examples": [
+        "検査"
+      ]
+    },
+    {
+      "kanji": "移",
+      "grade": 5,
+      "kana": "い",
+      "kanaRank": 3,
+      "textbookRank": 153,
+      "examples": [
+        "移住",
+        "移る"
+      ]
+    },
+    {
+      "kanji": "賞",
+      "grade": 5,
+      "kana": "しょう",
+      "kanaRank": 104,
+      "textbookRank": 7,
+      "examples": [
+        "ノーベル賞"
+      ]
+    },
+    {
+      "kanji": "貿",
+      "grade": 5,
+      "kana": "ぼう",
+      "kanaRank": 180,
+      "textbookRank": 29,
+      "examples": [
+        "貿易国"
+      ]
+    },
+    {
+      "kanji": "易",
+      "grade": 5,
+      "kana": "えき",
+      "kanaRank": 8,
+      "textbookRank": 30,
+      "examples": [
+        "貿易国",
+        "安易",
+        "易しい"
+      ]
+    },
+    {
+      "kanji": "潔",
+      "grade": 5,
+      "kana": "けつ",
+      "kanaRank": 48,
+      "textbookRank": 32,
+      "examples": [
+        "清潔"
+      ]
+    },
+    {
+      "kanji": "質",
+      "grade": 5,
+      "kana": "しつ",
+      "kanaRank": 92,
+      "textbookRank": 33,
+      "examples": [
+        "質問"
+      ]
+    },
+    {
+      "kanji": "報",
+      "grade": 5,
+      "kana": "ほう",
+      "kanaRank": 177,
+      "textbookRank": 34,
+      "examples": [
+        "報道"
+      ]
+    },
+    {
+      "kanji": "告",
+      "grade": 5,
+      "kana": "こく",
+      "kanaRank": 66,
+      "textbookRank": 35,
+      "examples": [
+        "告白",
+        "告げる"
+      ]
+    },
+    {
+      "kanji": "確",
+      "grade": 5,
+      "kana": "かく",
+      "kanaRank": 23,
+      "textbookRank": 37,
+      "examples": [
+        "確実",
+        "確か"
+      ]
+    },
+    {
+      "kanji": "属",
+      "grade": 5,
+      "kana": "ぞく",
+      "kanaRank": 131,
+      "textbookRank": 36,
+      "examples": [
+        "所属"
+      ]
+    },
+    {
+      "kanji": "容",
+      "grade": 5,
+      "kana": "よう",
+      "kanaRank": 189,
+      "textbookRank": 11,
+      "examples": [
+        "形容詞"
+      ]
+    },
+    {
+      "kanji": "識",
+      "grade": 5,
+      "kana": "しき",
+      "kanaRank": 91,
+      "textbookRank": 38,
+      "examples": [
+        "知識"
+      ]
+    },
+    {
+      "kanji": "準",
+      "grade": 5,
+      "kana": "じゅん",
+      "kanaRank": 99,
+      "textbookRank": 27,
+      "examples": [
+        "準備する"
+      ]
+    },
+    {
+      "kanji": "備",
+      "grade": 5,
+      "kana": "び",
+      "kanaRank": 163,
+      "textbookRank": 28,
+      "examples": [
+        "準備する",
+        "備える"
+      ]
+    },
+    {
+      "kanji": "応",
+      "grade": 5,
+      "kana": "おう",
+      "kanaRank": 12,
+      "textbookRank": 46,
+      "examples": [
+        "応援",
+        "応える"
+      ]
+    },
+    {
+      "kanji": "因",
+      "grade": 5,
+      "kana": "いん",
+      "kanaRank": 4,
+      "textbookRank": 39,
+      "examples": [
+        "原因"
+      ]
+    },
+    {
+      "kanji": "述",
+      "grade": 5,
+      "kana": "じゅつ",
+      "kanaRank": 97,
+      "textbookRank": 159,
+      "examples": [
+        "記述する",
+        "述べる"
+      ]
+    },
+    {
+      "kanji": "在",
+      "grade": 5,
+      "kana": "ざい",
+      "kanaRank": 74,
+      "textbookRank": 96,
+      "examples": [
+        "存在",
+        "在る"
+      ]
+    },
+    {
+      "kanji": "支",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 82,
+      "textbookRank": 94,
+      "examples": [
+        "支配人",
+        "支える"
+      ]
+    },
+    {
+      "kanji": "留",
+      "grade": 5,
+      "kana": "りゅう",
+      "kanaRank": 191,
+      "textbookRank": 43,
+      "examples": [
+        "留学",
+        "留める"
+      ]
+    },
+    {
+      "kanji": "適",
+      "grade": 5,
+      "kana": "てき",
+      "kanaRank": 144,
+      "textbookRank": 14,
+      "examples": [
+        "適当"
+      ]
+    },
+    {
+      "kanji": "構",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 63,
+      "textbookRank": 18,
+      "examples": [
+        "構造物",
+        "構える"
+      ]
+    },
+    {
+      "kanji": "接",
+      "grade": 5,
+      "kana": "せつ",
+      "kanaRank": 120,
+      "textbookRank": 45,
+      "examples": [
+        "接続"
+      ]
+    },
+    {
+      "kanji": "過",
+      "grade": 5,
+      "kana": "か",
+      "kanaRank": 19,
+      "textbookRank": 119,
+      "examples": [
+        "過去",
+        "過ぎる"
+      ]
+    },
+    {
+      "kanji": "幹",
+      "grade": 5,
+      "kana": "かん",
+      "kanaRank": 26,
+      "textbookRank": 51,
+      "examples": [
+        "新幹線",
+        "幹"
+      ]
+    },
+    {
+      "kanji": "混",
+      "grade": 5,
+      "kana": "こん",
+      "kanaRank": 67,
+      "textbookRank": 113,
+      "examples": [
+        "混雑",
+        "混じる"
+      ]
+    },
+    {
+      "kanji": "雑",
+      "grade": 5,
+      "kana": "ざつ",
+      "kanaRank": 78,
+      "textbookRank": 114,
+      "examples": [
+        "混雑",
+        "雑巾"
+      ]
+    },
+    {
+      "kanji": "略",
+      "grade": 5,
+      "kana": "りゃく",
+      "kanaRank": 190,
+      "textbookRank": 115,
+      "examples": [
+        "省略"
+      ]
+    },
+    {
+      "kanji": "測",
+      "grade": 5,
+      "kana": "そく",
+      "kanaRank": 130,
+      "textbookRank": 63,
+      "examples": [
+        "測定",
+        "測る"
+      ]
+    },
+    {
+      "kanji": "禁",
+      "grade": 5,
+      "kana": "きん",
+      "kanaRank": 44,
+      "textbookRank": 117,
+      "examples": [
+        "禁止する"
+      ]
+    },
+    {
+      "kanji": "貸",
+      "grade": 5,
+      "kana": "たい",
+      "kanaRank": 134,
+      "textbookRank": 104,
+      "examples": [
+        "貸し切り",
+        "貸す"
+      ]
+    },
+    {
+      "kanji": "能",
+      "grade": 5,
+      "kana": "のう",
+      "kanaRank": 154,
+      "textbookRank": 118,
+      "examples": [
+        "可能性"
+      ]
+    },
+    {
+      "kanji": "句",
+      "grade": 5,
+      "kana": "く",
+      "kanaRank": 45,
+      "textbookRank": 53,
+      "examples": [
+        "文句"
+      ]
+    },
+    {
+      "kanji": "常",
+      "grade": 5,
+      "kana": "じょう",
+      "kanaRank": 107,
+      "textbookRank": 54,
+      "examples": [
+        "常識",
+        "常"
+      ]
+    },
+    {
+      "kanji": "桜",
+      "grade": 5,
+      "kana": "おう",
+      "kanaRank": 14,
+      "textbookRank": 19,
+      "examples": [
+        "桜"
+      ]
+    },
+    {
+      "kanji": "序",
+      "grade": 5,
+      "kana": "じょ",
+      "kanaRank": 100,
+      "textbookRank": 55,
+      "examples": [
+        "順序"
+      ]
+    },
+    {
+      "kanji": "資",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 87,
+      "textbookRank": 58,
+      "examples": [
+        "資本金"
+      ]
+    },
+    {
+      "kanji": "酸",
+      "grade": 5,
+      "kana": "さん",
+      "kanaRank": 79,
+      "textbookRank": 131,
+      "examples": [
+        "酸素"
+      ]
+    },
+    {
+      "kanji": "素",
+      "grade": 5,
+      "kana": "そ",
+      "kanaRank": 124,
+      "textbookRank": 132,
+      "examples": [
+        "酸素"
+      ]
+    },
+    {
+      "kanji": "査",
+      "grade": 5,
+      "kana": "さ",
+      "kanaRank": 68,
+      "textbookRank": 59,
+      "examples": [
+        "調査"
+      ]
+    },
+    {
+      "kanji": "設",
+      "grade": 5,
+      "kana": "せつ",
+      "kanaRank": 121,
+      "textbookRank": 133,
+      "examples": [
+        "設備",
+        "設ける"
+      ]
+    },
+    {
+      "kanji": "停",
+      "grade": 5,
+      "kana": "てい",
+      "kanaRank": 141,
+      "textbookRank": 25,
+      "examples": [
+        "停車"
+      ]
+    },
+    {
+      "kanji": "総",
+      "grade": 5,
+      "kana": "そう",
+      "kanaRank": 125,
+      "textbookRank": 62,
+      "examples": [
+        "総理大臣"
+      ]
+    },
+    {
+      "kanji": "厚",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 59,
+      "textbookRank": 6,
+      "examples": [
+        "厚い"
+      ]
+    },
+    {
+      "kanji": "武",
+      "grade": 5,
+      "kana": "ぶ",
+      "kanaRank": 168,
+      "textbookRank": 56,
+      "examples": [
+        "武器",
+        "武者修行"
+      ]
+    },
+    {
+      "kanji": "士",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 81,
+      "textbookRank": 57,
+      "examples": [
+        "武士"
+      ]
+    },
+    {
+      "kanji": "舎",
+      "grade": 5,
+      "kana": "しゃ",
+      "kanaRank": 93,
+      "textbookRank": 64,
+      "examples": [
+        "寄宿舎"
+      ]
+    },
+    {
+      "kanji": "往",
+      "grade": 5,
+      "kana": "おう",
+      "kanaRank": 13,
+      "textbookRank": 65,
+      "examples": [
+        "往復"
+      ]
+    },
+    {
+      "kanji": "肥",
+      "grade": 5,
+      "kana": "ひ",
+      "kanaRank": 160,
+      "textbookRank": 68,
+      "examples": [
+        "肥料",
+        "肥える"
+      ]
+    },
+    {
+      "kanji": "演",
+      "grade": 5,
+      "kana": "えん",
+      "kanaRank": 11,
+      "textbookRank": 66,
+      "examples": [
+        "演劇"
+      ]
+    },
+    {
+      "kanji": "刊",
+      "grade": 5,
+      "kana": "かん",
+      "kanaRank": 25,
+      "textbookRank": 67,
+      "examples": [
+        "週刊誌"
+      ]
+    },
+    {
+      "kanji": "暴",
+      "grade": 5,
+      "kana": "ぼう",
+      "kanaRank": 181,
+      "textbookRank": 72,
+      "examples": [
+        "暴力",
+        "暴れる"
+      ]
+    },
+    {
+      "kanji": "績",
+      "grade": 5,
+      "kana": "せき",
+      "kanaRank": 119,
+      "textbookRank": 75,
+      "examples": [
+        "成績表"
+      ]
+    },
+    {
+      "kanji": "鉱",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 62,
+      "textbookRank": 74,
+      "examples": [
+        "鉄鉱石"
+      ]
+    },
+    {
+      "kanji": "製",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 116,
+      "textbookRank": 69,
+      "examples": [
+        "製造する"
+      ]
+    },
+    {
+      "kanji": "航",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 61,
+      "textbookRank": 77,
+      "examples": [
+        "航空機"
+      ]
+    },
+    {
+      "kanji": "非",
+      "grade": 5,
+      "kana": "ひ",
+      "kanaRank": 161,
+      "textbookRank": 61,
+      "examples": [
+        "非常口"
+      ]
+    },
+    {
+      "kanji": "編",
+      "grade": 5,
+      "kana": "へん",
+      "kanaRank": 173,
+      "textbookRank": 79,
+      "examples": [
+        "編集する",
+        "編む"
+      ]
+    },
+    {
+      "kanji": "絶",
+      "grade": 5,
+      "kana": "ぜつ",
+      "kanaRank": 122,
+      "textbookRank": 5,
+      "examples": [
+        "絶望",
+        "絶える"
+      ]
+    },
+    {
+      "kanji": "張",
+      "grade": 5,
+      "kana": "ちょう",
+      "kanaRank": 140,
+      "textbookRank": 92,
+      "examples": [
+        "出張",
+        "張る"
+      ]
+    },
+    {
+      "kanji": "破",
+      "grade": 5,
+      "kana": "は",
+      "kanaRank": 155,
+      "textbookRank": 21,
+      "examples": [
+        "破裂",
+        "破る"
+      ]
+    },
+    {
+      "kanji": "得",
+      "grade": 5,
+      "kana": "とく",
+      "kanaRank": 149,
+      "textbookRank": 87,
+      "examples": [
+        "納得",
+        "得る"
+      ]
+    },
+    {
+      "kanji": "居",
+      "grade": 5,
+      "kana": "きょ",
+      "kanaRank": 40,
+      "textbookRank": 163,
+      "examples": [
+        "住居",
+        "居る"
+      ]
+    },
+    {
+      "kanji": "弁",
+      "grade": 5,
+      "kana": "べん",
+      "kanaRank": 174,
+      "textbookRank": 98,
+      "examples": [
+        "弁当"
+      ]
+    },
+    {
+      "kanji": "政",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 113,
+      "textbookRank": 89,
+      "examples": [
+        "政治"
+      ]
+    },
+    {
+      "kanji": "経",
+      "grade": 5,
+      "kana": "けい",
+      "kanaRank": 47,
+      "textbookRank": 2,
+      "examples": [
+        "経験する",
+        "経る"
+      ]
+    },
+    {
+      "kanji": "示",
+      "grade": 5,
+      "kana": "じ",
+      "kanaRank": 89,
+      "textbookRank": 91,
+      "examples": [
+        "表示",
+        "示す"
+      ]
+    },
+    {
+      "kanji": "逆",
+      "grade": 5,
+      "kana": "ぎゃく",
+      "kanaRank": 36,
+      "textbookRank": 84,
+      "examples": [
+        "逆転",
+        "逆らう"
+      ]
+    },
+    {
+      "kanji": "比",
+      "grade": 5,
+      "kana": "ひ",
+      "kanaRank": 159,
+      "textbookRank": 88,
+      "examples": [
+        "比較する",
+        "比べる"
+      ]
+    },
+    {
+      "kanji": "囲",
+      "grade": 5,
+      "kana": "い",
+      "kanaRank": 2,
+      "textbookRank": 173,
+      "examples": [
+        "周囲",
+        "囲む"
+      ]
+    },
+    {
+      "kanji": "勢",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 114,
+      "textbookRank": 47,
+      "examples": [
+        "勢力",
+        "勢い"
+      ]
+    },
+    {
+      "kanji": "職",
+      "grade": 5,
+      "kana": "しょく",
+      "kanaRank": 110,
+      "textbookRank": 152,
+      "examples": [
+        "職業"
+      ]
+    },
+    {
+      "kanji": "歴",
+      "grade": 5,
+      "kana": "れき",
+      "kanaRank": 193,
+      "textbookRank": 49,
+      "examples": [
+        "歴史"
+      ]
+    },
+    {
+      "kanji": "史",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 83,
+      "textbookRank": 50,
+      "examples": [
+        "歴史"
+      ]
+    },
+    {
+      "kanji": "招",
+      "grade": 5,
+      "kana": "しょう",
+      "kanaRank": 101,
+      "textbookRank": 52,
+      "examples": [
+        "招待する",
+        "招く"
+      ]
+    },
+    {
+      "kanji": "迷",
+      "grade": 5,
+      "kana": "めい",
+      "kanaRank": 185,
+      "textbookRank": 95,
+      "examples": [
+        "迷う"
+      ]
+    },
+    {
+      "kanji": "夢",
+      "grade": 5,
+      "kana": "む",
+      "kanaRank": 184,
+      "textbookRank": 78,
+      "examples": [
+        "夢中",
+        "夢"
+      ]
+    },
+    {
+      "kanji": "独",
+      "grade": 5,
+      "kana": "どく",
+      "kanaRank": 151,
+      "textbookRank": 97,
+      "examples": [
+        "独立",
+        "独り"
+      ]
+    },
+    {
+      "kanji": "個",
+      "grade": 5,
+      "kana": "こ",
+      "kanaRank": 56,
+      "textbookRank": 93,
+      "examples": [
+        "個人的"
+      ]
+    },
+    {
+      "kanji": "提",
+      "grade": 5,
+      "kana": "てい",
+      "kanaRank": 142,
+      "textbookRank": 100,
+      "examples": [
+        "提案"
+      ]
+    },
+    {
+      "kanji": "寄",
+      "grade": 5,
+      "kana": "き",
+      "kanaRank": 31,
+      "textbookRank": 101,
+      "examples": [
+        "寄付",
+        "寄る"
+      ]
+    },
+    {
+      "kanji": "余",
+      "grade": 5,
+      "kana": "よ",
+      "kanaRank": 188,
+      "textbookRank": 102,
+      "examples": [
+        "余裕",
+        "余る"
+      ]
+    },
+    {
+      "kanji": "仏",
+      "grade": 5,
+      "kana": "ぶつ",
+      "kanaRank": 171,
+      "textbookRank": 103,
+      "examples": [
+        "仏像",
+        "仏"
+      ]
+    },
+    {
+      "kanji": "眼",
+      "grade": 5,
+      "kana": "がん",
+      "kanaRank": 28,
+      "textbookRank": 24,
+      "examples": [
+        "近眼"
+      ]
+    },
+    {
+      "kanji": "財",
+      "grade": 5,
+      "kana": "ざい",
+      "kanaRank": 75,
+      "textbookRank": 136,
+      "examples": [
+        "財産"
+      ]
+    },
+    {
+      "kanji": "祖",
+      "grade": 5,
+      "kana": "そ",
+      "kanaRank": 123,
+      "textbookRank": 26,
+      "examples": [
+        "祖先"
+      ]
+    },
+    {
+      "kanji": "謝",
+      "grade": 5,
+      "kana": "しゃ",
+      "kanaRank": 94,
+      "textbookRank": 70,
+      "examples": [
+        "感謝する"
+      ]
+    },
+    {
+      "kanji": "罪",
+      "grade": 5,
+      "kana": "ざい",
+      "kanaRank": 76,
+      "textbookRank": 71,
+      "examples": [
+        "犯罪",
+        "罪"
+      ]
+    },
+    {
+      "kanji": "志",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 84,
+      "textbookRank": 76,
+      "examples": [
+        "志願する",
+        "志",
+        "志す"
+      ]
+    },
+    {
+      "kanji": "永",
+      "grade": 5,
+      "kana": "えい",
+      "kanaRank": 5,
+      "textbookRank": 164,
+      "examples": [
+        "永久",
+        "永い"
+      ]
+    },
+    {
+      "kanji": "久",
+      "grade": 5,
+      "kana": "きゅう",
+      "kanaRank": 37,
+      "textbookRank": 165,
+      "examples": [
+        "永久",
+        "久しい"
+      ]
+    },
+    {
+      "kanji": "毒",
+      "grade": 5,
+      "kana": "どく",
+      "kanaRank": 150,
+      "textbookRank": 166,
+      "examples": [
+        "毒薬"
+      ]
+    },
+    {
+      "kanji": "営",
+      "grade": 5,
+      "kana": "えい",
+      "kanaRank": 6,
+      "textbookRank": 167,
+      "examples": [
+        "営業",
+        "営む"
+      ]
+    },
+    {
+      "kanji": "妻",
+      "grade": 5,
+      "kana": "さい",
+      "kanaRank": 71,
+      "textbookRank": 112,
+      "examples": [
+        "愛妻",
+        "妻"
+      ]
+    },
+    {
+      "kanji": "精",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 115,
+      "textbookRank": 171,
+      "examples": [
+        "精神的"
+      ]
+    },
+    {
+      "kanji": "保",
+      "grade": 5,
+      "kana": "ほ",
+      "kanaRank": 175,
+      "textbookRank": 108,
+      "examples": [
+        "保健室",
+        "保つ"
+      ]
+    },
+    {
+      "kanji": "状",
+      "grade": 5,
+      "kana": "じょう",
+      "kanaRank": 106,
+      "textbookRank": 8,
+      "examples": [
+        "年賀状"
+      ]
+    },
+    {
+      "kanji": "条",
+      "grade": 5,
+      "kana": "じょう",
+      "kanaRank": 105,
+      "textbookRank": 106,
+      "examples": [
+        "条件"
+      ]
+    },
+    {
+      "kanji": "件",
+      "grade": 5,
+      "kana": "けん",
+      "kanaRank": 49,
+      "textbookRank": 107,
+      "examples": [
+        "事件"
+      ]
+    },
+    {
+      "kanji": "程",
+      "grade": 5,
+      "kana": "てい",
+      "kanaRank": 143,
+      "textbookRank": 120,
+      "examples": [
+        "日程"
+      ]
+    },
+    {
+      "kanji": "評",
+      "grade": 5,
+      "kana": "ひょう",
+      "kanaRank": 164,
+      "textbookRank": 109,
+      "examples": [
+        "評判"
+      ]
+    },
+    {
+      "kanji": "価",
+      "grade": 5,
+      "kana": "か",
+      "kanaRank": 17,
+      "textbookRank": 110,
+      "examples": [
+        "価格"
+      ]
+    },
+    {
+      "kanji": "判",
+      "grade": 5,
+      "kana": "はん",
+      "kanaRank": 157,
+      "textbookRank": 85,
+      "examples": [
+        "判断",
+        "評判"
+      ]
+    },
+    {
+      "kanji": "断",
+      "grade": 5,
+      "kana": "だん",
+      "kanaRank": 137,
+      "textbookRank": 81,
+      "examples": [
+        "油断",
+        "断る"
+      ]
+    },
+    {
+      "kanji": "賛",
+      "grade": 5,
+      "kana": "さん",
+      "kanaRank": 80,
+      "textbookRank": 111,
+      "examples": [
+        "賛成する"
+      ]
+    },
+    {
+      "kanji": "効",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 58,
+      "textbookRank": 105,
+      "examples": [
+        "効果的",
+        "効く"
+      ]
+    },
+    {
+      "kanji": "統",
+      "grade": 5,
+      "kana": "とう",
+      "kanaRank": 145,
+      "textbookRank": 130,
+      "examples": [
+        "統一"
+      ]
+    },
+    {
+      "kanji": "境",
+      "grade": 5,
+      "kana": "きょう",
+      "kanaRank": 42,
+      "textbookRank": 82,
+      "examples": [
+        "国境",
+        "境"
+      ]
+    },
+    {
+      "kanji": "布",
+      "grade": 5,
+      "kana": "ふ",
+      "kanaRank": 166,
+      "textbookRank": 122,
+      "examples": [
+        "毛布",
+        "布"
+      ]
+    },
+    {
+      "kanji": "減",
+      "grade": 5,
+      "kana": "げん",
+      "kanaRank": 54,
+      "textbookRank": 123,
+      "examples": [
+        "減少する",
+        "減る"
+      ]
+    },
+    {
+      "kanji": "護",
+      "grade": 5,
+      "kana": "ご",
+      "kanaRank": 57,
+      "textbookRank": 124,
+      "examples": [
+        "保護者"
+      ]
+    },
+    {
+      "kanji": "再",
+      "grade": 5,
+      "kana": "さい",
+      "kanaRank": 69,
+      "textbookRank": 125,
+      "examples": [
+        "再会",
+        "再び"
+      ]
+    },
+    {
+      "kanji": "増",
+      "grade": 5,
+      "kana": "ぞう",
+      "kanaRank": 128,
+      "textbookRank": 126,
+      "examples": [
+        "増加する",
+        "増える",
+        "増す"
+      ]
+    },
+    {
+      "kanji": "証",
+      "grade": 5,
+      "kana": "しょう",
+      "kanaRank": 102,
+      "textbookRank": 127,
+      "examples": [
+        "証明書"
+      ]
+    },
+    {
+      "kanji": "限",
+      "grade": 5,
+      "kana": "げん",
+      "kanaRank": 52,
+      "textbookRank": 42,
+      "examples": [
+        "限界",
+        "限る"
+      ]
+    },
+    {
+      "kanji": "責",
+      "grade": 5,
+      "kana": "せき",
+      "kanaRank": 118,
+      "textbookRank": 128,
+      "examples": [
+        "責任",
+        "責める"
+      ]
+    },
+    {
+      "kanji": "均",
+      "grade": 5,
+      "kana": "きん",
+      "kanaRank": 43,
+      "textbookRank": 184,
+      "examples": [
+        "平均"
+      ]
+    },
+    {
+      "kanji": "授",
+      "grade": 5,
+      "kana": "じゅ",
+      "kanaRank": 95,
+      "textbookRank": 134,
+      "examples": [
+        "授業"
+      ]
+    },
+    {
+      "kanji": "紀",
+      "grade": 5,
+      "kana": "き",
+      "kanaRank": 29,
+      "textbookRank": 135,
+      "examples": [
+        "21世紀"
+      ]
+    },
+    {
+      "kanji": "脈",
+      "grade": 5,
+      "kana": "みゃく",
+      "kanaRank": 182,
+      "textbookRank": 137,
+      "examples": [
+        "山脈"
+      ]
+    },
+    {
+      "kanji": "織",
+      "grade": 5,
+      "kana": "しき",
+      "kanaRank": 109,
+      "textbookRank": 138,
+      "examples": [
+        "組織",
+        "織る"
+      ]
+    },
+    {
+      "kanji": "築",
+      "grade": 5,
+      "kana": "ちく",
+      "kanaRank": 138,
+      "textbookRank": 139,
+      "examples": [
+        "建築",
+        "築く"
+      ]
+    },
+    {
+      "kanji": "圧",
+      "grade": 5,
+      "kana": "あつ",
+      "kanaRank": 1,
+      "textbookRank": 86,
+      "examples": [
+        "圧力"
+      ]
+    },
+    {
+      "kanji": "仮",
+      "grade": 5,
+      "kana": "か",
+      "kanaRank": 16,
+      "textbookRank": 160,
+      "examples": [
+        "仮面",
+        "仮"
+      ]
+    },
+    {
+      "kanji": "基",
+      "grade": 5,
+      "kana": "き",
+      "kanaRank": 30,
+      "textbookRank": 146,
+      "examples": [
+        "基本"
+      ]
+    },
+    {
+      "kanji": "額",
+      "grade": 5,
+      "kana": "がく",
+      "kanaRank": 24,
+      "textbookRank": 147,
+      "examples": [
+        "金額",
+        "額"
+      ]
+    },
+    {
+      "kanji": "故",
+      "grade": 5,
+      "kana": "こ",
+      "kanaRank": 55,
+      "textbookRank": 148,
+      "examples": [
+        "交通事故"
+      ]
+    },
+    {
+      "kanji": "旧",
+      "grade": 5,
+      "kana": "きゅう",
+      "kanaRank": 38,
+      "textbookRank": 140,
+      "examples": [
+        "旧式"
+      ]
+    },
+    {
+      "kanji": "規",
+      "grade": 5,
+      "kana": "き",
+      "kanaRank": 32,
+      "textbookRank": 141,
+      "examples": [
+        "規則的"
+      ]
+    },
+    {
+      "kanji": "則",
+      "grade": 5,
+      "kana": "そく",
+      "kanaRank": 129,
+      "textbookRank": 142,
+      "examples": [
+        "法則"
+      ]
+    },
+    {
+      "kanji": "貯",
+      "grade": 5,
+      "kana": "ちょ",
+      "kanaRank": 139,
+      "textbookRank": 143,
+      "examples": [
+        "貯金"
+      ]
+    },
+    {
+      "kanji": "液",
+      "grade": 5,
+      "kana": "えき",
+      "kanaRank": 10,
+      "textbookRank": 145,
+      "examples": [
+        "液体"
+      ]
+    },
+    {
+      "kanji": "婦",
+      "grade": 5,
+      "kana": "ふ",
+      "kanaRank": 167,
+      "textbookRank": 149,
+      "examples": [
+        "夫婦"
+      ]
+    },
+    {
+      "kanji": "救",
+      "grade": 5,
+      "kana": "きゅう",
+      "kanaRank": 39,
+      "textbookRank": 150,
+      "examples": [
+        "救助",
+        "救う"
+      ]
+    },
+    {
+      "kanji": "墓",
+      "grade": 5,
+      "kana": "ぼ",
+      "kanaRank": 176,
+      "textbookRank": 154,
+      "examples": [
+        "墓地",
+        "墓"
+      ]
+    },
+    {
+      "kanji": "義",
+      "grade": 5,
+      "kana": "ぎ",
+      "kanaRank": 35,
+      "textbookRank": 155,
+      "examples": [
+        "義務"
+      ]
+    },
+    {
+      "kanji": "殺",
+      "grade": 5,
+      "kana": "さつ",
+      "kanaRank": 77,
+      "textbookRank": 156,
+      "examples": [
+        "殺人",
+        "殺す"
+      ]
+    },
+    {
+      "kanji": "貧",
+      "grade": 5,
+      "kana": "びん",
+      "kanaRank": 165,
+      "textbookRank": 157,
+      "examples": [
+        "貧乏",
+        "貧しい"
+      ]
+    },
+    {
+      "kanji": "版",
+      "grade": 5,
+      "kana": "はん",
+      "kanaRank": 158,
+      "textbookRank": 158,
+      "examples": [
+        "木版画"
+      ]
+    },
+    {
+      "kanji": "犯",
+      "grade": 5,
+      "kana": "はん",
+      "kanaRank": 156,
+      "textbookRank": 168,
+      "examples": [
+        "犯罪"
+      ]
+    },
+    {
+      "kanji": "講",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 65,
+      "textbookRank": 169,
+      "examples": [
+        "講習会"
+      ]
+    },
+    {
+      "kanji": "師",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 86,
+      "textbookRank": 170,
+      "examples": [
+        "家庭教師"
+      ]
+    },
+    {
+      "kanji": "慣",
+      "grade": 5,
+      "kana": "かん",
+      "kanaRank": 27,
+      "textbookRank": 172,
+      "examples": [
+        "習慣",
+        "慣れる"
+      ]
+    },
+    {
+      "kanji": "性",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 112,
+      "textbookRank": 60,
+      "examples": [
+        "個性的"
+      ]
+    },
+    {
+      "kanji": "益",
+      "grade": 5,
+      "kana": "えき",
+      "kanaRank": 9,
+      "textbookRank": 174,
+      "examples": [
+        "利益"
+      ]
+    },
+    {
+      "kanji": "制",
+      "grade": 5,
+      "kana": "せい",
+      "kanaRank": 111,
+      "textbookRank": 179,
+      "examples": [
+        "制限する"
+      ]
+    },
+    {
+      "kanji": "造",
+      "grade": 5,
+      "kana": "ぞう",
+      "kanaRank": 126,
+      "textbookRank": 40,
+      "examples": [
+        "構造",
+        "造る"
+      ]
+    },
+    {
+      "kanji": "型",
+      "grade": 5,
+      "kana": "けい",
+      "kanaRank": 46,
+      "textbookRank": 144,
+      "examples": [
+        "模型",
+        "型紙"
+      ]
+    },
+    {
+      "kanji": "綿",
+      "grade": 5,
+      "kana": "めん",
+      "kanaRank": 186,
+      "textbookRank": 162,
+      "examples": [
+        "木綿",
+        "綿"
+      ]
+    },
+    {
+      "kanji": "枝",
+      "grade": 5,
+      "kana": "し",
+      "kanaRank": 85,
+      "textbookRank": 176,
+      "examples": [
+        "枝"
+      ]
+    },
+    {
+      "kanji": "費",
+      "grade": 5,
+      "kana": "ひ",
+      "kanaRank": 162,
+      "textbookRank": 177,
+      "examples": [
+        "消費税"
+      ]
+    },
+    {
+      "kanji": "税",
+      "grade": 5,
+      "kana": "ぜい",
+      "kanaRank": 117,
+      "textbookRank": 178,
+      "examples": [
+        "税金"
+      ]
+    },
+    {
+      "kanji": "輸",
+      "grade": 5,
+      "kana": "ゆ",
+      "kanaRank": 187,
+      "textbookRank": 185,
+      "examples": [
+        "輸入"
+      ]
+    },
+    {
+      "kanji": "団",
+      "grade": 5,
+      "kana": "だん",
+      "kanaRank": 136,
+      "textbookRank": 186,
+      "examples": [
+        "団結"
+      ]
+    },
+    {
+      "kanji": "衛",
+      "grade": 5,
+      "kana": "えい",
+      "kanaRank": 7,
+      "textbookRank": 180,
+      "examples": [
+        "衛生的"
+      ]
+    },
+    {
+      "kanji": "耕",
+      "grade": 5,
+      "kana": "こう",
+      "kanaRank": 60,
+      "textbookRank": 181,
+      "examples": [
+        "農耕地",
+        "耕す"
+      ]
+    },
+    {
+      "kanji": "損",
+      "grade": 5,
+      "kana": "そん",
+      "kanaRank": 133,
+      "textbookRank": 182,
+      "examples": [
+        "損害"
+      ]
+    },
+    {
+      "kanji": "険",
+      "grade": 5,
+      "kana": "けん",
+      "kanaRank": 50,
+      "textbookRank": 80,
+      "examples": [
+        "冒険",
+        "険しい"
+      ]
+    },
+    {
+      "kanji": "務",
+      "grade": 5,
+      "kana": "む",
+      "kanaRank": 183,
+      "textbookRank": 187,
+      "examples": [
+        "義務",
+        "務める"
+      ]
+    },
+    {
+      "kanji": "粉",
+      "grade": 5,
+      "kana": "ふん",
+      "kanaRank": 172,
+      "textbookRank": 183,
+      "examples": [
+        "粉末",
+        "パン粉",
+        "粉"
+      ]
+    },
+    {
+      "kanji": "採",
+      "grade": 5,
+      "kana": "さい",
+      "kanaRank": 72,
+      "textbookRank": 116,
+      "examples": [
+        "採用",
+        "採る"
+      ]
+    },
+    {
+      "kanji": "豊",
+      "grade": 5,
+      "kana": "ほう",
+      "kanaRank": 178,
+      "textbookRank": 121,
+      "examples": [
+        "豊作",
+        "豊か"
+      ]
+    },
+    {
+      "kanji": "快",
+      "grade": 5,
+      "kana": "かい",
+      "kanaRank": 20,
+      "textbookRank": 188,
+      "examples": [
+        "快適",
+        "快い"
+      ]
+    },
+    {
+      "kanji": "燃",
+      "grade": 5,
+      "kana": "ねん",
+      "kanaRank": 153,
+      "textbookRank": 189,
+      "examples": [
+        "燃料",
+        "燃える"
+      ]
+    },
+    {
+      "kanji": "率",
+      "grade": 5,
+      "kana": "りつ",
+      "kanaRank": 132,
+      "textbookRank": 190,
+      "examples": [
+        "倍率",
+        "率いる"
+      ]
+    },
+    {
+      "kanji": "領",
+      "grade": 5,
+      "kana": "りょう",
+      "kanaRank": 192,
+      "textbookRank": 191,
+      "examples": [
+        "大統領"
+      ]
+    },
+    {
+      "kanji": "喜",
+      "grade": 5,
+      "kana": "き",
+      "kanaRank": 33,
+      "textbookRank": 9,
+      "examples": [
+        "喜劇",
+        "喜ぶ"
+      ]
+    },
+    {
+      "kanji": "導",
+      "grade": 5,
+      "kana": "どう",
+      "kanaRank": 148,
+      "textbookRank": 192,
+      "examples": [
+        "指導者",
+        "導く"
+      ]
+    },
+    {
+      "kanji": "堂",
+      "grade": 5,
+      "kana": "どう",
+      "kanaRank": 146,
+      "textbookRank": 193,
+      "examples": [
+        "国会議事堂"
+      ]
+    },
+    {
+      "kanji": "視",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 67,
+      "textbookRank": 1,
+      "examples": [
+        "視力検査"
+      ]
+    },
+    {
+      "kanji": "並",
+      "grade": 6,
+      "kana": "なみ",
+      "kanaRank": 161,
+      "textbookRank": 5,
+      "examples": [
+        "並木道",
+        "並べる"
+      ]
+    },
+    {
+      "kanji": "降",
+      "grade": 6,
+      "kana": "こう",
+      "kanaRank": 51,
+      "textbookRank": 6,
+      "examples": [
+        "降水量",
+        "降りる",
+        "降る"
+      ]
+    },
+    {
+      "kanji": "認",
+      "grade": 6,
+      "kana": "にん",
+      "kanaRank": 145,
+      "textbookRank": 7,
+      "examples": [
+        "認める"
+      ]
+    },
+    {
+      "kanji": "洗",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 106,
+      "textbookRank": 8,
+      "examples": [
+        "洗面所",
+        "洗う"
+      ]
+    },
+    {
+      "kanji": "射",
+      "grade": 6,
+      "kana": "しゃ",
+      "kanaRank": 71,
+      "textbookRank": 11,
+      "examples": [
+        "反射",
+        "射る"
+      ]
+    },
+    {
+      "kanji": "背",
+      "grade": 6,
+      "kana": "はい",
+      "kanaRank": 150,
+      "textbookRank": 12,
+      "examples": [
+        "背後",
+        "背中"
+      ]
+    },
+    {
+      "kanji": "捨",
+      "grade": 6,
+      "kana": "しゃ",
+      "kanaRank": 72,
+      "textbookRank": 13,
+      "examples": [
+        "四捨五入",
+        "捨てる"
+      ]
+    },
+    {
+      "kanji": "舌",
+      "grade": 6,
+      "kana": "した",
+      "kanaRank": 102,
+      "textbookRank": 14,
+      "examples": [
+        "舌"
+      ]
+    },
+    {
+      "kanji": "乱",
+      "grade": 6,
+      "kana": "らん",
+      "kanaRank": 184,
+      "textbookRank": 15,
+      "examples": [
+        "乱暴",
+        "乱れる"
+      ]
+    },
+    {
+      "kanji": "蔵",
+      "grade": 6,
+      "kana": "ぞう",
+      "kanaRank": 116,
+      "textbookRank": 21,
+      "examples": [
+        "冷蔵庫"
+      ]
+    },
+    {
+      "kanji": "訪",
+      "grade": 6,
+      "kana": "ほう",
+      "kanaRank": 168,
+      "textbookRank": 22,
+      "examples": [
+        "訪問する",
+        "訪ねる"
+      ]
+    },
+    {
+      "kanji": "我",
+      "grade": 6,
+      "kana": "が",
+      "kanaRank": 10,
+      "textbookRank": 23,
+      "examples": [
+        "我"
+      ]
+    },
+    {
+      "kanji": "承",
+      "grade": 6,
+      "kana": "しょう",
+      "kanaRank": 89,
+      "textbookRank": 24,
+      "examples": [
+        "承諾する"
+      ]
+    },
+    {
+      "kanji": "蒸",
+      "grade": 6,
+      "kana": "じょう",
+      "kanaRank": 93,
+      "textbookRank": 25,
+      "examples": [
+        "水蒸気"
+      ]
+    },
+    {
+      "kanji": "処",
+      "grade": 6,
+      "kana": "しょ",
+      "kanaRank": 85,
+      "textbookRank": 26,
+      "examples": [
+        "処分"
+      ]
+    },
+    {
+      "kanji": "就",
+      "grade": 6,
+      "kana": "しゅう",
+      "kanaRank": 78,
+      "textbookRank": 27,
+      "examples": [
+        "就職"
+      ]
+    },
+    {
+      "kanji": "臨",
+      "grade": 6,
+      "kana": "りん",
+      "kanaRank": 189,
+      "textbookRank": 28,
+      "examples": [
+        "臨時"
+      ]
+    },
+    {
+      "kanji": "従",
+      "grade": 6,
+      "kana": "じゅう",
+      "kanaRank": 80,
+      "textbookRank": 29,
+      "examples": [
+        "従業員",
+        "従う"
+      ]
+    },
+    {
+      "kanji": "恩",
+      "grade": 6,
+      "kana": "おん",
+      "kanaRank": 9,
+      "textbookRank": 30,
+      "examples": [
+        "恩返し"
+      ]
+    },
+    {
+      "kanji": "裁",
+      "grade": 6,
+      "kana": "さい",
+      "kanaRank": 60,
+      "textbookRank": 31,
+      "examples": [
+        "裁判所",
+        "裁く"
+      ]
+    },
+    {
+      "kanji": "律",
+      "grade": 6,
+      "kana": "りつ",
+      "kanaRank": 188,
+      "textbookRank": 32,
+      "examples": [
+        "法律"
+      ]
+    },
+    {
+      "kanji": "脳",
+      "grade": 6,
+      "kana": "う",
+      "kanaRank": 147,
+      "textbookRank": 33,
+      "examples": [
+        "頭脳"
+      ]
+    },
+    {
+      "kanji": "臓",
+      "grade": 6,
+      "kana": "ぞう",
+      "kanaRank": 117,
+      "textbookRank": 34,
+      "examples": [
+        "心臓",
+        "肝臓"
+      ]
+    },
+    {
+      "kanji": "腸",
+      "grade": 6,
+      "kana": "チョウ",
+      "kanaRank": 133,
+      "textbookRank": 35,
+      "examples": [
+        "小腸",
+        "大腸"
+      ]
+    },
+    {
+      "kanji": "肺",
+      "grade": 6,
+      "kana": "はい",
+      "kanaRank": 151,
+      "textbookRank": 36,
+      "examples": [
+        "肺活量"
+      ]
+    },
+    {
+      "kanji": "胃",
+      "grade": 6,
+      "kana": "い",
+      "kanaRank": 1,
+      "textbookRank": 37,
+      "examples": [
+        "胃袋"
+      ]
+    },
+    {
+      "kanji": "呼",
+      "grade": 6,
+      "kana": "こ",
+      "kanaRank": 45,
+      "textbookRank": 40,
+      "examples": [
+        "深呼吸",
+        "呼ぶ"
+      ]
+    },
+    {
+      "kanji": "吸",
+      "grade": 6,
+      "kana": "しんこきゅう",
+      "kanaRank": 26,
+      "textbookRank": 41,
+      "examples": [
+        "深呼吸",
+        "吸う"
+      ]
+    },
+    {
+      "kanji": "存",
+      "grade": 6,
+      "kana": "そん",
+      "kanaRank": 118,
+      "textbookRank": 42,
+      "examples": [
+        "存在",
+        "保存"
+      ]
+    },
+    {
+      "kanji": "刻",
+      "grade": 6,
+      "kana": "こく",
+      "kanaRank": 53,
+      "textbookRank": 43,
+      "examples": [
+        "時刻",
+        "刻む"
+      ]
+    },
+    {
+      "kanji": "激",
+      "grade": 6,
+      "kana": "げき",
+      "kanaRank": 36,
+      "textbookRank": 44,
+      "examples": [
+        "激戦",
+        "激しい"
+      ]
+    },
+    {
+      "kanji": "簡",
+      "grade": 6,
+      "kana": "かん",
+      "kanaRank": 20,
+      "textbookRank": 45,
+      "examples": [
+        "簡単な"
+      ]
+    },
+    {
+      "kanji": "机",
+      "grade": 6,
+      "kana": "つくえ",
+      "kanaRank": 22,
+      "textbookRank": 46,
+      "examples": [
+        "机"
+      ]
+    },
+    {
+      "kanji": "難",
+      "grade": 6,
+      "kana": "なん",
+      "kanaRank": 143,
+      "textbookRank": 47,
+      "examples": [
+        "災難",
+        "難しい"
+      ]
+    },
+    {
+      "kanji": "疑",
+      "grade": 6,
+      "kana": "ぎ",
+      "kanaRank": 25,
+      "textbookRank": 48,
+      "examples": [
+        "疑問",
+        "疑う"
+      ]
+    },
+    {
+      "kanji": "銭",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 108,
+      "textbookRank": 54,
+      "examples": [
+        "釣り銭"
+      ]
+    },
+    {
+      "kanji": "勤",
+      "grade": 6,
+      "kana": "きん",
+      "kanaRank": 30,
+      "textbookRank": 55,
+      "examples": [
+        "通勤",
+        "勤める"
+      ]
+    },
+    {
+      "kanji": "諸",
+      "grade": 6,
+      "kana": "しょ",
+      "kanaRank": 87,
+      "textbookRank": 56,
+      "examples": [
+        "諸君"
+      ]
+    },
+    {
+      "kanji": "供",
+      "grade": 6,
+      "kana": "きょう",
+      "kanaRank": 27,
+      "textbookRank": 57,
+      "examples": [
+        "提供"
+      ]
+    },
+    {
+      "kanji": "収",
+      "grade": 6,
+      "kana": "しゅう",
+      "kanaRank": 76,
+      "textbookRank": 58,
+      "examples": [
+        "収入",
+        "収める"
+      ]
+    },
+    {
+      "kanji": "納",
+      "grade": 6,
+      "kana": "う",
+      "kanaRank": 146,
+      "textbookRank": 59,
+      "examples": [
+        "納税",
+        "納める"
+      ]
+    },
+    {
+      "kanji": "枚",
+      "grade": 6,
+      "kana": "まい",
+      "kanaRank": 172,
+      "textbookRank": 60,
+      "examples": [
+        "枚数"
+      ]
+    },
+    {
+      "kanji": "染",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 107,
+      "textbookRank": 61,
+      "examples": [
+        "染める"
+      ]
+    },
+    {
+      "kanji": "宣",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 103,
+      "textbookRank": 62,
+      "examples": [
+        "宣伝"
+      ]
+    },
+    {
+      "kanji": "暮",
+      "grade": 6,
+      "kana": "くれる",
+      "kanaRank": 166,
+      "textbookRank": 63,
+      "examples": [
+        "暮れる"
+      ]
+    },
+    {
+      "kanji": "探",
+      "grade": 6,
+      "kana": "たん",
+      "kanaRank": 123,
+      "textbookRank": 64,
+      "examples": [
+        "探偵",
+        "探す"
+      ]
+    },
+    {
+      "kanji": "座",
+      "grade": 6,
+      "kana": "ざ",
+      "kanaRank": 58,
+      "textbookRank": 65,
+      "examples": [
+        "座席"
+      ]
+    },
+    {
+      "kanji": "幼",
+      "grade": 6,
+      "kana": "よう",
+      "kanaRank": 181,
+      "textbookRank": 66,
+      "examples": [
+        "幼稚園",
+        "幼い"
+      ]
+    },
+    {
+      "kanji": "著",
+      "grade": 6,
+      "kana": "ちょ",
+      "kanaRank": 130,
+      "textbookRank": 67,
+      "examples": [
+        "著者"
+      ]
+    },
+    {
+      "kanji": "権",
+      "grade": 6,
+      "kana": "けん",
+      "kanaRank": 40,
+      "textbookRank": 68,
+      "examples": [
+        "権力"
+      ]
+    },
+    {
+      "kanji": "尊",
+      "grade": 6,
+      "kana": "そん",
+      "kanaRank": 119,
+      "textbookRank": 69,
+      "examples": [
+        "尊敬"
+      ]
+    },
+    {
+      "kanji": "庁",
+      "grade": 6,
+      "kana": "ちょう",
+      "kanaRank": 131,
+      "textbookRank": 70,
+      "examples": [
+        "気象庁"
+      ]
+    },
+    {
+      "kanji": "装",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 113,
+      "textbookRank": 71,
+      "examples": [
+        "服装"
+      ]
+    },
+    {
+      "kanji": "届",
+      "grade": 6,
+      "kana": "けっせきとどけ",
+      "kanaRank": 142,
+      "textbookRank": 72,
+      "examples": [
+        "欠席届け",
+        "届ける"
+      ]
+    },
+    {
+      "kanji": "沿",
+      "grade": 6,
+      "kana": "えん",
+      "kanaRank": 8,
+      "textbookRank": 73,
+      "examples": [
+        "沿岸",
+        "沿う"
+      ]
+    },
+    {
+      "kanji": "冊",
+      "grade": 6,
+      "kana": "さつ",
+      "kanaRank": 62,
+      "textbookRank": 74,
+      "examples": [
+        "別冊"
+      ]
+    },
+    {
+      "kanji": "宇",
+      "grade": 6,
+      "kana": "、う",
+      "kanaRank": 5,
+      "textbookRank": 75,
+      "examples": [
+        "宇宙船"
+      ]
+    },
+    {
+      "kanji": "宙",
+      "grade": 6,
+      "kana": "ちゅう",
+      "kanaRank": 128,
+      "textbookRank": 76,
+      "examples": [
+        "宇宙船"
+      ]
+    },
+    {
+      "kanji": "俳",
+      "grade": 6,
+      "kana": "はい",
+      "kanaRank": 152,
+      "textbookRank": 77,
+      "examples": [
+        "俳句"
+      ]
+    },
+    {
+      "kanji": "誤",
+      "grade": 6,
+      "kana": "ご",
+      "kanaRank": 46,
+      "textbookRank": 78,
+      "examples": [
+        "誤解する",
+        "誤る"
+      ]
+    },
+    {
+      "kanji": "幕",
+      "grade": 6,
+      "kana": "まく",
+      "kanaRank": 173,
+      "textbookRank": 79,
+      "examples": [
+        "開幕",
+        "江戸幕府"
+      ]
+    },
+    {
+      "kanji": "晩",
+      "grade": 6,
+      "kana": "ばん",
+      "kanaRank": 154,
+      "textbookRank": 80,
+      "examples": [
+        "朝晩"
+      ]
+    },
+    {
+      "kanji": "模",
+      "grade": 6,
+      "kana": "も",
+      "kanaRank": 176,
+      "textbookRank": 81,
+      "examples": [
+        "模様",
+        "規模"
+      ]
+    },
+    {
+      "kanji": "窓",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 111,
+      "textbookRank": 82,
+      "examples": [
+        "同窓会",
+        "窓"
+      ]
+    },
+    {
+      "kanji": "延",
+      "grade": 6,
+      "kana": "えん",
+      "kanaRank": 7,
+      "textbookRank": 83,
+      "examples": [
+        "延期する",
+        "延びる"
+      ]
+    },
+    {
+      "kanji": "論",
+      "grade": 6,
+      "kana": "ろん",
+      "kanaRank": 191,
+      "textbookRank": 84,
+      "examples": [
+        "結論"
+      ]
+    },
+    {
+      "kanji": "値",
+      "grade": 6,
+      "kana": "ち",
+      "kanaRank": 127,
+      "textbookRank": 87,
+      "examples": [
+        "価値",
+        "値段"
+      ]
+    },
+    {
+      "kanji": "源",
+      "grade": 6,
+      "kana": "げん",
+      "kanaRank": 42,
+      "textbookRank": 88,
+      "examples": [
+        "電源",
+        "源"
+      ]
+    },
+    {
+      "kanji": "退",
+      "grade": 6,
+      "kana": "たい",
+      "kanaRank": 120,
+      "textbookRank": 89,
+      "examples": [
+        "退屈",
+        "退く"
+      ]
+    },
+    {
+      "kanji": "厳",
+      "grade": 6,
+      "kana": "げん",
+      "kanaRank": 43,
+      "textbookRank": 90,
+      "examples": [
+        "厳密",
+        "厳しい"
+      ]
+    },
+    {
+      "kanji": "優",
+      "grade": 6,
+      "kana": "ゆう",
+      "kanaRank": 179,
+      "textbookRank": 91,
+      "examples": [
+        "優勝する"
+      ]
+    },
+    {
+      "kanji": "推",
+      "grade": 6,
+      "kana": "すい",
+      "kanaRank": 97,
+      "textbookRank": 92,
+      "examples": [
+        "推理する"
+      ]
+    },
+    {
+      "kanji": "貴",
+      "grade": 6,
+      "kana": "き",
+      "kanaRank": 24,
+      "textbookRank": 93,
+      "examples": [
+        "貴金属"
+      ]
+    },
+    {
+      "kanji": "策",
+      "grade": 6,
+      "kana": "さく",
+      "kanaRank": 61,
+      "textbookRank": 94,
+      "examples": [
+        "策略"
+      ]
+    },
+    {
+      "kanji": "縮",
+      "grade": 6,
+      "kana": "しゅく",
+      "kanaRank": 82,
+      "textbookRank": 95,
+      "examples": [
+        "短縮",
+        "縮む"
+      ]
+    },
+    {
+      "kanji": "棒",
+      "grade": 6,
+      "kana": "ぼう",
+      "kanaRank": 171,
+      "textbookRank": 96,
+      "examples": [
+        "棒グラフ"
+      ]
+    },
+    {
+      "kanji": "熟",
+      "grade": 6,
+      "kana": "じゅく",
+      "kanaRank": 83,
+      "textbookRank": 97,
+      "examples": [
+        "熟語"
+      ]
+    },
+    {
+      "kanji": "尺",
+      "grade": 6,
+      "kana": "しゃく",
+      "kanaRank": 73,
+      "textbookRank": 98,
+      "examples": [
+        "尺八"
+      ]
+    },
+    {
+      "kanji": "寸",
+      "grade": 6,
+      "kana": "すん",
+      "kanaRank": 98,
+      "textbookRank": 99,
+      "examples": [
+        "寸法"
+      ]
+    },
+    {
+      "kanji": "揮",
+      "grade": 6,
+      "kana": "き",
+      "kanaRank": 23,
+      "textbookRank": 100,
+      "examples": [
+        "発揮する"
+      ]
+    },
+    {
+      "kanji": "痛",
+      "grade": 6,
+      "kana": "つう",
+      "kanaRank": 136,
+      "textbookRank": 101,
+      "examples": [
+        "頭痛",
+        "痛い"
+      ]
+    },
+    {
+      "kanji": "批",
+      "grade": 6,
+      "kana": "ひ",
+      "kanaRank": 156,
+      "textbookRank": 102,
+      "examples": [
+        "批判する"
+      ]
+    },
+    {
+      "kanji": "傷",
+      "grade": 6,
+      "kana": "しょう",
+      "kanaRank": 91,
+      "textbookRank": 103,
+      "examples": [
+        "負傷する",
+        "傷"
+      ]
+    },
+    {
+      "kanji": "若",
+      "grade": 6,
+      "kana": "わかい",
+      "kanaRank": 74,
+      "textbookRank": 104,
+      "examples": [
+        "若者",
+        "若い"
+      ]
+    },
+    {
+      "kanji": "閉",
+      "grade": 6,
+      "kana": "へい",
+      "kanaRank": 163,
+      "textbookRank": 105,
+      "examples": [
+        "閉会式",
+        "閉じる",
+        "閉める"
+      ]
+    },
+    {
+      "kanji": "遺",
+      "grade": 6,
+      "kana": "い",
+      "kanaRank": 3,
+      "textbookRank": 106,
+      "examples": [
+        "遺伝"
+      ]
+    },
+    {
+      "kanji": "翌",
+      "grade": 6,
+      "kana": "よく",
+      "kanaRank": 183,
+      "textbookRank": 107,
+      "examples": [
+        "翌日"
+      ]
+    },
+    {
+      "kanji": "縦",
+      "grade": 6,
+      "kana": "じゅう",
+      "kanaRank": 81,
+      "textbookRank": 108,
+      "examples": [
+        "縦断する",
+        "縦"
+      ]
+    },
+    {
+      "kanji": "誠",
+      "grade": 6,
+      "kana": "せい",
+      "kanaRank": 101,
+      "textbookRank": 111,
+      "examples": [
+        "誠実な"
+      ]
+    },
+    {
+      "kanji": "敵",
+      "grade": 6,
+      "kana": "てき",
+      "kanaRank": 137,
+      "textbookRank": 112,
+      "examples": [
+        "敵味方"
+      ]
+    },
+    {
+      "kanji": "蚕",
+      "grade": 6,
+      "kana": "さん",
+      "kanaRank": 63,
+      "textbookRank": 113,
+      "examples": [
+        "養蚕",
+        "蚕"
+      ]
+    },
+    {
+      "kanji": "己",
+      "grade": 6,
+      "kana": "こ",
+      "kanaRank": 44,
+      "textbookRank": 114,
+      "examples": [
+        "自己紹介"
+      ]
+    },
+    {
+      "kanji": "除",
+      "grade": 6,
+      "kana": "じょ",
+      "kanaRank": 88,
+      "textbookRank": 115,
+      "examples": [
+        "削除",
+        "除く"
+      ]
+    },
+    {
+      "kanji": "仁",
+      "grade": 6,
+      "kana": "じん",
+      "kanaRank": 95,
+      "textbookRank": 116,
+      "examples": [
+        "仁義"
+      ]
+    },
+    {
+      "kanji": "泉",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 105,
+      "textbookRank": 117,
+      "examples": [
+        "温泉",
+        "泉"
+      ]
+    },
+    {
+      "kanji": "裏",
+      "grade": 6,
+      "kana": "うら",
+      "kanaRank": 187,
+      "textbookRank": 118,
+      "examples": [
+        "裏口"
+      ]
+    },
+    {
+      "kanji": "系",
+      "grade": 6,
+      "kana": "けい",
+      "kanaRank": 32,
+      "textbookRank": 119,
+      "examples": [
+        "太陽系"
+      ]
+    },
+    {
+      "kanji": "盟",
+      "grade": 6,
+      "kana": "めい",
+      "kanaRank": 175,
+      "textbookRank": 120,
+      "examples": [
+        "同盟国"
+      ]
+    },
+    {
+      "kanji": "欲",
+      "grade": 6,
+      "kana": "よく",
+      "kanaRank": 182,
+      "textbookRank": 121,
+      "examples": [
+        "食欲"
+      ]
+    },
+    {
+      "kanji": "株",
+      "grade": 6,
+      "kana": "かぶ",
+      "kanaRank": 16,
+      "textbookRank": 122,
+      "examples": [
+        "株式会社"
+      ]
+    },
+    {
+      "kanji": "善",
+      "grade": 6,
+      "kana": "ぜん",
+      "kanaRank": 109,
+      "textbookRank": 123,
+      "examples": [
+        "善悪",
+        "善い"
+      ]
+    },
+    {
+      "kanji": "班",
+      "grade": 6,
+      "kana": "はん",
+      "kanaRank": 153,
+      "textbookRank": 124,
+      "examples": [
+        "班長"
+      ]
+    },
+    {
+      "kanji": "危",
+      "grade": 6,
+      "kana": "き",
+      "kanaRank": 21,
+      "textbookRank": 125,
+      "examples": [
+        "危険",
+        "危ない"
+      ]
+    },
+    {
+      "kanji": "割",
+      "grade": 6,
+      "kana": "わる",
+      "kanaRank": 15,
+      "textbookRank": 126,
+      "examples": [
+        "割り算",
+        "割る",
+        "割"
+      ]
+    },
+    {
+      "kanji": "否",
+      "grade": 6,
+      "kana": "ひ",
+      "kanaRank": 155,
+      "textbookRank": 127,
+      "examples": [
+        "否定する"
+      ]
+    },
+    {
+      "kanji": "至",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 64,
+      "textbookRank": 128,
+      "examples": [
+        "大至急",
+        "至る"
+      ]
+    },
+    {
+      "kanji": "宅",
+      "grade": 6,
+      "kana": "たく",
+      "kanaRank": 121,
+      "textbookRank": 129,
+      "examples": [
+        "住宅"
+      ]
+    },
+    {
+      "kanji": "糖",
+      "grade": 6,
+      "kana": "とう",
+      "kanaRank": 141,
+      "textbookRank": 130,
+      "examples": [
+        "砂糖"
+      ]
+    },
+    {
+      "kanji": "卵",
+      "grade": 6,
+      "kana": "たまご",
+      "kanaRank": 185,
+      "textbookRank": 132,
+      "examples": [
+        "卵"
+      ]
+    },
+    {
+      "kanji": "乳",
+      "grade": 6,
+      "kana": "にゅう",
+      "kanaRank": 144,
+      "textbookRank": 133,
+      "examples": [
+        "牛乳",
+        "乳"
+      ]
+    },
+    {
+      "kanji": "創",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 112,
+      "textbookRank": 134,
+      "examples": [
+        "創立",
+        "創る"
+      ]
+    },
+    {
+      "kanji": "奏",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 110,
+      "textbookRank": 135,
+      "examples": [
+        "演奏会"
+      ]
+    },
+    {
+      "kanji": "誕",
+      "grade": 6,
+      "kana": "たん",
+      "kanaRank": 124,
+      "textbookRank": 136,
+      "examples": [
+        "誕生日"
+      ]
+    },
+    {
+      "kanji": "困",
+      "grade": 6,
+      "kana": "こん",
+      "kanaRank": 56,
+      "textbookRank": 137,
+      "examples": [
+        "困難",
+        "困る"
+      ]
+    },
+    {
+      "kanji": "看",
+      "grade": 6,
+      "kana": "かん",
+      "kanaRank": 19,
+      "textbookRank": 138,
+      "examples": [
+        "看病"
+      ]
+    },
+    {
+      "kanji": "筋",
+      "grade": 6,
+      "kana": "きん",
+      "kanaRank": 31,
+      "textbookRank": 139,
+      "examples": [
+        "筋肉",
+        "筋"
+      ]
+    },
+    {
+      "kanji": "盛",
+      "grade": 6,
+      "kana": "もる",
+      "kanaRank": 99,
+      "textbookRank": 140,
+      "examples": [
+        "盛る"
+      ]
+    },
+    {
+      "kanji": "骨",
+      "grade": 6,
+      "kana": "こつ",
+      "kanaRank": 55,
+      "textbookRank": 141,
+      "examples": [
+        "鉄骨",
+        "骨"
+      ]
+    },
+    {
+      "kanji": "巻",
+      "grade": 6,
+      "kana": "かん",
+      "kanaRank": 18,
+      "textbookRank": 142,
+      "examples": [
+        "巻末",
+        "巻物",
+        "巻く"
+      ]
+    },
+    {
+      "kanji": "宝",
+      "grade": 6,
+      "kana": "ほう",
+      "kanaRank": 167,
+      "textbookRank": 143,
+      "examples": [
+        "宝石",
+        "宝"
+      ]
+    },
+    {
+      "kanji": "郷",
+      "grade": 6,
+      "kana": "きょう",
+      "kanaRank": 29,
+      "textbookRank": 144,
+      "examples": [
+        "生まれ故郷"
+      ]
+    },
+    {
+      "kanji": "敬",
+      "grade": 6,
+      "kana": "けい",
+      "kanaRank": 33,
+      "textbookRank": 145,
+      "examples": [
+        "尊敬",
+        "敬う"
+      ]
+    },
+    {
+      "kanji": "秘",
+      "grade": 6,
+      "kana": "ひ",
+      "kanaRank": 157,
+      "textbookRank": 146,
+      "examples": [
+        "秘密"
+      ]
+    },
+    {
+      "kanji": "聖",
+      "grade": 6,
+      "kana": "せい",
+      "kanaRank": 100,
+      "textbookRank": 147,
+      "examples": [
+        "聖火リレー"
+      ]
+    },
+    {
+      "kanji": "絹",
+      "grade": 6,
+      "kana": "きぬ",
+      "kanaRank": 39,
+      "textbookRank": 148,
+      "examples": [
+        "絹糸"
+      ]
+    },
+    {
+      "kanji": "拝",
+      "grade": 6,
+      "kana": "ハイ",
+      "kanaRank": 149,
+      "textbookRank": 149,
+      "examples": [
+        "拝見する",
+        "拝む"
+      ]
+    },
+    {
+      "kanji": "鋼",
+      "grade": 6,
+      "kana": "こう",
+      "kanaRank": 52,
+      "textbookRank": 150,
+      "examples": [
+        "鉄鋼業"
+      ]
+    },
+    {
+      "kanji": "亡",
+      "grade": 6,
+      "kana": "ぼう",
+      "kanaRank": 169,
+      "textbookRank": 151,
+      "examples": [
+        "死亡する",
+        "亡くなる"
+      ]
+    },
+    {
+      "kanji": "干",
+      "grade": 6,
+      "kana": "かん",
+      "kanaRank": 17,
+      "textbookRank": 152,
+      "examples": [
+        "干ばつ",
+        "干す"
+      ]
+    },
+    {
+      "kanji": "衆",
+      "grade": 6,
+      "kana": "しゅう",
+      "kanaRank": 79,
+      "textbookRank": 153,
+      "examples": [
+        "衆議院"
+      ]
+    },
+    {
+      "kanji": "郵",
+      "grade": 6,
+      "kana": "ゆう",
+      "kanaRank": 178,
+      "textbookRank": 154,
+      "examples": [
+        "郵便"
+      ]
+    },
+    {
+      "kanji": "賃",
+      "grade": 6,
+      "kana": "ちん",
+      "kanaRank": 135,
+      "textbookRank": 155,
+      "examples": [
+        "家賃"
+      ]
+    },
+    {
+      "kanji": "孝",
+      "grade": 6,
+      "kana": "こう",
+      "kanaRank": 48,
+      "textbookRank": 156,
+      "examples": [
+        "親不孝"
+      ]
+    },
+    {
+      "kanji": "預",
+      "grade": 6,
+      "kana": "よ",
+      "kanaRank": 180,
+      "textbookRank": 157,
+      "examples": [
+        "預金",
+        "預ける"
+      ]
+    },
+    {
+      "kanji": "穀",
+      "grade": 6,
+      "kana": "こく",
+      "kanaRank": 54,
+      "textbookRank": 158,
+      "examples": [
+        "穀物"
+      ]
+    },
+    {
+      "kanji": "俵",
+      "grade": 6,
+      "kana": "ひょう",
+      "kanaRank": 158,
+      "textbookRank": 159,
+      "examples": [
+        "土俵",
+        "俵"
+      ]
+    },
+    {
+      "kanji": "暖",
+      "grade": 6,
+      "kana": "だん",
+      "kanaRank": 126,
+      "textbookRank": 162,
+      "examples": [
+        "暖房",
+        "暖かい冬"
+      ]
+    },
+    {
+      "kanji": "詞",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 68,
+      "textbookRank": 163,
+      "examples": [
+        "形容詞"
+      ]
+    },
+    {
+      "kanji": "朗",
+      "grade": 6,
+      "kana": "ろう",
+      "kanaRank": 190,
+      "textbookRank": 164,
+      "examples": [
+        "朗読"
+      ]
+    },
+    {
+      "kanji": "胸",
+      "grade": 6,
+      "kana": "きょう",
+      "kanaRank": 28,
+      "textbookRank": 165,
+      "examples": [
+        "度胸",
+        "胸"
+      ]
+    },
+    {
+      "kanji": "片",
+      "grade": 6,
+      "kana": "かた",
+      "kanaRank": 164,
+      "textbookRank": 166,
+      "examples": [
+        "片方"
+      ]
+    },
+    {
+      "kanji": "劇",
+      "grade": 6,
+      "kana": "げき",
+      "kanaRank": 35,
+      "textbookRank": 167,
+      "examples": [
+        "演劇"
+      ]
+    },
+    {
+      "kanji": "将",
+      "grade": 6,
+      "kana": "しょう",
+      "kanaRank": 90,
+      "textbookRank": 168,
+      "examples": [
+        "将来"
+      ]
+    },
+    {
+      "kanji": "皇",
+      "grade": 6,
+      "kana": "こう",
+      "kanaRank": 49,
+      "textbookRank": 169,
+      "examples": [
+        "皇太子"
+      ]
+    },
+    {
+      "kanji": "后",
+      "grade": 6,
+      "kana": "ごう",
+      "kanaRank": 47,
+      "textbookRank": 170,
+      "examples": [
+        "皇后"
+      ]
+    },
+    {
+      "kanji": "陛",
+      "grade": 6,
+      "kana": "へい",
+      "kanaRank": 162,
+      "textbookRank": 171,
+      "examples": [
+        "天皇陛下"
+      ]
+    },
+    {
+      "kanji": "憲",
+      "grade": 6,
+      "kana": "けん",
+      "kanaRank": 41,
+      "textbookRank": 172,
+      "examples": [
+        "憲法記念日"
+      ]
+    },
+    {
+      "kanji": "党",
+      "grade": 6,
+      "kana": "とう",
+      "kanaRank": 140,
+      "textbookRank": 173,
+      "examples": [
+        "与党野党"
+      ]
+    },
+    {
+      "kanji": "閣",
+      "grade": 6,
+      "kana": "かく",
+      "kanaRank": 14,
+      "textbookRank": 174,
+      "examples": [
+        "天守閣"
+      ]
+    },
+    {
+      "kanji": "革",
+      "grade": 6,
+      "kana": "かく",
+      "kanaRank": 13,
+      "textbookRank": 175,
+      "examples": [
+        "改革"
+      ]
+    },
+    {
+      "kanji": "宗",
+      "grade": 6,
+      "kana": "しゅう",
+      "kanaRank": 77,
+      "textbookRank": 176,
+      "examples": [
+        "宗教"
+      ]
+    },
+    {
+      "kanji": "垂",
+      "grade": 6,
+      "kana": "すい",
+      "kanaRank": 96,
+      "textbookRank": 177,
+      "examples": [
+        "垂直",
+        "垂れる"
+      ]
+    },
+    {
+      "kanji": "層",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 114,
+      "textbookRank": 178,
+      "examples": [
+        "高層ビル"
+      ]
+    },
+    {
+      "kanji": "磁",
+      "grade": 6,
+      "kana": "じ",
+      "kanaRank": 70,
+      "textbookRank": 179,
+      "examples": [
+        "磁石"
+      ]
+    },
+    {
+      "kanji": "操",
+      "grade": 6,
+      "kana": "そう",
+      "kanaRank": 115,
+      "textbookRank": 180,
+      "examples": [
+        "体操服"
+      ]
+    },
+    {
+      "kanji": "補",
+      "grade": 6,
+      "kana": "ほ",
+      "kanaRank": 165,
+      "textbookRank": 181,
+      "examples": [
+        "補助",
+        "補う"
+      ]
+    },
+    {
+      "kanji": "担",
+      "grade": 6,
+      "kana": "たん",
+      "kanaRank": 122,
+      "textbookRank": 182,
+      "examples": [
+        "担任"
+      ]
+    },
+    {
+      "kanji": "姿",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 66,
+      "textbookRank": 183,
+      "examples": [
+        "姿勢",
+        "姿"
+      ]
+    },
+    {
+      "kanji": "討",
+      "grade": 6,
+      "kana": "とう",
+      "kanaRank": 139,
+      "textbookRank": 184,
+      "examples": [
+        "討論会"
+      ]
+    },
+    {
+      "kanji": "専",
+      "grade": 6,
+      "kana": "せん",
+      "kanaRank": 104,
+      "textbookRank": 185,
+      "examples": [
+        "専門"
+      ]
+    },
+    {
+      "kanji": "潮",
+      "grade": 6,
+      "kana": "ちょう",
+      "kanaRank": 134,
+      "textbookRank": 186,
+      "examples": [
+        "満潮",
+        "潮"
+      ]
+    },
+    {
+      "kanji": "針",
+      "grade": 6,
+      "kana": "しん",
+      "kanaRank": 94,
+      "textbookRank": 187,
+      "examples": [
+        "方針",
+        "針"
+      ]
+    },
+    {
+      "kanji": "穴",
+      "grade": 6,
+      "kana": "あな",
+      "kanaRank": 37,
+      "textbookRank": 188,
+      "examples": [
+        "落とし穴"
+      ]
+    },
+    {
+      "kanji": "灰",
+      "grade": 6,
+      "kana": "はい",
+      "kanaRank": 11,
+      "textbookRank": 189,
+      "examples": [
+        "灰色"
+      ]
+    },
+    {
+      "kanji": "奮",
+      "grade": 6,
+      "kana": "ふん",
+      "kanaRank": 160,
+      "textbookRank": 190,
+      "examples": [
+        "興奮",
+        "奮う"
+      ]
+    },
+    {
+      "kanji": "済",
+      "grade": 6,
+      "kana": "さい",
+      "kanaRank": 59,
+      "textbookRank": 191,
+      "examples": [
+        "救済する",
+        "済む"
+      ]
+    },
+    {
+      "kanji": "砂",
+      "grade": 6,
+      "kana": "さ",
+      "kanaRank": 57,
+      "textbookRank": 2,
+      "examples": [
+        "砂糖",
+        "砂"
+      ]
+    },
+    {
+      "kanji": "腹",
+      "grade": 6,
+      "kana": "ふく",
+      "kanaRank": 159,
+      "textbookRank": 3,
+      "examples": [
+        "空腹",
+        "腹"
+      ]
+    },
+    {
+      "kanji": "段",
+      "grade": 6,
+      "kana": "だん",
+      "kanaRank": 125,
+      "textbookRank": 4,
+      "examples": [
+        "値段"
+      ]
+    },
+    {
+      "kanji": "異",
+      "grade": 6,
+      "kana": "い",
+      "kanaRank": 2,
+      "textbookRank": 9,
+      "examples": [
+        "異国",
+        "異なる"
+      ]
+    },
+    {
+      "kanji": "純",
+      "grade": 6,
+      "kana": "じゅん",
+      "kanaRank": 84,
+      "textbookRank": 10,
+      "examples": [
+        "単純"
+      ]
+    },
+    {
+      "kanji": "域",
+      "grade": 6,
+      "kana": "いき",
+      "kanaRank": 4,
+      "textbookRank": 16,
+      "examples": [
+        "地域"
+      ]
+    },
+    {
+      "kanji": "誌",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 69,
+      "textbookRank": 17,
+      "examples": [
+        "雑誌"
+      ]
+    },
+    {
+      "kanji": "映",
+      "grade": 6,
+      "kana": "えい",
+      "kanaRank": 6,
+      "textbookRank": 18,
+      "examples": [
+        "映画",
+        "映る"
+      ]
+    },
+    {
+      "kanji": "拡",
+      "grade": 6,
+      "kana": "かく",
+      "kanaRank": 12,
+      "textbookRank": 19,
+      "examples": [
+        "拡大"
+      ]
+    },
+    {
+      "kanji": "展",
+      "grade": 6,
+      "kana": "てん",
+      "kanaRank": 138,
+      "textbookRank": 20,
+      "examples": [
+        "発展"
+      ]
+    },
+    {
+      "kanji": "私",
+      "grade": 6,
+      "kana": "し",
+      "kanaRank": 65,
+      "textbookRank": 38,
+      "examples": [
+        "私生活",
+        "私"
+      ]
+    },
+    {
+      "kanji": "密",
+      "grade": 6,
+      "kana": "みつ",
+      "kanaRank": 174,
+      "textbookRank": 39,
+      "examples": [
+        "秘密"
+      ]
+    },
+    {
+      "kanji": "券",
+      "grade": 6,
+      "kana": "けん",
+      "kanaRank": 38,
+      "textbookRank": 49,
+      "examples": [
+        "乗車券"
+      ]
+    },
+    {
+      "kanji": "障",
+      "grade": 6,
+      "kana": "しょう",
+      "kanaRank": 92,
+      "textbookRank": 50,
+      "examples": [
+        "障害物"
+      ]
+    },
+    {
+      "kanji": "派",
+      "grade": 6,
+      "kana": "は",
+      "kanaRank": 148,
+      "textbookRank": 51,
+      "examples": [
+        "特派員"
+      ]
+    },
+    {
+      "kanji": "警",
+      "grade": 6,
+      "kana": "けい",
+      "kanaRank": 34,
+      "textbookRank": 52,
+      "examples": [
+        "警察"
+      ]
+    },
+    {
+      "kanji": "署",
+      "grade": 6,
+      "kana": "しょ",
+      "kanaRank": 86,
+      "textbookRank": 53,
+      "examples": [
+        "警察署"
+      ]
+    },
+    {
+      "kanji": "樹",
+      "grade": 6,
+      "kana": "じゅ",
+      "kanaRank": 75,
+      "textbookRank": 85,
+      "examples": [
+        "樹木"
+      ]
+    },
+    {
+      "kanji": "覧",
+      "grade": 6,
+      "kana": "らん",
+      "kanaRank": 186,
+      "textbookRank": 86,
+      "examples": [
+        "博覧会"
+      ]
+    },
+    {
+      "kanji": "頂",
+      "grade": 6,
+      "kana": "ちょう",
+      "kanaRank": 132,
+      "textbookRank": 109,
+      "examples": [
+        "頂上",
+        "頂",
+        "頂く"
+      ]
+    },
+    {
+      "kanji": "忠",
+      "grade": 6,
+      "kana": "ちゅう",
+      "kanaRank": 129,
+      "textbookRank": 110,
+      "examples": [
+        "忠実"
+      ]
+    },
+    {
+      "kanji": "紅",
+      "grade": 6,
+      "kana": "こう",
+      "kanaRank": 50,
+      "textbookRank": 131,
+      "examples": [
+        "紅茶",
+        "紅"
+      ]
+    },
+    {
+      "kanji": "訳",
+      "grade": 6,
+      "kana": "やく",
+      "kanaRank": 177,
+      "textbookRank": 160,
+      "examples": [
+        "通訳",
+        "訳"
+      ]
+    },
+    {
+      "kanji": "忘",
+      "grade": 6,
+      "kana": "わすれる",
+      "kanaRank": 170,
+      "textbookRank": 161,
+      "examples": [
+        "忘れる"
+      ]
+    }
+  ]
+}
