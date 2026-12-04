@@ -1,9 +1,14 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4DA5D9"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=7"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=7" defer></script><script src="app.js?v=7" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#267F7B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="漢字の読み分け">
+<link rel="icon" href="icons/tab-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png" sizes="180x180">
+<link rel="manifest" href="app.webmanifest"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=8"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=7" defer></script><script src="app.js?v=7" defer></script></head>
 <body data-mode="flashcards">
 <div class="shell" id="app">
- <header class="top"><div class="brand"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=7">教材画面に戻る</a></header>
+ <header class="top"><div class="brand"><img class="brand-icon" src="icons/tab-48.png" alt="" width="48" height="48"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=8">教材画面に戻る</a></header>
  <p id="loadStatus" role="status">教材を読み込んでいます…</p>
  <main id="main" hidden>
  <p id="rosterNotice" class="print-error" role="status" hidden></p>
@@ -22,7 +27,7 @@
  <div class="section-line"><h2 id="chooseTitle">練習セットを作る</h2><button id="cancelSet" type="button">一覧に戻る</button><span class="muted" id="catalogCount"></span></div>
  <form class="toolbar" id="setForm"><label>セット名 <input class="field" id="setName" maxlength="60" required></label></form><p id="setNotice" class="print-error" role="status" hidden></p>
  <div class="toolbar"><input class="field grow" id="search" type="search" placeholder="漢字・ことば・読みで検索" aria-label="漢字・ことば・読みで検索"><label>学年 <select id="grade"><option value="0">すべて</option><option value="1">1年生</option><option value="2">2年生</option><option value="3">3年生</option><option value="4">4年生</option><option value="5">5年生</option><option value="6">6年生</option></select></label><label>並び順 <select id="sort"><option value="kana">音読み五十音順</option><option value="textbook">教科書順</option></select></label></div>
- <div class="toolbar"><label class="check"><input id="registered" type="checkbox" checked>教材がある漢字だけ</label><span class="legend">青：教材あり ／ 白：未登録</span></div>
+ <div class="toolbar"><label class="check"><input id="registered" type="checkbox" checked>教材がある漢字だけ</label><span class="legend">青緑：教材あり ／ 白：未登録</span></div>
  <div class="toolbar"><span id="resultCount" role="status" class="count"></span><button id="selectVisible">表示中の教材をすべて選択</button><button id="clear">選択を解除</button></div>
  <div class="kanji-grid" id="catalog"></div>
  <div class="selection-head"><h3>選んだ教材 <span id="selectedCount" class="count" aria-live="polite"></span></h3><ul id="selection" class="selection selected-chips"></ul></div>
