@@ -5,10 +5,10 @@
 <meta name="apple-mobile-web-app-title" content="漢字の読み分け">
 <link rel="icon" href="icons/tab-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png" sizes="180x180">
-<link rel="manifest" href="app.webmanifest"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=8"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=7" defer></script><script src="app.js?v=7" defer></script></head>
+<link rel="manifest" href="app.webmanifest"><title>漢字の読み分け フラッシュカード</title><link rel="stylesheet" href="styles.css?v=9"><style id="pageStyle">@page{size:A4 portrait;margin:0}</style><script src="flashcards.js?v=9" defer></script><script src="app.js?v=9" defer></script></head>
 <body data-mode="flashcards">
 <div class="shell" id="app">
- <header class="top"><div class="brand"><img class="brand-icon" src="icons/tab-48.png" alt="" width="48" height="48"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=8">教材画面に戻る</a></header>
+ <header class="top"><div class="brand"><img class="brand-icon" src="icons/tab-48.png" alt="" width="48" height="48"><h1>フラッシュカード</h1></div><a class="open-flashcards primary" href="index.html?v=9">教材画面に戻る</a></header>
  <p id="loadStatus" role="status">教材を読み込んでいます…</p>
  <main id="main" hidden>
  <p id="rosterNotice" class="print-error" role="status" hidden></p>
@@ -22,7 +22,7 @@
   <section class="panel" aria-labelledby="setsTitle"><div class="section-line"><h2 id="setsTitle">練習セット</h2><button class="primary" id="newSet" disabled>セットを作る</button></div><div id="setsList" class="practice-sets"></div></section>
   <details class="panel" id="oldHistory" hidden><summary>以前のヒント記録（生徒・セットの登録前）</summary><ul id="oldRecords"></ul></details>
  </div>
- <section class="panel" id="setRecordsPanel" hidden><div class="section-line"><h2 id="setRecordsTitle" tabindex="-1">ヒントの記録</h2><button id="closeRecords">一覧に戻る</button></div><label>表示 <select id="recordScope"><option value="latest">前回の練習</option><option value="all">すべての練習</option></select></label><div id="setRecords"></div><fieldset class="hint-print-options" id="hintPrintOptions" hidden><legend>ヒントを使ったカードを印刷</legend><div id="hintPrintChoices"></div><div class="toolbar"><label>用紙 <select id="hintPrintPaper"><option value="portrait">A4 縦</option><option value="landscape">A4 横</option></select></label><button id="hintPrint" class="primary" type="button">印刷プレビュー</button></div></fieldset></section>
+ <section class="panel" id="setRecordsPanel" hidden><div class="section-line"><h2 id="setRecordsTitle" tabindex="-1">ヒントの記録</h2><button id="closeRecords">一覧に戻る</button></div><label>表示 <select id="recordScope"><option value="latest">前回の練習</option><option value="all">すべての練習</option></select></label><div id="setRecords"></div><fieldset class="hint-print-options" id="hintPrintOptions" hidden><legend>ヒントを使ったカードを印刷</legend><div id="hintPrintChoices"></div><div class="toolbar"><label>用紙 <select id="hintPrintPaper"><option value="portrait">A4 縦</option><option value="landscape">A4 横</option></select></label><label>1ページに載せる教材数 <select id="hintPrintPerPage"><option value="auto">自動（収まる分だけ）</option><option value="1">1教材ずつ</option><option value="2">最大2教材</option><option value="3">最大3教材</option><option value="4" selected>最大4教材</option></select></label><button id="hintPrint" class="primary" type="button">印刷プレビュー</button></div></fieldset></section>
  <section class="panel" id="setEditor" aria-labelledby="chooseTitle" hidden>
  <div class="section-line"><h2 id="chooseTitle">練習セットを作る</h2><button id="cancelSet" type="button">一覧に戻る</button><span class="muted" id="catalogCount"></span></div>
  <form class="toolbar" id="setForm"><label>セット名 <input class="field" id="setName" maxlength="60" required></label></form><p id="setNotice" class="print-error" role="status" hidden></p>

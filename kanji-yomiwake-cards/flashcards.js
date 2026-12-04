@@ -275,7 +275,8 @@ window.startFlashcardRoster = ({ byId, escape, chooseMaterials, startPractice, s
   const ids=[...$('hintPrintChoices').querySelectorAll('input:checked')].map(input=>input.value);
   if(!set||!ids.length)return;
   editSettings(set.settings);
-  openPreview(ids,{studentName:student.name,orientation:$('hintPrintPaper').value,focus:$('hintPrint')});
+  const pageCountSetting=$('hintPrintPerPage').value;
+  openPreview(ids,{studentName:student.name,orientation:$('hintPrintPaper').value,focus:$('hintPrint'),pageCountSetting,compact:pageCountSetting==='4'});
  };
  window.addEventListener('storage', event => {
   if (event.key !== storageKey) return;

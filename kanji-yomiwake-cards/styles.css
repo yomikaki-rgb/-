@@ -57,4 +57,16 @@
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-icon{display:block;width:48px;height:48px;border-radius:11px;flex:none}
 .brand h1{line-height:1.25}
+.paper.paper-compact{padding:9mm 10mm}
+.paper-compact .paper-header{height:17mm;padding-bottom:2mm}
+.paper-compact .paper-header h2{font-size:15pt;margin:0 0 1mm}
+.paper-compact .paper-content{height:calc(var(--page-height) - 38mm);padding-top:1mm}
+.paper-compact .reading-card{padding:2mm 0 2.5mm}
+.paper-compact .card-head{margin:0 0 0.5mm}
+.paper-compact .target-glyph{font-size:14pt}
+.paper-compact .reading-body{gap:3mm}
+.paper-compact .sentence{padding:2mm 1.5mm;line-height:1.8}
+.paper-compact .illustration{width:26mm}
+.paper-compact .vertical .sentence{height:44mm;padding:2mm 6mm 2mm 2mm;line-height:1.85}
+.paper-compact .vertical .text-wrap{height:47mm}
 @media(max-width:650px){.top{padding:10px 12px;gap:10px}.brand{gap:9px}.brand-icon{width:40px;height:40px}.brand h1{font-size:clamp(21px,5.5vw,28px)}}
