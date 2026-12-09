@@ -73,8 +73,7 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
     play.disabled=!hasLines || Boolean(job) || !window.speechSynthesis;
     $('read-edit').hidden=!ready;
     $('read-edit').disabled=editing || Boolean(job);
-    $('read-ocr').textContent=hasLines || current?.recognized ? 'このページを読み取り直す' : '文字認識';
-    $('read-ocr').hidden=!ready || Boolean(job);
+    $('read-ocr').disabled=!ready || Boolean(job);
     $('read-ocr-all').hidden=!ready || current.source.count<2 || Boolean(job);
     $('read-cancel').hidden=!job;
     $('save-reading-open').disabled=!ready || Boolean(job) || editing;
@@ -151,7 +150,7 @@ export function wireReading({pickMode,readSaved,readMarks,saveLines,confirmOcr,b
       const data=await pageReading(entry.source,entry.id,entry.page);
       if (current!==entry || entry.lines!==null) return;
       Object.assign(entry,data);
-      if (!job) message=entry.lines.length ? '' : '画像の文字を読むには「文字認識」を押してください。初回は約170 MBを取得します。';
+      if (!job) message=entry.lines.length ? '' : '画像の文字を読むには「このページを読み取り直す」を押してください。初回は約170 MBを取得します。';
     } catch (_error) {
       if (current!==entry || entry.lines!==null) return;
       entry.lines=[];
