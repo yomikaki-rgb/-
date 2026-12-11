@@ -72,35 +72,51 @@ export function closestReadingLine(lines,[x,y],cam) {
   return selected;
 }
 
+const CANCEL_GRACE_MS=300;
+const CANCEL_WAIT_LIMIT_MS=1200;
+
 export class ReadAloud {
   constructor(engine, utterance, onChange) {
     this.engine=engine;
     this.utterance=utterance;
     this.onChange=onChange;
     this.session=null;
+    this.cancelledAt=-Infinity;
   }
   begin(lines,index,rate,width,height) {
     const active=Boolean(this.session);
     const stale=this.engine?.speaking || this.engine?.pending || this.engine?.paused;
     this.stop();
-    if (!active && stale) this.resetEngine();
+    if (!active && stale && Date.now()-this.cancelledAt>=CANCEL_WAIT_LIMIT_MS) this.resetEngine();
     const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
     if (!voices.length) return false;
     const phrases=kikuSpeech(toKikuBlocks(lines,width,height),false,index,false);
     this.session={phrases,index:0,rate,voices,preferred:new Map()};
-    this.next();
+    const elapsed=Date.now()-this.cancelledAt;
+    if (phrases.length && (elapsed<CANCEL_GRACE_MS || (elapsed<CANCEL_WAIT_LIMIT_MS && stale))) this.onChange(phrases[0].line);
+    this.afterCancel(()=>this.next());
     return true;
   }
   resetEngine() {
+    this.cancelledAt=Date.now();
     this.engine?.cancel();
     if (this.engine?.paused) this.engine.resume?.();
+  }
+  afterCancel(start) {
+    const session=this.session;
+    const elapsed=Date.now()-this.cancelledAt;
+    const busy=this.engine?.speaking || this.engine?.pending || this.engine?.paused;
+    if (elapsed<CANCEL_GRACE_MS || (elapsed<CANCEL_WAIT_LIMIT_MS && busy)) {
+      const delay=elapsed<CANCEL_GRACE_MS ? CANCEL_GRACE_MS-elapsed : 50;
+      this.timer=setTimeout(()=>{ if (this.session===session) this.afterCancel(start); },delay);
+    } else start();
   }
   stop() {
     if (!this.session) return;
     this.session=null;
     clearTimeout(this.timer);
+    if (this.phrase) this.resetEngine();
     this.phrase=null;
-    this.resetEngine();
     this.onChange(null);
   }
   next(retried=false,unavailable=null) {
@@ -143,7 +159,7 @@ export class ReadAloud {
       this.resetEngine();
       const voices=this.engine.getVoices().filter(option=>option.localService===true);
       if (voices.length) session.voices=voices;
-      this.timer=setTimeout(()=>this.next(true,tryDifferent ? identity(voice) : null),150);
+      this.afterCancel(()=>this.next(true,tryDifferent ? identity(voice) : null));
     };
     const advance=()=>{
       if (!current()) return;
