@@ -75,6 +75,7 @@ export function closestReadingLine(lines,[x,y],cam) {
 const CANCEL_GRACE_MS=300;
 const CANCEL_WAIT_LIMIT_MS=1200;
 const JAPANESE=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const DEFAULT_JAPANESE_PACE=.007;
 
 function batchJapanesePhrases(phrases) {
   const batches=[];
@@ -86,7 +87,6 @@ function batchJapanesePhrases(phrases) {
       const separator=last.line===phrase.line ? '' : /[。．！？!?、，][」』）)]*$/.test(previous.text) ? '\n' : '。\n';
       previous.text+=separator+phrase.text;
       previous.positions.push(...Array.from(separator,()=>last),...phrase.positions);
-      previous.batched=true;
     } else batches.push({...phrase,japanese,positions:[...phrase.positions]});
   }
   return batches;
@@ -108,7 +108,7 @@ export class ReadAloud {
     const voices=this.engine?.getVoices().filter(voice=>voice.localService===true) || [];
     if (!voices.length) return false;
     const phrases=batchJapanesePhrases(kikuSpeech(toKikuBlocks(lines,width,height),false,index,false));
-    this.session={phrases,index:0,rate,voices,preferred:new Map()};
+    this.session={phrases,index:0,rate,voices,preferred:new Map(),voicePace:new Map()};
     const elapsed=Date.now()-this.cancelledAt;
     if (phrases.length && (elapsed<CANCEL_GRACE_MS || (elapsed<CANCEL_WAIT_LIMIT_MS && stale))) this.onChange(phrases[0].line);
     this.afterCancel(()=>this.next());
@@ -141,6 +141,7 @@ export class ReadAloud {
     const segment=session?.phrases[session.index];
     if (!segment) { this.stop(); return; }
     const text=segment.text;
+    const followLines=segment.japanese && segment.positions.at(-1)?.line!==segment.line;
     const lang=segment.japanese ? 'ja' : 'en';
     const language=option=>option.lang.toLowerCase().split(/[-_]/)[0];
     const identity=option=>option.voiceURI || option.name || option.lang;
@@ -186,7 +187,9 @@ export class ReadAloud {
       // Let the browser finish updating its speech queue after the end event.
       this.timer=setTimeout(()=>this.next(),40);
     };
-    let started=false, idleChecks=0, lastBoundary=-1, lastPositionAt=0, deadline=0, highlighted=segment.line;
+    let started=false, idleSince=null, lastBoundary=-1, lastPositionAt=0, deadline=0, highlighted=segment.line;
+    let pace=session.voicePace.get(identity(voice)) ?? DEFAULT_JAPANESE_PACE;
+    const checkInterval=followLines ? 175 : 350;
     const highlightAt=index=>{
       const line=segment.positions[index]?.line;
       if (line!==undefined && highlighted!==line) {
@@ -201,32 +204,40 @@ export class ReadAloud {
     }
     const checkPlayback=()=>{
       if (!current()) return;
+      const now=Date.now();
       const idle=this.engine.speaking===false && this.engine.pending===false && !this.engine.paused;
-      idleChecks=idle ? idleChecks+1 : 0;
-      if (segment.batched && !idle && !this.engine.paused && Date.now()-lastPositionAt>=1000) {
-        const estimated=Math.max(0,lastBoundary)+Math.floor((Date.now()-lastPositionAt)*.005*session.rate);
+      idleSince=idle ? idleSince ?? now : null;
+      if (followLines && this.engine.speaking && !this.engine.paused && now-lastPositionAt>=450) {
+        const estimated=Math.max(0,lastBoundary)+Math.floor((now-lastPositionAt)*pace*session.rate);
         highlightAt(Math.min(text.length-1,estimated));
       }
-      if (idleChecks===2) advance();
-      else if (Date.now()>deadline) recover('stalled');
-      else this.timer=setTimeout(checkPlayback,350);
+      if (idleSince!==null && now-idleSince>=350) advance();
+      else if (now>deadline) recover('stalled');
+      else this.timer=setTimeout(checkPlayback,checkInterval);
     };
-    const startedPlaying=()=>{
+    const startedPlaying=(since=Date.now())=>{
       if (!current() || started) return;
       started=true;
-      lastPositionAt=Date.now();
+      lastPositionAt=since;
       session.preferred.set(lang,identity(voice));
       clearTimeout(this.timer);
       progressAt(0);
-      this.timer=setTimeout(checkPlayback,350);
+      this.timer=setTimeout(checkPlayback,checkInterval);
     };
-    phrase.onstart=startedPlaying;
+    phrase.onstart=()=>startedPlaying();
     phrase.onboundary=event=>{
       if (current()) {
         startedPlaying();
         if (Number.isInteger(event.charIndex) && event.charIndex>lastBoundary && event.charIndex<text.length) {
+          const now=Date.now(), elapsed=now-lastPositionAt;
+          const distance=event.charIndex-Math.max(0,lastBoundary);
+          if (followLines && elapsed>=200 && distance>=2) {
+            const observed=clamp(distance/(elapsed*session.rate),.002,.018);
+            pace=pace*.4+observed*.6;
+            session.voicePace.set(identity(voice),pace);
+          }
           lastBoundary=event.charIndex;
-          lastPositionAt=Date.now();
+          lastPositionAt=now;
           progressAt(lastBoundary);
           highlightAt(lastBoundary);
         }
@@ -245,11 +256,13 @@ export class ReadAloud {
     const requestedAt=Date.now();
     const checkStart=()=>{
       if (!current()) return;
-      if (segment.batched && this.engine.speaking && !this.engine.pending && !this.engine.paused) startedPlaying();
+      if (followLines && this.engine.speaking && !this.engine.pending && !this.engine.paused) {
+        startedPlaying(Math.max(requestedAt,Date.now()-350));
+      }
       else if (Date.now()-requestedAt>=9000) recover('start-timeout',true);
       else this.timer=setTimeout(checkStart,350);
     };
-    this.timer=setTimeout(checkStart,segment.batched ? 700 : 9000);
+    this.timer=setTimeout(checkStart,followLines ? 700 : 9000);
     try {
       if (this.engine.paused) this.engine.resume?.();
       this.engine.speak(phrase);
