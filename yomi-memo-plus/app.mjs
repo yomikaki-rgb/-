@@ -877,7 +877,8 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   const x=vertical ? anchorX-width : anchorX;
   $('note-size').setAttribute('aria-valuetext',Math.round(pixels)+'ピクセル');
   const grip=vertical ? 9 : 0;
-  const placeAbove=y-gap>=visibleTop+4 || y+height+grip+gap>visibleBottom-4;
+  const placeAbove=y+height+grip+gap>visibleBottom-4 &&
+    y-visibleTop>=visibleBottom-(y+height+grip);
   const offset=noteDrag?.offset || noteDraft.dragOffset || (clipped
     ? noteSheetOffset(x,y,width+(vertical ? 0 : 9),height+grip,stage.width,
       visibleTop+(placeAbove ? gap : 0),visibleBottom-(placeAbove ? 0 : gap))
@@ -888,10 +889,12 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   Object.assign(box.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
   const toolsHeight=toolbar.offsetHeight;
   const above=top-toolsHeight-6;
+  const below=top+height+grip+6;
   const toolLeft=vertical ? anchorX+offset[0]-toolbar.offsetWidth : left;
   const [fixedLeft,fixedTop]=noteDraft.sizeDrag?.position || [];
   toolbar.style.left=(fixedLeft ?? clamp(toolLeft,4,Math.max(4,stage.width-toolbar.offsetWidth-4)))+'px';
-  toolbar.style.top=(fixedTop ?? clamp(above>=visibleTop+4 ? above : top+height+grip+6,
+  toolbar.style.top=(fixedTop ?? clamp(below+toolsHeight<=visibleBottom-4 ||
+    (above<visibleTop+4 && !placeAbove) ? below : above,
     visibleTop+4,Math.max(visibleTop+4,visibleBottom-toolsHeight-4)))+'px';
   scheduleNoteCaret();
 }
