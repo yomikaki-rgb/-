@@ -28,6 +28,9 @@ const paths = {
   line:'<path d="M3 15h18" stroke-width="3"/>',
   lens:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M10 12h4m-2-2v4"/>',
   file:'<path d="M5 3h9l5 5v13H5zm9 0v5h5M8 13h8m-8 4h6"/>',
+  folder:'<path d="M3 19V5h7l3 3h8v11H3Z"/>',
+  'folder-plus':'<path d="M3 19V5h7l3 3h8v11H3Zm12-8v5m-2.5-2.5h5"/>',
+  'folder-move':'<path d="M3 19V5h7l3 3h8v11H3Zm9-6h6m-3-3 3 3-3 3"/>',
   list:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-10h6m-6 4h6"/>',
   trash:'<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>'
 };

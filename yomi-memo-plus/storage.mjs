@@ -60,6 +60,7 @@ async function write(stores, operation) {
   return done;
 }
 export const listBooks = () => read('books',s=>s.getAll());
+export const listFolders = async () => (await read('settings',s=>s.get('folders'))) ?? [];
 export const original = id => read('originals',s=>s.get(id));
 export const readMarks = async (id,page) => (await read('marks',s=>s.get([id,page])))?.items ?? [];
 export const readTracker = () => read('settings',s=>s.get('tracker'));
@@ -126,6 +127,41 @@ export function saveBook(book) {
 }
 export function renameBook(id,name) {
   return updateBook(id,current=>({...current,name}));
+}
+export function saveFolder(folder) {
+  return write(['settings'],tx=>{
+    const store=tx.objectStore('settings'), request=store.get('folders');
+    request.onsuccess=()=>{
+      const folders=request.result ?? [];
+      store.put([...folders.filter(item=>item.id!==folder.id),folder],'folders');
+    };
+  });
+}
+export function moveBook(id,folderId) {
+  return write(['books','settings'],tx=>{
+    const books=tx.objectStore('books'), folders=tx.objectStore('settings').get('folders');
+    folders.onsuccess=()=>{
+      if (folderId && !(folders.result||[]).some(folder=>folder.id===folderId)) { tx.abort(); return; }
+      const request=books.get(id);
+      request.onsuccess=()=>{
+        if (!request.result) { tx.abort(); return; }
+        books.put({...request.result,folderId});
+      };
+    };
+  });
+}
+export function deleteFolder(id) {
+  return write(['settings','books'],tx=>{
+    const settings=tx.objectStore('settings'), request=settings.get('folders');
+    request.onsuccess=()=>settings.put((request.result||[]).filter(folder=>folder.id!==id),'folders');
+    const cursor=tx.objectStore('books').openCursor();
+    cursor.onsuccess=()=>{
+      const row=cursor.result;
+      if (!row) return;
+      if (row.value.folderId===id) row.update({...row.value,folderId:null});
+      row.continue();
+    };
+  });
 }
 export function saveTracker(tracker) {
   return write(['settings'],tx => tx.objectStore('settings').put(tracker,'tracker'));

@@ -45,6 +45,12 @@ svg { width:22px; height:22px; flex:none; vertical-align:middle; }
 .shelf { padding-block:38px 24px; flex:1; }
 .section-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:21px; }
 .shelf-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.shelf-heading { display:flex; align-items:center; min-width:0; gap:4px; }
+.shelf-heading h1 { overflow-wrap:anywhere; }
+.folder-art svg { width:30px; height:30px; }
+#folder-dialog label { display:grid; gap:6px; margin-block:14px; }
+#folder-dialog :is(input,select) { width:100%; min-height:44px; border:1px solid var(--line); border-radius:7px; padding:8px; font:inherit; background:white; }
+#folder-error { color:#a32637; font-size:.875rem; }
 #capture { border-color:var(--line); }
 #kiku-dialog { width:min(1260px,calc(100vw - 12px)); height:calc(100dvh - 12px); max-width:none; max-height:none; padding:6px; }
 #kiku-dialog[open] { display:flex; flex-direction:column; }

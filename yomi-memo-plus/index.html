@@ -21,8 +21,12 @@
     </header>
     <section class="shelf" aria-labelledby="shelf-title">
       <div class="section-title">
-        <h1 id="shelf-title">本棚</h1>
+        <div class="shelf-heading">
+          <button type="button" class="button" id="folder-back" data-icon="left" aria-label="本棚に戻る" hidden></button>
+          <h1 id="shelf-title">本棚</h1>
+        </div>
         <div class="shelf-actions">
+          <button type="button" class="button" id="folder-add" data-icon="folder-plus" disabled>フォルダ</button>
           <button type="button" class="button" id="capture" data-icon="camera" disabled>撮影</button>
           <button class="button primary" id="add" data-icon="plus">本を追加</button>
         </div>
@@ -30,7 +34,7 @@
         <input type="file" id="camera-file" accept="image/*" capture="environment" hidden>
       </div>
       <div class="empty" id="empty" hidden>
-        <h2>本棚は空です</h2>
+        <h2 id="shelf-empty-title">本棚は空です</h2>
         <p>PDF・JPEG・PNG</p>
       </div>
       <ul id="books" class="books" aria-label="保存した本"></ul>
@@ -319,6 +323,18 @@
   </dialog>
   <section id="notes-print" hidden aria-hidden="true"></section>
 
+  <dialog id="folder-dialog" aria-labelledby="folder-dialog-title">
+    <form id="folder-form">
+      <h2 id="folder-dialog-title">フォルダ</h2>
+      <label id="folder-name-row">フォルダ名<input id="folder-name" type="text" autocomplete="off" maxlength="100"></label>
+      <label id="folder-target-row" hidden>移動先<select id="folder-target"></select></label>
+      <p id="folder-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" id="folder-cancel" type="button">キャンセル</button>
+        <button class="button primary" id="folder-save" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="rename-book" aria-labelledby="rename-book-title">
     <form id="rename-book-form">
       <h2 id="rename-book-title">タイトルを変更</h2>

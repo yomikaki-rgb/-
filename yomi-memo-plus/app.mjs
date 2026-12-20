@@ -996,8 +996,10 @@ for (const kind of ['size','color']) for (const button of all(`[data-note-${kind
   };
 }
 let pendingNoteAction=null, committingNote=false;
+let noteBackgroundTap=null;
 function closeNote() {
   pendingNoteAction=null;
+  noteBackgroundTap=null;
   noteDrag=null;
   noteDraft=null;
   noteComposing=false;
@@ -1042,7 +1044,27 @@ async function finishNote(action) {
 }
 const noteActionControl=target=>target.closest('.tools button,.reader-foot button,.reader-foot summary,#page-rail button,#rail-shade');
 document.addEventListener('pointerdown',event=>{
+  if (noteDraft && event.target===renderer.canvas && event.button===0) {
+    noteBackgroundTap={id:event.pointerId,x:event.clientX,y:event.clientY};
+    event.preventDefault();
+    return;
+  }
   if (noteDraft && (noteActionControl(event.target) || event.target.closest('#note-editor [type="submit"]'))) event.preventDefault();
+},true);
+document.addEventListener('pointermove',event=>{
+  if (noteBackgroundTap?.id===event.pointerId &&
+      Math.hypot(event.clientX-noteBackgroundTap.x,event.clientY-noteBackgroundTap.y)>10) noteBackgroundTap=null;
+},true);
+document.addEventListener('pointercancel',event=>{
+  if (noteBackgroundTap?.id===event.pointerId) noteBackgroundTap=null;
+},true);
+document.addEventListener('pointerup',event=>{
+  if (noteBackgroundTap?.id!==event.pointerId) return;
+  noteBackgroundTap=null;
+  if (noteDraft && event.target===renderer.canvas) {
+    event.preventDefault();
+    finishNote(()=>{});
+  }
 },true);
 document.addEventListener('click',event=>{
   const control=noteDraft && noteActionControl(event.target);
@@ -1304,10 +1326,51 @@ $('notes-print-button').onclick=()=>{
   window.print();
 };
 
+let folders=[], activeFolder=null, folderBusy=false;
+function folderAvailable() { return !opening && !importing && !deleting && !folderBusy; }
+function shelfButton(symbol,label,action,danger=false) {
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='button'+(danger?' danger':'');
+  button.innerHTML=icon(symbol);
+  button.title=label;
+  button.setAttribute('aria-label',label);
+  button.onclick=action;
+  return button;
+}
 function renderShelf() {
-  const sorted=[...books].sort((a,b)=>b.updated-a.updated);
-  $('empty').hidden=sorted.length>0;
+  const folder=folders.find(item=>item.id===activeFolder);
+  if (!folder) activeFolder=null;
+  const sorted=books.filter(item=>(item.folderId||null)===activeFolder ||
+    (!activeFolder && !folders.some(folder=>folder.id===item.folderId))).sort((a,b)=>b.updated-a.updated);
+  $('shelf-title').textContent=folder?.name || '本棚';
+  $('shelf-empty-title').textContent=folder ? 'フォルダは空です' : '本棚は空です';
+  $('folder-back').hidden=!folder;
+  $('folder-add').hidden=Boolean(folder);
+  $('empty').hidden=sorted.length>0 || (!folder && folders.length>0);
   $('books').replaceChildren();
+  if (!folder) for (const item of [...folders].sort((a,b)=>a.name.localeCompare(b.name,'ja'))) {
+    const row=document.createElement('li');
+    row.className='book folder-row';
+    const open=document.createElement('button');
+    open.type='button';
+    open.className='book-open';
+    const art=document.createElement('span');
+    art.className='book-art folder-art';
+    art.innerHTML=icon('folder');
+    const detail=document.createElement('span');
+    detail.className='book-detail';
+    const title=document.createElement('strong');
+    title.textContent=item.name;
+    const count=document.createElement('small');
+    count.textContent=books.filter(book=>book.folderId===item.id).length+'冊';
+    detail.append(title,count);
+    open.append(art,detail);
+    open.onclick=()=>{ if (folderAvailable()) { activeFolder=item.id; renderShelf(); } };
+    row.append(open,shelfButton('edit',item.name+'の名前を変更',()=>openFolderDialog('rename',item)),
+      shelfButton('trash',item.name+'を削除',()=>confirmFolderDelete(item),true));
+    $('books').append(row);
+  }
   for (const item of sorted) {
     const row=document.createElement('li');
     row.className='book';
@@ -1343,15 +1406,74 @@ function renderShelf() {
     remove.setAttribute('aria-label',item.name+'を本棚から削除');
     remove.title='本棚から削除';
     remove.onclick=()=>confirmDelete(item);
-    row.append(open,rename,remove);
+    const move=shelfButton('folder-move',item.name+'を移動',()=>openFolderDialog('move',item));
+    row.append(open,move,rename,remove);
     $('books').append(row);
   }
+}
+const folderDialog=$('folder-dialog');
+let folderTask=null;
+function openFolderDialog(kind,item=null) {
+  if (!folderAvailable() || folderDialog.open) return;
+  folderTask={kind,item};
+  const moving=kind==='move';
+  $('folder-dialog-title').textContent=moving ? '本を移動' : kind==='rename' ? 'フォルダ名を変更' : 'フォルダを作成';
+  $('folder-name-row').hidden=moving;
+  $('folder-name').required=!moving;
+  $('folder-name').value=kind==='rename' ? item.name : '';
+  $('folder-target-row').hidden=!moving;
+  $('folder-target').replaceChildren(new Option('本棚',''),...folders.map(folder=>new Option(folder.name,folder.id)));
+  $('folder-target').value=item?.folderId || '';
+  $('folder-error').hidden=true;
+  $('folder-save').textContent=moving ? '移動' : '保存';
+  folderDialog.showModal();
+  (moving ? $('folder-target') : $('folder-name')).focus();
+}
+$('folder-add').onclick=()=>openFolderDialog('add');
+$('folder-back').onclick=()=>{ if (folderAvailable()) { activeFolder=null; renderShelf(); } };
+$('folder-cancel').onclick=()=>folderDialog.close();
+folderDialog.addEventListener('cancel',event=>{ if (folderBusy) event.preventDefault(); });
+$('folder-form').onsubmit=async event=>{
+  event.preventDefault();
+  if (!folderTask || !folderAvailable()) return;
+  const {kind,item}=folderTask, name=$('folder-name').value.trim();
+  if (kind!=='move' && !name) { $('folder-name').focus(); return; }
+  folderBusy=true;
+  $('folder-save').disabled=$('folder-cancel').disabled=true;
+  try {
+    if (kind==='move') await db.moveBook(item.id,$('folder-target').value||null);
+    else await db.saveFolder({id:item?.id||uid(),name});
+    [books,folders]=await Promise.all([db.listBooks(),db.listFolders()]);
+    folderDialog.close();
+    renderShelf();
+  } catch (error) {
+    $('folder-error').textContent=db.storageMessage(error);
+    $('folder-error').hidden=false;
+  } finally {
+    folderBusy=false;
+    $('folder-save').disabled=$('folder-cancel').disabled=false;
+  }
+};
+function confirmFolderDelete(folder) {
+  if (!folderAvailable()) return;
+  showDialog({title:'フォルダを削除',body:folder.name+'\n中の本は本棚へ戻ります。',ok:'削除',cancel:'キャンセル',
+    onAction:async()=>{
+      if (folderBusy) return;
+      folderBusy=true;
+      closeDialog('done');
+      try {
+        await db.deleteFolder(folder.id);
+        [books,folders]=await Promise.all([db.listBooks(),db.listFolders()]);
+        renderShelf();
+      } catch (error) { alertUser(db.storageMessage(error)); }
+      finally { folderBusy=false; }
+    }});
 }
 const renameDialog=$('rename-book'), renameField=$('rename-book-name');
 const renameSave=$('rename-book-save'), renameCancel=$('rename-book-cancel'), renameError=$('rename-book-error');
 let renameTarget=null;
 function editBookTitle(item) {
-  if (opening || importing || deleting || renameDialog.open) return;
+  if (!folderAvailable() || renameDialog.open) return;
   renameTarget=item;
   renameField.value=item.name;
   renameField.setCustomValidity('');
@@ -1391,7 +1513,7 @@ $('rename-book-form').onsubmit=async event=>{
   }
 };
 async function openBook(id) {
-  if (opening || importing || deleting || source) return;
+  if (!folderAvailable() || source) return;
   const item=books.find(candidate=>candidate.id===id);
   if (!item) return;
   opening=true;
@@ -1444,7 +1566,7 @@ async function closeBook() {
   $('add').focus({preventScroll:true});
 }
 function confirmDelete(item) {
-  if (opening||importing||deleting) return;
+  if (!folderAvailable()) return;
   showDialog({
     title:'本棚から削除',body:item.name+'\nこの本のしおりと書き込みも削除します。',ok:'削除',cancel:'キャンセル',
     onAction:async()=>{
@@ -1467,7 +1589,8 @@ function confirmDelete(item) {
   });
 }
 async function importBooks(files,photoSet=false) {
-  if (!files.length || importing || opening || deleting) return [];
+  if (!files.length || !folderAvailable()) return [];
+  const folderId=activeFolder;
   importing=true;
   $('add').disabled=$('capture').disabled=true;
   $('add').lastChild.textContent='読み込み中…';
@@ -1483,7 +1606,7 @@ async function importBooks(files,photoSet=false) {
       candidate=await openSource(file,kind,askPassword);
       const count=candidate.count;
       if (!Number.isSafeInteger(count) || count<1) throw new Error('ページのないファイルです。');
-      const entry={id:uid(),name:file.name||'名前のない本',kind,count,
+      const entry={id:uid(),name:file.name||'名前のない本',kind,count,folderId,
         last:newView(defaults),bookmark:null,updated:Date.now()};
       try { await db.addBook(entry,file); }
       catch (error) { throw new Error(db.storageMessage(error),{cause:error}); }
@@ -1515,7 +1638,7 @@ async function openCapturedPhotos(photos) {
   if (book?.id===entry.id) await reading.recognize(photos.length);
 }
 $('capture').onclick=async()=>{
-  if (importing || opening || deleting) return;
+  if (!folderAvailable()) return;
   const result=await kikuWorkflow('camera');
   if (result==='pick-photo') $('camera-file').click();
   else if (result==='unavailable') alertUser('撮影画面を開けませんでした。');
@@ -1558,6 +1681,7 @@ $('pen-color').oninput=event=>setPenColor(event.target.value);
 palette('tracker-colors',trackerColors,color=>setTracker({color}));
 $('files').onchange=event=>{ importBooks([...event.target.files]); event.target.value=''; };
 $('add').onclick=()=>{
+  if (!folderAvailable()) return;
   navigator.storage?.persist?.().catch(()=>{});
   $('files').click();
 };
@@ -1851,12 +1975,12 @@ document.addEventListener('visibilitychange',()=>{ if (document.hidden) { queueP
 window.addEventListener('pagehide',()=>{ queuePosition(false,0); flush(); });
 
 async function init() {
-  $('add').disabled=$('capture').disabled=true;
+  $('add').disabled=$('capture').disabled=$('folder-add').disabled=true;
   try {
-    [books,defaults]=await Promise.all([db.listBooks(),db.readTracker()]);
+    [books,defaults,folders]=await Promise.all([db.listBooks(),db.readTracker(),db.listFolders()]);
     defaults={...TRACK_DEFAULT,...defaults,orientation:writingOrientation(defaults||TRACK_DEFAULT)};
     renderShelf();
-    $('add').disabled=$('capture').disabled=false;
+    $('add').disabled=$('capture').disabled=$('folder-add').disabled=false;
     if (alertKind==='init') { $('alert').hidden=true; alertKind=null; }
   } catch (error) {
     alertUser(db.storageMessage(error),'init');
