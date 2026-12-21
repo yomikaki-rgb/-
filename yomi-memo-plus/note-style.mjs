@@ -29,10 +29,35 @@ export function sizeNoteText(input,vertical,pixels,inlineSize,maxBlock,measure=i
   return blockSize;
 }
 
-export function noteInlineSize(length,pixels,remaining,shortSide,viewportExtent) {
+export function noteInlineSize(length,pixels,remaining,shortSide,viewportExtent,autoFit=false) {
   const custom=noteLength(length);
+  if (autoFit) return Math.max(pixels,Math.min(custom===null ? Infinity : custom*shortSide,remaining));
   if (custom!==null) return Math.max(pixels,custom*shortSide);
   return Math.min(24*pixels,Math.max(6*pixels,remaining),Math.max(24,viewportExtent-8));
+}
+
+let noteMeasureContext;
+export function growingNoteInlineSize(input,vertical,pixels,limit) {
+  const ctx=noteMeasureContext ??= document.createElement('canvas').getContext('2d');
+  ctx.font=pixels+'px '+getComputedStyle(input).fontFamily;
+  const measure=line=>vertical ? Array.from(line).reduce((sum,char)=>sum+
+    (/^[\x21-\x7e]$/.test(char) ? ctx.measureText(char).width : pixels),0) : ctx.measureText(line).width;
+  const content=Math.max(0,...input.value.split('\n').map(measure));
+  return Math.min(limit,Math.max(3*pixels,content+pixels*.4+2));
+}
+
+export function nearbyNoteDirection(lines,at,width,height,rotation=0) {
+  const [x,y]=[at[0]*width,at[1]*height];
+  let best=Infinity, direction;
+  for (const line of lines) {
+    const [x1,y1,x2,y2]=line.rect.map((n,i)=>n*(i%2 ? height : width));
+    const distance=Math.hypot(Math.max(x1-x,0,x-x2),Math.max(y1-y,0,y-y2));
+    if (distance>Math.min(width,height)*.06 || distance>=best) continue;
+    best=distance;
+    const vertical=line.vertical ?? y2-y1>(x2-x1)*1.3;
+    direction=vertical!==(rotation%180!==0) ? 'vertical' : 'horizontal';
+  }
+  return direction;
 }
 
 export function resizeNoteLength(displayLength,delta,shortSide) {

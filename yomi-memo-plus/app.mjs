@@ -10,7 +10,7 @@ import { wireSettingsCard } from './settings-card.mjs';
 import { VerticalPages } from './vertical-pages.mjs';
 import { noteRows, paintPrintNotes, saveTextNotes } from './note-export.mjs';
 import { moveNote, noteColor, noteDirection, noteInlineSize, noteLength, notePixels,
-  noteSheetOffset, noteSize, resizeNoteLength, sizeNoteText } from './note-style.mjs';
+  noteSheetOffset, noteSize, resizeNoteLength, sizeNoteText, growingNoteInlineSize, nearbyNoteDirection } from './note-style.mjs';
 import { insideLasso, lassoItems, lassoShift, shiftedLassoItems } from './lasso.mjs';
 import { wireReading } from './reading-ui.mjs';
 import { kikuWorkflow } from './kiku-frame.mjs';
@@ -55,9 +55,12 @@ const noteModeKey=kind=>'yomimemo-plus/note-'+kind+'-mode';
 const noteModes={size:'auto',color:'fixed'};
 let preferredNoteSize;
 let preferredNoteDirection='horizontal';
+let preferredNoteDirectionMode='auto';
 let preferredNoteColor=noteColor();
 try {
   preferredNoteDirection=noteDirection(localStorage.getItem(noteDirectionKey));
+  const savedDirectionMode=localStorage.getItem(noteDirectionKey+'-mode');
+  preferredNoteDirectionMode=savedDirectionMode || (localStorage.getItem(noteDirectionKey) ? preferredNoteDirection : 'auto');
   preferredNoteColor=noteColor(localStorage.getItem(noteColorKey));
   const savedSize=localStorage.getItem(noteSizeKey);
   if (savedSize) preferredNoteSize=noteSize(Number(savedSize));
@@ -369,7 +372,7 @@ function showNotes(cam,state,stackRows) {
     button.toggleAttribute('data-vertical',vertical);
     const axis=vertical ? 1 : 0;
     const edge=vertical ? row.cam.y+row.cam.h : row.cam.x+row.cam.w;
-    const length=noteInlineSize(note.length,pixels,edge-point[axis],Math.min(row.cam.w,row.cam.h),renderer.size[axis]);
+    const length=noteInlineSize(note.length,pixels,edge-point[axis],Math.min(row.cam.w,row.cam.h),renderer.size[axis],note.autoFit);
     button.style.setProperty('--note-length',length+'px');
     const beyondSide=vertical ? point[0]<0 : point[0]>renderer.size[0];
     button.hidden=noteDraft?.existing?.id===note.id || beyondSide || point[1]>renderer.size[1];
@@ -385,7 +388,7 @@ function showNotes(cam,state,stackRows) {
           text.setAttribute('aria-hidden','true');
           button.append(text);
         }
-        const inlineSize=Math.min(length,Math.max(pixels*1.25,renderer.size[1]-16));
+        const inlineSize=note.autoFit ? length : Math.min(length,Math.max(pixels*1.25,renderer.size[1]-16));
         const maxBlock=Math.max(pixels*1.25,renderer.size[0]-18);
         const layout=[pixels,inlineSize,maxBlock].join('/');
         if (!button.style.width || text.value!==note.text || text.dataset.layout!==layout) {
@@ -859,9 +862,11 @@ function refreshNoteStyle(cam=noteCamera(noteDraft.page)) {
   const visibleWidth=Math.max(lineHeight,stage.width-18);
   const extent=vertical ? stage.height : stage.width;
   const remaining=vertical ? cam.y+cam.h-y : cam.x+cam.w-anchorX;
-  const natural=noteInlineSize(noteDraft.length,pixels,remaining,Math.min(cam.w,cam.h),extent);
-  const resizeLimit=vertical ? visibleHeight : visibleWidth;
-  const inlineSize=Math.min(natural,resizeLimit);
+  const natural=noteInlineSize(noteDraft.length,pixels,remaining,Math.min(cam.w,cam.h),extent,noteDraft.autoFit);
+  const resizeLimit=noteDraft.autoFit ? Math.max(pixels,remaining) : vertical ? visibleHeight : visibleWidth;
+  const inlineSize=noteDraft.autoFit && noteDraft.length===null
+    ? growingNoteInlineSize(input,vertical,pixels,natural)
+    : noteDraft.autoFit ? natural : Math.min(natural,resizeLimit);
   noteDraft.displayLength=inlineSize;
   noteDraft.resizeLimit=resizeLimit;
   box.toggleAttribute('data-vertical',vertical);
@@ -902,7 +907,7 @@ const noteDirectionButtons=all('[data-note-direction]');
 function refreshNoteDirection() {
   const vertical=noteDraft.direction==='vertical';
   for (const button of noteDirectionButtons) {
-    button.setAttribute('aria-pressed',String(button.dataset.noteDirection===noteDraft.direction));
+    button.setAttribute('aria-pressed',String(button.dataset.noteDirection===noteDraft.directionMode));
   }
   $('note-resize').setAttribute('aria-label',vertical ? 'メモの高さを調整' : 'メモの幅を調整');
   refreshNoteStyle();
@@ -920,6 +925,8 @@ function openNote(id,at,page=view?.page) {
   const draft={existing,page,at:existing?.at || boundPoint(at),
     size:noteSize(existing ? existing.size : noteModes.size==='fixed' ? preferredNoteSize : undefined),
     direction:existing ? noteDirection(existing.direction) : preferredNoteDirection,
+    directionMode:existing ? existing.directionMode || noteDirection(existing.direction) : preferredNoteDirectionMode,
+    autoFit:existing ? Boolean(existing.autoFit) : true,
     length:noteLength(existing?.length),modes:{...noteModes}};
   noteDraft=draft;
   clearTimeout(seekTimer);
@@ -942,6 +949,23 @@ function openNote(id,at,page=view?.page) {
   (existing ? $('note-drag') : $('note-text')).focus({preventScroll:true});
   renderer.invalidate();
   if (!existing && noteModes.size==='auto') applyAutomaticNoteSize(draft);
+  if (!existing && draft.directionMode==='auto') applyAutomaticNoteDirection(draft);
+}
+async function applyAutomaticNoteDirection(draft) {
+  const request={};
+  draft.directionRequest=request;
+  const rotation=view.rotation, cam=noteCamera(draft.page);
+  if (!cam) return;
+  try {
+    const saved=await db.readReading(book.id,draft.page) ?? await source.readingContent?.(draft.page);
+    const lines=saved?.lines || await source.readingLines?.(draft.page) || [];
+    const sideways=rotation%180!==0;
+    const suggested=nearbyNoteDirection(lines,draft.at,sideways ? cam.h : cam.w,sideways ? cam.w : cam.h,rotation);
+    if (noteDraft!==draft || draft.directionMode!=='auto' || draft.directionRequest!==request || !suggested || noteComposing || noteDrag) return;
+    draft.direction=preferredNoteDirection=suggested;
+    try { localStorage.setItem(noteDirectionKey,suggested); } catch (_) {}
+    refreshNoteDirection();
+  } catch (_) { /* Retain the last direction when text geometry is unavailable. */ }
 }
 function automaticNoteColor(draft) {
   const surface=renderer.stack ? renderer.stack.pages.get(draft.page)?.base : renderer.base;
@@ -1017,11 +1041,11 @@ async function finishNote(action) {
   if (noteComposing) { pendingNoteAction ??= action; return; }
   pendingNoteAction=null;
   const text=$('note-text').value;
-  const {existing,page,at,size,direction,length}=noteDraft;
+  const {existing,page,at,size,direction,length,autoFit,directionMode}=noteDraft;
   const color=$('note-color').value;
   const same=existing?.text===text && noteSize(existing.size)===size && noteColor(existing.color)===color &&
       noteDirection(existing.direction)===direction && noteLength(existing.length)===length &&
-      existing.at.every((n,i)=>n===at[i]);
+      existing.at.every((n,i)=>n===at[i]) && (existing.directionMode||noteDirection(existing.direction))===directionMode;
   if (text.trim() && !same) {
     committingNote=true;
     $('note-editor').inert=true;
@@ -1030,7 +1054,7 @@ async function finishNote(action) {
       const next=itemsFor(page).slice();
       const index=existing ? next.findIndex(item=>item.id===existing.id) : next.length;
       if (index<0) throw new Error('メモを保存できませんでした。');
-      const after={type:'note',id:existing?.id||uid(),at,text,size,color,direction,length};
+      const after={type:'note',id:existing?.id||uid(),at,text,size,color,direction,length,autoFit,directionMode};
       next.splice(index,existing ? 1 : 0,after);
       await db.saveMarks(book.id,page,next);
       failed.delete('marks/'+book.id+'/'+page);
@@ -1086,11 +1110,13 @@ for (const button of noteDirectionButtons) {
   };
   button.onclick=()=>{
     const direction=button.dataset.noteDirection;
-    if (!noteDraft || noteDrag || noteDraft.direction===direction) return;
-    noteDraft.direction=preferredNoteDirection=direction;
-    try { localStorage.setItem(noteDirectionKey,preferredNoteDirection); }
+    if (!noteDraft || noteDrag || noteDraft.directionMode===direction) return;
+    noteDraft.directionMode=preferredNoteDirectionMode=direction;
+    if (direction!=='auto') noteDraft.direction=preferredNoteDirection=direction;
+    try { localStorage.setItem(noteDirectionKey,preferredNoteDirection); localStorage.setItem(noteDirectionKey+'-mode',direction); }
     catch (_error) { /* Keep the preference for this session. */ }
     refreshNoteDirection();
+    if (direction==='auto') applyAutomaticNoteDirection(noteDraft);
   };
 }
 $('note-size').oninput=event=>{
@@ -1148,7 +1174,7 @@ for (const event of ['resize','scroll']) window.visualViewport?.addEventListener
   }
 });
 
-function wireNoteDrag(control,resize) {
+function wireNoteDrag(control,resize,toolbar=false) {
   let moved=false;
   const adjust=(start,dx,dy)=>{
     if (resize) {
@@ -1166,13 +1192,14 @@ function wireNoteDrag(control,resize) {
     if (!cam) return;
     event.preventDefault();
     moved=false;
-    control.setPointerCapture(event.pointerId);
+    const capture=toolbar ? event.target.closest('button') || control : control;
+    capture.setPointerCapture(event.pointerId);
     noteDrag={...noteDraft,id:event.pointerId,control,x:event.clientX,y:event.clientY,cam,rotation:view.rotation};
   };
   control.onpointermove=event=>{
     if (event.pointerId!==noteDrag?.id || noteDrag.control!==control) return;
     const dx=event.clientX-noteDrag.x, dy=event.clientY-noteDrag.y;
-    if (!resize && !moved && Math.hypot(dx,dy)<3) return;
+    if (!resize && !moved && Math.hypot(dx,dy)<(toolbar ? 7 : 3)) return;
     moved=true;
     adjust(noteDrag,dx,dy);
   };
@@ -1189,12 +1216,13 @@ function wireNoteDrag(control,resize) {
     }
     noteDrag=null;
     refreshNoteStyle();
-    if (!resize && released && !moved) {
+    if (!resize && !toolbar && released && !moved) {
       enableNoteText();
       $('note-text').focus({preventScroll:true});
     }
   };
   control.onkeydown=event=>{
+    if (toolbar) return;
     const step=event.shiftKey ? 10 : 2;
     const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
     if (!delta || !noteDraft || noteDrag) return;
@@ -1203,7 +1231,14 @@ function wireNoteDrag(control,resize) {
     event.preventDefault();
     adjust({...noteDraft,cam,rotation:view.rotation},...delta);
   };
-  if (!resize) control.onclick=event=>{
+  if (toolbar) control.addEventListener('click',event=>{
+    if (moved && event.detail!==0) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      moved=false;
+    }
+  },true);
+  else if (!resize) control.onclick=event=>{
     if (event.detail===0) {
       enableNoteText();
       $('note-text').focus({preventScroll:true});
@@ -1212,6 +1247,7 @@ function wireNoteDrag(control,resize) {
 }
 wireNoteDrag($('note-drag'),false);
 wireNoteDrag($('note-resize'),true);
+wireNoteDrag(document.querySelector('.note-tool-row'),false,true);
 
 function notesOverrides(id) {
   const pages=new Map();

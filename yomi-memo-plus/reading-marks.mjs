@@ -31,7 +31,7 @@ function paintNote(context,note,w,h) {
   const size=notePixels(note.size,{w,h});
   const lineHeight=size*1.25;
   const vertical=noteDirection(note.direction)==='vertical';
-  const limit=noteInlineSize(note.length,size,vertical ? h-y : w-x,Math.min(w,h),vertical ? h : w);
+  const limit=noteInlineSize(note.length,size,vertical ? h-y : w-x,Math.min(w,h),vertical ? h : w,note.autoFit);
   context.font=size+'px '+getComputedStyle(document.body).fontFamily;
   context.textBaseline='middle';
   context.textAlign=vertical ? 'center' : 'left';
