@@ -25,7 +25,34 @@ h1{display:flex;align-items:center;gap:10px}.app-icon{width:36px;height:36px;obj
 </head>
 <body>
 <header><div><div><h1><img class="app-icon" id="appIcon" width="36" height="36" alt=""> いろどりタイピング 宿題版</h1></div><div class="actions"><button class="secondary" id="hwHome">宿題コードへ</button><button class="secondary" id="restart">やり直す</button><button class="secondary" id="openSettings">設定</button></div></div></header>
-<main id="homeworkView"><section class="settings hw-student"><h2><label for="hwCode">宿題コード</label></h2><input id="hwCode" type="text" maxlength="12" inputmode="numeric" autocomplete="off" placeholder="数字４ケタ" aria-label="宿題コード"><button class="primary" id="hwLoad">宿題をはじめる</button><p class="hint">先生から伝えられたコードを入力してください。</p></section></main><div class="hw-status" id="hwStatus" role="status" aria-live="polite"></div><main id="practiceView">
+<main id="homeworkView"><section class="settings hw-student"><h2><label for="hwCode">宿題コード</label></h2><input id="hwCode" type="text" maxlength="12" inputmode="numeric" autocomplete="off" placeholder="数字４ケタ" aria-label="宿題コード"><button class="primary" id="hwLoad">宿題をはじめる</button><p class="hint">先生から伝えられたコードを入力してください。</p></section></main><div class="hw-status" id="hwStatus" role="status" aria-live="polite"></div><main id="freeView" hidden>
+<section class="settings" id="freeCard">
+<div class="freeLine"><h2>自由入力 <small id="freeCode"></small></h2><strong id="freeCount"></strong></div>
+<div id="freeEditor">
+<div class="freeLine"><select id="freeType" aria-label="入力方法"><option value="h">ローマ字 → ひらがな</option><option value="k">ローマ字 → カタカナ</option><option value="direct">そのまま入力</option></select>
+<input id="freeRaw" aria-label="ことば" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="すきなことばを入力">
+<button class="primary" id="freeAdd">できた</button><button class="secondary" id="freeCancel" hidden>やめる</button></div>
+<div id="freePreview" aria-live="polite"></div></div>
+<div class="freeLine"><div id="freeMsg" role="status"></div><button class="secondary" id="freePrint">まとめて印刷</button><button class="primary" id="freeSend" hidden>提出する</button><button class="secondary" id="freeNew">新しくつくる</button></div>
+<ol id="freeList"></ol>
+<div class="freeLine"><label><input type="checkbox" id="freeBoard"> キーボード</label><label><input type="checkbox" id="freeHands"> 手・指</label></div>
+</section>
+<div id="freeDock"></div></main>
+<div id="freePaper"><h1>わたしのことば</h1><p>日づけ　　　　　　　　なまえ　　　　　　　　　　　　</p><ol id="freeWords"></ol></div>
+<style>
+#freeCard{display:block;max-width:1080px;margin:auto;padding:20px 26px}#freeDock{max-width:1080px;margin:auto}
+.freeLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#freeCard h2,#freeMsg{flex:1;margin:0;min-width:150px}#freeCount,#freeMsg{color:#076d60;font-weight:bold}#freeCode{font-size:15px;color:#636878}
+#freeEditor{margin-top:14px}#freeRaw,#freeType{font:inherit;padding:12px;border-radius:12px;border:1px solid #b1bebd;background:white;color:#202127}#freeRaw{flex:1;min-width:150px;font-size:21px}
+#freePreview{text-align:center;font-size:36px;font-weight:bold;min-height:1.6em;overflow-wrap:anywhere;color:#126e60}
+#freeList{display:flex;flex-wrap:wrap;gap:8px;padding:0;max-height:26vh;overflow:auto;counter-reset:words}
+#freeList li{display:flex;align-items:center;gap:8px;background:#f0f7f5;border-radius:12px;padding:7px 12px;max-width:100%;overflow-wrap:anywhere;font-size:20px}
+#freeList li:before{counter-increment:words;content:counter(words);font-size:14px;color:#13796f}
+#freeList button{font-size:14px;padding:5px 9px;white-space:nowrap;background:#fff;border:1px solid #c8d9d5;border-radius:8px}
+#freePaper{display:none}
+@media print{body.free-print{zoom:1;background:white;color:black}body.free-print>*:not(#freePaper){display:none!important}body.free-print #freePaper{display:block;font-size:16pt}#freePaper h1{display:block;font-size:24pt}#freeWords li{padding:10pt 6pt;border-bottom:1px solid #bbb;break-inside:avoid;overflow-wrap:anywhere}}
+</style>
+
+<main id="practiceView">
 <div class="layout"><section>
 <div class="hw-status" id="hwSession" hidden></div><div class="stats"><span id="questionCount"></span><span id="scores">正解 0　ミス 0</span></div><div class="progress"><div id="progressBar"></div></div>
 <div class="practice" id="practice"><div id="welcome"><h2 id="welcomeTitle"></h2><button class="primary" id="start">れんしゅうをスタート</button><p class="hint">Enter / Space でも開始できます。</p></div>
@@ -39,7 +66,7 @@ h1{display:flex;align-items:center;gap:10px}.app-icon{width:36px;height:36px;obj
 <div class="settings-head"><h2>設定</h2><button class="primary" id="closeSettings">練習画面に戻る</button></div>
 <div class="settings-grid"><section class="settings registration-panel"><h2>先生用：宿題コードを作る・変更する</h2>
 <div id="hwUpdateResult" class="hw-update-result" hidden role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><h3 id="hwUpdateResultTitle"></h3><p id="hwUpdateResultDetails"></p></div>
-<div><label class="toggle">変更する宿題コード<input id="hwEditCode" type="text" maxlength="12" autocomplete="off" placeholder="発行済みコード" style="width:160px"></label><button class="secondary" id="hwEditLoad">このコードの設定を読み込む</button><div id="hwEditPanel" hidden><p id="hwEditSummary"></p><label class="toggle">先生用の編集パスワード<input id="hwEditPassword" type="password" autocomplete="off" style="width:180px"></label><p class="hint">更新すると、このコードの進捗は最初からになります。過去の提出記録は残ります。同じコードを使う児童全員に反映されます。</p><button class="primary" id="hwUpdate">同じコードで更新する</button> <button class="secondary" id="hwEditCancel">編集をやめる</button></div></div><label class="toggle">練習<select id="hwPracticeMode"><option value="words">単語</option><option value="kana">一文字</option><option value="home">ホームポジション</option></select></label><div id="hwHomeOptions" hidden><label class="toggle">F・Jの出題<select id="hwHomeOrder"><option value="alternate">交互</option><option value="random">ランダム</option></select></label></div><label class="toggle" id="hwLengthOption">練習の長さ<select id="hwLength"><option id="hwOneRound" value="all">選んだ単語を1周</option><option value="count">個数で決める</option><option value="time">時間で決める</option></select></label><label class="toggle" id="hwCountOption" hidden>宿題全体の問題数<input id="hwCount" type="number" min="1" max="1000" step="1" value="12" style="width:90px">問</label><label class="toggle" id="hwTimeOption" hidden>1セットの練習時間<input id="hwMinutes" type="number" min="0.5" max="60" step="0.5" value="1" style="width:90px">分</label><p class="hint" id="hwKanaRoundHint" hidden>選んだ文字をすべて1周練習します。「1セットの問題数」で区切って提出します。繰り返すときは、1周終わってから「最初からもう一周」を選んでください。</p><div class="actions" id="hwGroupActions"><button class="secondary" id="hwSelectAll">すべて選ぶ</button><button class="secondary" id="hwClearAll">すべて外す</button></div><div class="row-choices" id="hwGroups"></div><label class="toggle" id="hwDailyOption"><span id="hwDailyLabel">1セットの問題数</span><input id="hwDaily" type="number" min="1" max="50" step="1" value="5" style="width:90px"></label><label class="toggle" id="hwShuffleOption">シャッフル<input id="hwShuffle" type="checkbox" checked></label><button class="primary" id="hwCreate">宿題コードを作る</button><div class="hw-code" id="hwCreatedCode" hidden></div><p id="hwTeacherStatus" role="status"></p><p class="hint">名前の入力はありません。同じコードを使うと進捗も共有されます。児童ごとにコードを作ってください。</p></section>
+<div><label class="toggle">変更する宿題コード<input id="hwEditCode" type="text" maxlength="12" autocomplete="off" placeholder="発行済みコード" style="width:160px"></label><button class="secondary" id="hwEditLoad">このコードの設定を読み込む</button><div id="hwEditPanel" hidden><p id="hwEditSummary"></p><label class="toggle">先生用の編集パスワード<input id="hwEditPassword" type="password" autocomplete="off" style="width:180px"></label><p class="hint">更新すると、このコードの進捗は最初からになります。過去の提出記録は残ります。同じコードを使う児童全員に反映されます。</p><button class="primary" id="hwUpdate">同じコードで更新する</button> <button class="secondary" id="hwEditCancel">編集をやめる</button></div></div><label class="toggle">練習<select id="hwPracticeMode"><option value="words">単語</option><option value="kana">一文字</option><option value="home">ホームポジション</option><option value="free">自由入力</option></select></label><label class="toggle" id="freeGoalLabel" hidden>作ることばの数<input id="freeGoal" type="number" min="1" max="50" value="5" style="width:90px">こ</label><div id="hwHomeOptions" hidden><label class="toggle">F・Jの出題<select id="hwHomeOrder"><option value="alternate">交互</option><option value="random">ランダム</option></select></label></div><label class="toggle" id="hwLengthOption">練習の長さ<select id="hwLength"><option id="hwOneRound" value="all">選んだ単語を1周</option><option value="count">個数で決める</option><option value="time">時間で決める</option></select></label><label class="toggle" id="hwCountOption" hidden>宿題全体の問題数<input id="hwCount" type="number" min="1" max="1000" step="1" value="12" style="width:90px">問</label><label class="toggle" id="hwTimeOption" hidden>1セットの練習時間<input id="hwMinutes" type="number" min="0.5" max="60" step="0.5" value="1" style="width:90px">分</label><p class="hint" id="hwKanaRoundHint" hidden>選んだ文字をすべて1周練習します。「1セットの問題数」で区切って提出します。繰り返すときは、1周終わってから「最初からもう一周」を選んでください。</p><div class="actions" id="hwGroupActions"><button class="secondary" id="hwSelectAll">すべて選ぶ</button><button class="secondary" id="hwClearAll">すべて外す</button></div><div class="row-choices" id="hwGroups"></div><label class="toggle" id="hwDailyOption"><span id="hwDailyLabel">1セットの問題数</span><input id="hwDaily" type="number" min="1" max="50" step="1" value="5" style="width:90px"></label><label class="toggle" id="hwShuffleOption">シャッフル<input id="hwShuffle" type="checkbox" checked></label><button class="primary" id="hwCreate">宿題コードを作る</button><div class="hw-code" id="hwCreatedCode" hidden></div><p id="hwTeacherStatus" role="status"></p><p class="hint">名前の入力はありません。同じコードを使うと進捗も共有されます。児童ごとにコードを作ってください。</p></section>
 <section class="settings" id="normalLessonSettings" hidden><h2>練習の種類</h2><label class="toggle">練習<select id="practiceMode"><option value="words">単語</option><option value="kana">一文字</option><option value="home">ホームポジション</option></select></label><label class="toggle" id="questionOrderLabel">出題順<select id="questionOrder"><option value="ordered">順番どおり（あいうえお順）</option><option value="shuffle">シャッフル</option></select></label><label class="toggle" id="homeOrderLabel" hidden>F・Jの出題<select id="homeOrder"><option value="alternate">交互</option><option value="random">ランダム</option></select></label><div><label class="toggle">練習の長さ<select id="practiceLimit"><option id="oneRound" value="all">選んだ問題を1周</option><option value="count">個数で決める</option><option value="time">時間で決める</option></select></label><label class="toggle" id="countOption" hidden>練習する個数<input id="practiceCount" type="number" min="1" max="1000" step="1" value="12" style="width:95px">個</label><label class="toggle" id="timeOption" hidden>練習時間<input id="practiceMinutes" type="number" min="0.5" max="60" step="0.5" value="1" style="width:95px">分</label></div><div id="rowSettings"><h3 id="rowTitle">練習する行</h3><div class="actions"><button class="secondary" id="selectAllRows">すべて選ぶ</button><button class="secondary" id="clearRows">すべて外す</button></div><div id="rowChoices" class="row-choices"></div><p id="selectionCount"></p></div></section>
 <section class="settings"><h2>表示・音声</h2>
 <label class="toggle">最初に読み上げ<input type="checkbox" id="autoSpeak" checked></label>
@@ -67,6 +94,7 @@ h1{display:flex;align-items:center;gap:10px}.app-icon{width:36px;height:36px;obj
 'use strict';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const defaults={little:'#23bea8',ring:'#ef653f',middle:'#438bc9',index:'#f5b82f'};
+let free=null,freeTimer=0;
 const kana={あ:['a'],い:['i','yi'],う:['u','wu'],え:['e'],お:['o'],か:['ka'],き:['ki'],く:['ku'],け:['ke'],こ:['ko'],さ:['sa'],し:['shi','si'],す:['su'],せ:['se'],そ:['so'],た:['ta'],ち:['chi','ti'],つ:['tsu','tu'],て:['te'],と:['to'],な:['na'],に:['ni'],ぬ:['nu'],ね:['ne'],の:['no'],は:['ha'],ひ:['hi'],ふ:['fu','hu'],へ:['he'],ほ:['ho'],ま:['ma'],み:['mi'],む:['mu'],め:['me'],も:['mo'],や:['ya'],ゆ:['yu'],よ:['yo'],ら:['ra'],り:['ri'],る:['ru'],れ:['re'],ろ:['ro'],わ:['wa'],を:['wo'],ん:['nn'],が:['ga'],ぎ:['gi'],ぐ:['gu'],げ:['ge'],ご:['go'],ざ:['za'],じ:['zi'],ず:['zu'],ぜ:['ze'],ぞ:['zo'],だ:['da'],ぢ:['di'],づ:['du'],で:['de'],ど:['do'],ば:['ba'],び:['bi'],ぶ:['bu'],べ:['be'],ぼ:['bo'],ぱ:['pa'],ぴ:['pi'],ぷ:['pu'],ぺ:['pe'],ぽ:['po'],ぁ:['xa','la'],ぃ:['xi','li'],ぅ:['xu','lu'],ぇ:['xe','le'],ぉ:['xo','lo'],ゃ:['xya','lya'],ゅ:['xyu','lyu'],ょ:['xyo','lyo'],ゎ:['xwa','lwa'],ゔ:['vu'],'ー':['-']};
 const combos={ぢゃ:['dya'],ぢゅ:['dyu'],ぢょ:['dyo'],きゃ:['kya'],きゅ:['kyu'],きょ:['kyo'],しゃ:['sha','sya'],しゅ:['shu','syu'],しょ:['sho','syo'],ちゃ:['cha','tya','cya'],ちゅ:['chu','tyu','cyu'],ちょ:['cho','tyo','cyo'],にゃ:['nya'],にゅ:['nyu'],にょ:['nyo'],ひゃ:['hya'],ひゅ:['hyu'],ひょ:['hyo'],みゃ:['mya'],みゅ:['myu'],みょ:['myo'],りゃ:['rya'],りゅ:['ryu'],りょ:['ryo'],ぎゃ:['gya'],ぎゅ:['gyu'],ぎょ:['gyo'],じゃ:['ja','jya','zya'],じゅ:['ju','jyu','zyu'],じょ:['jo','jyo','zyo'],びゃ:['bya'],びゅ:['byu'],びょ:['byo'],ぴゃ:['pya'],ぴゅ:['pyu'],ぴょ:['pyo'],ふぁ:['fa'],ふぃ:['fi'],ふぇ:['fe'],ふぉ:['fo'],てぃ:['thi'],でぃ:['dhi'],うぃ:['wi'],うぇ:['we'],うぉ:['who']};
 function normalize(s){return s.trim().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));}
@@ -145,7 +173,7 @@ function litColor(hex){return '#'+hex.slice(1).match(/../g).map(s=>Math.round(pa
 function neonColor(hex){const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;let hue=d===0?60:hi===r?60*((g-b)/d%6):hi===g?60*((b-r)/d+2):60*((r-g)/d+4);hue=(hue+360)%360;const c=.68,x=c*(1-Math.abs(hue/60%2-1)),m=.32,channels=hue<60?[c,x,0]:hue<120?[x,c,0]:hue<180?[0,c,x]:hue<240?[0,x,c]:hue<300?[x,0,c]:[c,0,x];return '#'+channels.map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('');}
 function highlightColor(k){const info=fingerMap[k];if(!info)return color('little');const base=color(info.finger);return 'aiueo'.includes(k)?neonColor(base):base;}
 const rowDefs=[{y:30,lead:62,keys:['1','2','3','4','5','6','7','8','9','0','-','^','¥'],suffix:'⌫'},{y:100,lead:96,keys:['q','w','e','r','t','y','u','i','o','p','@','['],suffix:''},{y:170,lead:116,keys:['a','s','d','f','g','h','j','k','l',';',':',']'],suffix:''},{y:240,lead:150,keys:['z','x','c','v','b','n','m',',','.','/','\\'],suffix:'SHIFT'}];
-function drawKey(k,label,x,y,w=64,dark=false,h=60){const f=dark?null:fingerMap[k],painted=f&&coloredKeys.has(k),g=element('g',{class:'key '+(painted?f.finger:'dark'),role:'button',tabindex:'0','aria-label':label+' キー'},$('keys'));element('rect',{x:x+3,y:y+3,width:w-6,height:h-6,rx:8,fill:dark?'#303139':keyPaint(k)},g);const frame=element('rect',{class:'learning-frame',x,y,width:w,height:h,rx:11,fill:'none',stroke:'none','stroke-width':5},g);const t=element('text',{x:x+w/2,y:y+h/2+7,'text-anchor':'middle'},g);t.textContent=label;g.addEventListener('click',()=>inputKey(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();inputKey(k);}});if(k)physicalKeys[k]=g;if(f)keyMap[k]={x:x+w/2,y:y+30,g,frame,text:t};}
+function drawKey(k,label,x,y,w=64,dark=false,h=60){const f=dark?null:fingerMap[k],painted=f&&coloredKeys.has(k),g=element('g',{class:'key '+(painted?f.finger:'dark'),role:'button',tabindex:'0','aria-label':label+' キー'},$('keys'));element('rect',{x:x+3,y:y+3,width:w-6,height:h-6,rx:8,fill:dark?'#303139':keyPaint(k)},g);const frame=element('rect',{class:'learning-frame',x,y,width:w,height:h,rx:11,fill:'none',stroke:'none','stroke-width':5},g);const t=element('text',{x:x+w/2,y:y+h/2+7,'text-anchor':'middle'},g);t.textContent=label;g.addEventListener('click',()=>free?freeTap(k,label):inputKey(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();free?freeTap(k,label):inputKey(k);}});if(k)physicalKeys[k]=g;if(f)keyMap[k]={x:x+w/2,y:y+30,g,frame,text:t};}
 rowDefs.forEach((r,i)=>{drawKey('', ['半/全','TAB','CAPS','SHIFT'][i],12,r.y,r.lead-22,true);r.keys.forEach((k,j)=>drawKey(k,k.toUpperCase(),r.lead+j*70,r.y));const end=r.lead+r.keys.length*70;if(r.suffix)drawKey('',r.suffix,end,r.y,Math.max(60,1058-end),true);});
 drawKey('','ENTER ↵',966,100,92,true,130);
 drawKey('','CTRL',12,310,95,true);drawKey('','ALT',115,310,95,true);drawKey(' ','SPACE',220,310,485,true);drawKey('','かな',715,310,90,true);drawKey('','ALT',815,310,90,true);drawKey('','CTRL',915,310,143,true);
@@ -165,8 +193,8 @@ function paintLearningFrames(){for(const[k,v]of Object.entries(keyMap)){v.text.t
 
 function statesFor(prefix,questionIndex=index){ensureQuestion(questionIndex);const parts=questions[questionIndex].parts;let states=[{i:0,rest:''}];for(const c of prefix){const next=[];for(const s of states){if(s.rest){if(s.rest[0]===c)next.push({i:s.i,rest:s.rest.slice(1)});}else if(s.i<parts.length){for(const opt of parts[s.i])if(opt[0]===c)next.push({i:s.i+1,rest:opt.slice(1)});}}states=[...new Map(next.map(s=>[s.i+'|'+s.rest,s])).values()];if(!states.length)break;}return states;}
 function guideFor(states,questionIndex=index){const parts=questions[questionIndex].parts;return states.map(s=>s.rest+parts.slice(s.i).map(p=>p[0]).join(''))[0]||'';}
-function updateHands(next){const target=keyMap[next],info=fingerMap[next],dirty=new Set();for(const f of fingers){const active=!!(started&&!finished&&info&&f.side===info.side&&f.finger===info.finger),x=active&&target?target.x:f.home.x,y=active&&target?target.y:f.home.y;if(f.x!==x||f.y!==y)dirty.add(f.side);f.active=active;f.tx=f.x=x;f.ty=f.y=y;const stroke=active?keyPaint(next):'none';if(f.strokeColor!==stroke){f.p.setAttribute('stroke',stroke);f.strokeColor=stroke;}f.p.style.filter='';}for(const side of dirty)paintHand(side);}
-function showTarget(next){const key=started&&!finished&&$('showNextKey').checked?next:null;if(highlightedKey!==key){if(keyMap[highlightedKey]){keyMap[highlightedKey].g.classList.toggle('target',false);keyMap[highlightedKey].text.style.fill=keyLetterColor(highlightedKey,false);}if(keyMap[key]){keyMap[key].g.classList.toggle('target',true);keyMap[key].text.style.fill=keyLetterColor(key,true);}highlightedKey=key;}updateHands(next);}
+function updateHands(next){const target=keyMap[next],info=fingerMap[next],dirty=new Set();for(const f of fingers){const active=!!((free||started&&!finished)&&info&&f.side===info.side&&f.finger===info.finger),x=active&&target?target.x:f.home.x,y=active&&target?target.y:f.home.y;if(f.x!==x||f.y!==y)dirty.add(f.side);f.active=active;f.tx=f.x=x;f.ty=f.y=y;const stroke=active?keyPaint(next):'none';if(f.strokeColor!==stroke){f.p.setAttribute('stroke',stroke);f.strokeColor=stroke;}f.p.style.filter='';}for(const side of dirty)paintHand(side);}
+function showTarget(next){const key=free||started&&!finished&&$('showNextKey').checked?next:null;if(highlightedKey!==key){if(keyMap[highlightedKey]){keyMap[highlightedKey].g.classList.toggle('target',false);keyMap[highlightedKey].text.style.fill=keyLetterColor(highlightedKey,false);}if(keyMap[key]){keyMap[key].g.classList.toggle('target',true);keyMap[key].text.style.fill=keyLetterColor(key,true);}highlightedKey=key;}updateHands(next);}
 function visibleInputView(){if(!questions.length)return{wordIndex:0,prefix:'',echo:'',remaining:''};let prefix=typed;if((busy||drainingInputs)&&!transitioning){for(const k of pendingKeys){if(isComplete(statesFor(prefix,index),index))break;const next=prefix+k;if(statesFor(next,index).length)prefix=next;}}return{qi:index,wordIndex:index,prefix,echo:prefix,remaining:transitioning?'':guideFor(statesFor(prefix,index),index)};}
 function render(){const view=visibleInputView(),rem=view.remaining,next=rem[0]||'';document.documentElement.style.setProperty('--active',keyPaint(next));romanNext.style.backgroundColor=keyPaint(next);romanNext.style.color=boxTextColor(keyPaint(next));renderTyped(view);
 $('welcome').hidden=started;$('exercise').hidden=!started||finished;$('complete').hidden=!finished;
@@ -249,7 +277,7 @@ function sayNextAfterInput(){stopSpeech();busy=true;render();const token=speechT
 function waitForLastLetter(){clearTimeout(answerTimer);answerTimer=setTimeout(()=>{answerTimer=0;if(started&&!finished&&transitioning)nextQuestion();},200);}
 function nextQuestion(){clearTimeout(answerTimer);answerTimer=0;if(!started||finished)return;transitioning=false;ensureQuestion(index+1);if(index===questions.length-1){finishPractice();}else{index++;displayedInput=String();typed='';if($('autoSpeak').checked&&!pendingKeys.length){render();sayNextAfterInput();}else{drainInputs();render();}clockTick();}}
 function inputKey(k,fromQueue=false){if(!started||finished||k.length!==1)return;if(timedPractice()&&Date.now()>=deadline){finishPractice();return;}k=k.toLowerCase();if(!fromQueue)playTone('key');if(busy||transitioning){const view=previewInput();if(view.qi>=questions.length)return;const states=statesFor(view.prefix+k,view.qi);if(!states.length){wrongInput(k);return;}if(pendingKeys.length<5000)pendingKeys.push(k);render();return;}const nextTyped=typed+k,states=statesFor(nextTyped);if(!states.length){wrongInput(k);return;}typed=nextTyped;strokes++;if(isComplete(states,index)){score++;transitioning=true;render();tone(true);waitForLastLetter();}else render();}
-document.addEventListener('keydown',e=>{if(!$('settingsView').hidden)return;if(e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const el=e.target;if(el.matches('textarea,select,input')&&el!==$('mobileInput'))return;if(el.matches('button')&&e.key==='Enter')return;if(el.matches('button')&&e.key===' '&&started)return;if(!started&&(e.key===' '||e.key==='Enter')){e.preventDefault();start();}else if(started&&!finished&&e.key.length===1){e.preventDefault();inputKey(e.key);}});
+document.addEventListener('keydown',e=>{if(free)return;if(!$('settingsView').hidden)return;if(e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const el=e.target;if(el.matches('textarea,select,input')&&el!==$('mobileInput'))return;if(el.matches('button')&&e.key==='Enter')return;if(el.matches('button')&&e.key===' '&&started)return;if(!started&&(e.key===' '||e.key==='Enter')){e.preventDefault();start();}else if(started&&!finished&&e.key.length===1){e.preventDefault();inputKey(e.key);}});
 $('mobileInput').addEventListener('input',e=>{if(e.isComposing)return;const s=e.target.value;e.target.value='';if(/[ぁ-んァ-ン]/.test(s)){$('status').textContent='日本語入力をオフにして、英字で入力してください。';return;}for(const k of s)inputKey(k);});$('mobileInput').addEventListener('compositionend',()=>{$('mobileInput').value='';$('status').textContent='日本語入力をオフにして、英字で入力してください。';});
 function focusTyping(){if(started&&!finished)$('mobileInput').focus({preventScroll:true});}
 $('word').onclick=focusTyping;$('romaji').onclick=focusTyping;$('romaji').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();focusTyping();}});
@@ -310,8 +338,8 @@ function hwInitResults(){hw.results=hw.items.map((it,i)=>({index:i+1,globalIndex
 function hwRecord(){if(!hw.active||hw.submitted||hw.sending)return;const result=hw.results[index];if(!result)return;result.input=typed;result.answered=true;result.correct=result.errors===0&&!result.answerViewed&&isComplete(statesFor(typed),index);}
 function hwRefresh(){if(!hw.active)return;$('again').hidden=true;$('hwSubmit').hidden=!finished;$('hwSubmit').disabled=hw.submitted||hw.sending||hw.pending||!hw.results.length;$('hwSubmit').textContent=hw.sending?'提出中…':hw.submitted?(hw.reviewMode?'復習結果を送信済み':'提出ずみ'):'先生にていしゅつする';$('hwVerify').hidden=!hw.pending;$('hwNext').hidden=!hw.submitted||hw.cycleCompleted;$('hwReview').hidden=!hw.submitted||!hw.results.some(r=>!r.correct);$('hwRound').hidden=!hw.submitted||!hw.cycleCompleted;$('hwAnswer').hidden=finished;$('hwSkip').hidden=finished;$('hwSession').textContent='宿題 '+hw.code+' ・ '+hw.roundNumber+'周目 ・ '+hw.setNumber+' / '+hw.totalSets+'セット';$('restart').disabled=hw.submitted||hw.pending||hw.sending;}
 function hwStart(config,progress={},force=false){hwCheckProgressRevision(config,progress);const mode=hwModeFromConfig(config),all=hwItems(config.items,mode),daily=Math.max(1,Math.min(50,Math.floor(Number(config.dailyCount)||5))),submittedCount=Math.max(0,Math.floor(Number(progress.submittedCount)||0)),sets=Math.ceil(all.length/daily),done=!force&&submittedCount>0&&submittedCount%sets===0,setIndex=submittedCount%sets;stopSpeech();hw.active=false;hwInitialSettings(config);hw.config={...config,dailyCount:daily,practiceMode:mode};hw.mode=mode;hw.length=hwReadLength(config);hw.code=hwCode(config.code);hw.totalSets=sets;hw.submitNumber=submittedCount+1;hw.roundNumber=done?submittedCount/sets:Math.floor(submittedCount/sets)+1;hw.setNumber=setIndex+1;hw.reviewMode=false;hw.submitted=done;hw.cycleCompleted=done;hw.pending=false;hw.sending=false;hw.items=done?hwItems(progress.wrongItems?.length?progress.wrongItems:all):all.slice(setIndex*daily,(setIndex+1)*daily);$('practiceMode').value=mode;$('hwPracticeMode').value=mode;questions=hw.items.map(hwQuestion);reset();hw.active=true;hwInitResults();if(done){hw.results=(progress.wrongItems||[]).map(r=>({...r,correct:false,answered:true}));finished=true;started=true;$('result').textContent=hw.roundNumber+'周目の宿題は提出済みです。';render();}$('homeworkView').hidden=true;$('practiceView').hidden=false;$('settingsView').hidden=true;if(!done)start();$('openSettings').hidden=false;$('restart').hidden=false;$('hwSession').hidden=false;hwRefresh();hwMessage(done?'1周が終わりました。復習するか、最初からもう一周できます。':timedPractice()?'このセットは'+hw.length.minutes+'分です。':'今日の宿題は'+questions.length+'問です。');}
-async function hwLoad(){if(hw.sending||hw.pending){hwMessage('先に提出の記録を確認してください。');return;}const code=hwCode($('hwCode').value);if(!/^[A-Z0-9]{4,12}$/.test(code)){hwMessage('宿題コードを入力してください。');return;}const button=$('hwLoad');button.disabled=true;hwMessage('宿題を読み込んでいます…');try{const response=await hwGet({action:'getConfig',code});if(!response?.ok)throw Error(response?.error||'宿題コードが見つかりません。');const progress=await hwGet({action:'getProgress',code,studentId:code,name:code,...hwRevisionParams(response.config)});if(!progress?.ok)throw Error(progress?.error||'進捗を確認できません。もう一度お試しください。');hwStart({...response.config,code},progress);}catch(error){hwMessage(error.message);}finally{button.disabled=false;}}
-async function hwCreate(){if(hwEditState.config||hwEditState.busy){$('hwTeacherStatus').textContent='新しく発行する場合は、先に編集をやめてください。';return;}if(hw.active){$("hwTeacherStatus").textContent="宿題コードの画面に戻ってから作成してください。";return;}const mode=hwTeacherMode(),groups=mode==='home'?['ホームポジション']:[...hwGroupSelection()].filter(g=>hwAvailableGroups()[g]?.length);if(!groups.length){$('hwTeacherStatus').textContent='出題する行を選んでください。';return;}const button=$('hwCreate');button.disabled=true;let code='',sent=false;try{$('hwTeacherStatus').textContent='宿題コードを作っています…';for(let i=0;i<12;i++){code=String(Math.floor(1000+Math.random()*9000));const existing=await hwGet({action:'getConfig',code});if(!existing?.ok)break;code='';}if(!code)throw Error('空いているコードを見つけられませんでした。再度お試しください。');const {items,dailyCount,practiceSettings}=hwAssignment(groups);const payload={action:'createConfig',code,groups,dailyCount,shuffle:mode==='home'?$('hwHomeOrder').value==='random':$('hwShuffle').checked,practiceMode:mode,totalCount:items.length,items,practiceSettings,createdAt:new Date().toISOString()};await hwPost(payload);sent=true;const confirmed=await hwGet({action:'getConfig',code});if(!confirmed?.ok||JSON.stringify(confirmed.config?.items)!==JSON.stringify(items)||JSON.stringify(hwReadDefaults(confirmed.config))!==JSON.stringify(practiceSettings))throw Error('保存結果を確認できませんでした。');$('hwCreatedCode').textContent=code;$('hwCreatedCode').hidden=false;$('hwCode').value=code;$('hwTeacherStatus').textContent=hwLengthSummary({items,dailyCount,practiceMode:mode,practiceSettings})+'。コードを生徒に伝えてください。';}catch(error){$('hwTeacherStatus').textContent=(sent?'コード '+code+' の保存要求は送信済みですが、':'')+error.message;}finally{button.disabled=false;}}
+async function hwLoad(){if(free||$("hwLoad").disabled)return;if(hw.sending||hw.pending){hwMessage('先に提出の記録を確認してください。');return;}const code=hwCode($('hwCode').value);if(!/^[A-Z0-9]{4,12}$/.test(code)){hwMessage('宿題コードを入力してください。');return;}const button=$('hwLoad');button.disabled=true;hwMessage('宿題を読み込んでいます…');try{const response=await hwGet({action:'getConfig',code});if(!response?.ok)throw Error(response?.error||'宿題コードが見つかりません。');if(response.config?.practiceMode==='free')return await freeLoad({...response.config,code});const progress=await hwGet({action:'getProgress',code,studentId:code,name:code,...hwRevisionParams(response.config)});if(!progress?.ok)throw Error(progress?.error||'進捗を確認できません。もう一度お試しください。');hwStart({...response.config,code},progress);}catch(error){hwMessage(error.message);}finally{button.disabled=false;}}
+async function hwCreate(){if(hwEditState.config||hwEditState.busy){$('hwTeacherStatus').textContent='新しく発行する場合は、先に編集をやめてください。';return;}if(hw.active){$("hwTeacherStatus").textContent="宿題コードの画面に戻ってから作成してください。";return;}if(hwTeacherMode()==='free')return freeCreate();const mode=hwTeacherMode(),groups=mode==='home'?['ホームポジション']:[...hwGroupSelection()].filter(g=>hwAvailableGroups()[g]?.length);if(!groups.length){$('hwTeacherStatus').textContent='出題する行を選んでください。';return;}const button=$('hwCreate');button.disabled=true;let code='',sent=false;try{$('hwTeacherStatus').textContent='宿題コードを作っています…';for(let i=0;i<12;i++){code=String(Math.floor(1000+Math.random()*9000));const existing=await hwGet({action:'getConfig',code});if(!existing?.ok)break;code='';}if(!code)throw Error('空いているコードを見つけられませんでした。再度お試しください。');const {items,dailyCount,practiceSettings}=hwAssignment(groups);const payload={action:'createConfig',code,groups,dailyCount,shuffle:mode==='home'?$('hwHomeOrder').value==='random':$('hwShuffle').checked,practiceMode:mode,totalCount:items.length,items,practiceSettings,createdAt:new Date().toISOString()};await hwPost(payload);sent=true;const confirmed=await hwGet({action:'getConfig',code});if(!confirmed?.ok||JSON.stringify(confirmed.config?.items)!==JSON.stringify(items)||JSON.stringify(hwReadDefaults(confirmed.config))!==JSON.stringify(practiceSettings))throw Error('保存結果を確認できませんでした。');$('hwCreatedCode').textContent=code;$('hwCreatedCode').hidden=false;$('hwCode').value=code;$('hwTeacherStatus').textContent=hwLengthSummary({items,dailyCount,practiceMode:mode,practiceSettings})+'。コードを生徒に伝えてください。';}catch(error){$('hwTeacherStatus').textContent=(sent?'コード '+code+' の保存要求は送信済みですが、':'')+error.message;}finally{button.disabled=false;}}
 function hwConfirmProgress(progress){if(hwRevision(hw.config)!==hwRevision(progress))return false;if(!progress?.ok||Number(progress.submittedCount)<hw.submitNumber)return false;hw.pending=false;hw.submitted=true;if(hw.setNumber===hw.totalSets)hw.cycleCompleted=true;hwRefresh();hwMessage('提出しました。'+(hw.cycleCompleted?'1周が終わりました。':'次のセットを始められます。'));return true;}
 async function hwVerify(){try{if(!await hwEnsureLatest())return;}catch(error){hwMessage('更新の確認ができません。もう一度お試しください。');return;}const button=$('hwVerify');button.disabled=true;try{const progress=await hwGet({action:'getProgress',code:hw.code,studentId:hw.code,name:hw.code,...hwRevisionParams(hw.config)});if(!hwConfirmProgress(progress))hwMessage('まだ提出の記録を確認できません。少し待って「提出を確認」を押してください。');}catch(error){hwMessage('提出記録を確認できません。通信を確認してください。');}finally{button.disabled=false;}}
 async function hwSubmit(){if(!hw.active||!finished||hw.submitted||hw.sending||hw.pending||!hw.results.length||hw.results.some(r=>!r.answered))return;hw.sending=true;hwRefresh();try{if(!await hwEnsureLatest()){hw.sending=false;hwRefresh();return;}}catch(error){hw.sending=false;hwRefresh();hwMessage('更新の確認ができません。通信を確認して、もう一度提出してください。');return;}const payload={action:'submitHomework',code:hw.code,studentId:hw.code,name:hw.code,...hwRevisionParams(hw.config),submitNumber:hw.submitNumber,roundNumber:hw.roundNumber,setNumber:hw.setNumber,datetime:new Date().toISOString(),accuracy:Math.round(hw.results.filter(r=>r.correct).length/hw.results.length*1000)/10,allFinished:!hw.reviewMode&&hw.setNumber===hw.totalSets,reviewMode:hw.reviewMode,results:hw.results};try{await hwPost(payload);if(hw.reviewMode){hw.submitted=true;hwMessage('復習結果を送信しました。シートへの記録は、この画面では確認できません。');}else{hw.pending=true;const progress=await hwGet({action:'getProgress',code:hw.code,studentId:hw.code,name:hw.code,...hwRevisionParams(hw.config)});if(!hwConfirmProgress(progress))hwMessage('送信済みです。シートへの記録を確認できないため「提出を確認」を押してください。');}}catch(error){hw.pending=true;hwMessage('送信・記録を確認できません。「提出を確認」で記録を確認してください。');}finally{hw.sending=false;hwRefresh();}}
@@ -426,7 +454,7 @@ function hwTimedItem(i){
 function hwResult(item,question,i){
   return {index:i+1,globalIndex:item.globalIndex,group:item.group,text:item.text,kana:item.kana,practiceMode:item.practiceMode,target:question.parts.map(p=>p[0]).join(''),input:'',correct:false,answered:false,answerViewed:false,errors:0};
 }
-hwGroupOptions=function(){const mode=hwTeacherMode(),home=mode==='home',box=$('hwGroups');box.replaceChildren();$('hwGroups').hidden=home;$('hwGroupActions').hidden=home;$('hwHomeOptions').hidden=!home;$('hwShuffleOption').hidden=home;$('hwPracticeMode').disabled=hw.active;$('hwCreate').disabled=hw.active||!!hwEditState.config||hwEditState.busy;$('hwHomeOrder').disabled=hw.active;hwLengthControls();for(const id of ['hwLength','hwCount','hwMinutes'])$(id).disabled=hw.active;if(home)return;const selection=hwGroupSelection();for(const [name,words]of Object.entries(hwAvailableGroups())){const label=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span');label.className='row-choice';check.type='checkbox';check.checked=selection.has(name);check.disabled=hw.active;check.onchange=()=>{if(check.checked)selection.add(name);else selection.delete(name);};text.textContent=mode==='kana'?name.replace(/[（(][^）)]*[）)]/g,''):name+'（'+words.length+'語）';label.append(check,text);box.append(label);}};
+hwGroupOptions=function(){const isFree=hwTeacherMode()==="free";$("freeGoalLabel").hidden=!isFree;const mode=hwTeacherMode(),home=mode==='home',box=$('hwGroups');box.replaceChildren();$('hwGroups').hidden=home;$('hwGroupActions').hidden=home;$('hwHomeOptions').hidden=!home;$('hwShuffleOption').hidden=home;$('hwPracticeMode').disabled=hw.active;$('hwCreate').disabled=hw.active||!!hwEditState.config||hwEditState.busy;$('hwHomeOrder').disabled=hw.active;hwLengthControls();for(const id of ['hwLength','hwCount','hwMinutes'])$(id).disabled=hw.active;if(isFree){for(const id of ["hwGroups","hwGroupActions","hwLengthOption","hwDailyOption","hwCountOption","hwTimeOption","hwShuffleOption","hwKanaRoundHint"])$(id).hidden=true;return}if(home)return;const selection=hwGroupSelection();for(const [name,words]of Object.entries(hwAvailableGroups())){const label=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span');label.className='row-choice';check.type='checkbox';check.checked=selection.has(name);check.disabled=hw.active;check.onchange=()=>{if(check.checked)selection.add(name);else selection.delete(name);};text.textContent=mode==='kana'?name.replace(/[（(][^）)]*[）)]/g,''):name+'（'+words.length+'語）';label.append(check,text);box.append(label);}};
 hwItems=function(items,mode){if(!Array.isArray(items)||!items.length||items.length>5000)throw Error('宿題の問題データを確認してください。');return items.map((it,i)=>{const practiceMode=mode||it.practiceMode||hw.mode||'words',word=wordRecord({text:it.text||it.kana,kana:it.kana});if(!word.text||word.text.length>200||!word.kana||word.kana.length>100)throw Error('宿題の問題データが正しくありません。');const record={group:String(it.group||''),text:word.text,kana:word.kana,globalIndex:Number(it.globalIndex)||i+1,practiceMode};if(practiceMode==='home'){const target=String(it.target||it.text).toLowerCase();if(!['f','j'].includes(target))throw Error('ホームポジションのキーはF・Jです。');record.target=target;record.text=target.toUpperCase();}hwQuestion(record);return record;});};
 hwInitResults=function(){
   const items=timedPractice()?hw.items.map((_,i)=>hwTimedItem(i)):hw.items;
@@ -472,7 +500,7 @@ async function hwEditLoad(){
  hwEditCancel();hwEditState.busy=true;hwEditControls();
  try{
   const response=await hwGet({action:'getConfig',code});if(!response?.ok)throw Error(response?.error||'宿題コードが見つかりません。');
-  if(response.updateProtocol!==1||response.configHistory!=='append')throw Error('保存先が履歴を残す設定変更に未対応です。今回のGoogle Apps Scriptへの更新後に利用できます。既存の宿題はそのまま使えます。');
+  if(response.config.practiceMode==='free')throw Error('自由入力の個数を変えるときは、新しいコードを作ってください。');if(response.updateProtocol!==1||response.configHistory!=='append')throw Error('保存先が履歴を残す設定変更に未対応です。今回のGoogle Apps Scriptへの更新後に利用できます。既存の宿題はそのまま使えます。');
   const config={...response.config,code},mode=hwModeFromConfig(config);hwItems(config.items,mode);
   const available=hwEditGroups(config.items,hwReadLength(config).limit==='count');
   hwEditState.config=config;hwEditState.available=available;hwEditState.mode=mode;
@@ -483,7 +511,7 @@ async function hwEditLoad(){
   $('hwTeacherStatus').textContent='設定を変更して「同じコードで更新する」を押してください。';
  }catch(error){$('hwTeacherStatus').textContent=error.message;}finally{hwEditState.busy=false;hwEditControls();}
 }
-async function hwUpdate(){
+async function hwUpdate(){if(hwTeacherMode()==="free"){$("hwTeacherStatus").textContent="自由入力は編集をやめて新しいコードを作ってください。";return}
  if(hw.active||hwEditState.busy||!hwEditState.config)return;
  const config=hwEditState.config,code=config.code,password=$('hwEditPassword').value;
  if(!password){$('hwTeacherStatus').textContent='先生用の編集パスワードを入力してください。';return;}
@@ -525,6 +553,190 @@ $('hwEditCode').oninput=()=>{$('hwEditCode').value=hwCode($('hwEditCode').value)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)hwCheckOpenHomework();});
 window.addEventListener('focus',hwCheckOpenHomework);hwScheduleUpdateCheck();
 
+
+
+const freeMap=new Map();
+for(const [letter,forms] of Object.entries({...kana,...combos,っ:['xtu','ltu','xtsu','ltsu'],しぇ:['she'],ちぇ:['che'],じぇ:['je']}))for(const form of forms)freeMap.set(form,letter);
+function freeConvert(raw,type){
+ let s=raw.trim(),text='',valid=true;
+ if(type==='direct')return {text:s,valid};
+ s=s.normalize('NFKC').toLowerCase();
+ while(s){
+  if(/^([bcdfghjklmpqrstvwxyz])\1/.test(s)||s.startsWith('tch')){text+='っ';s=s.slice(1);continue}
+  let n=Math.min(s.length,4);
+  while(n&&!freeMap.has(s.slice(0,n)))n--;
+  if(n){text+=freeMap.get(s.slice(0,n));s=s.slice(n)}
+  else{if(/[a-z]/.test(s[0]))valid=false;text+=s[0];s=s.slice(1)}
+ }
+ if(type==='k')text=text.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+ return {text,valid}
+}
+function freeSave(){
+ try{localStorage.setItem(free.key,JSON.stringify({...free,busy:false,raw:$('freeRaw').value,type:$('freeType').value}))}
+ catch(e){$('freeMsg').textContent='この端末に下書きを保存できません。'}
+}
+function freeOpen(config=null,count=0){
+ reset();
+ const code=config?.code||'',revision=config?.revision||'',goal=Number(config?.totalCount||0),key='irodori-free-v1:'+code+':'+revision;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ free={key,code,revision,goal,number:count+1,words:[],edit:-1,id:'',done:false,busy:false};
+ if(Array.isArray(saved.words)&&saved.words.every(w=>typeof w==='string')&&(!code||saved.number===count+1||saved.id)){
+  Object.assign(free,{words:saved.words,number:saved.number,edit:saved.edit,id:saved.id,done:saved.done,previous:saved.previous});
+  if(saved.done)free.next=count+1;
+ }else saved={};
+ $('freeRaw').value=saved.raw||'';$('freeType').value=saved.type||'h';
+ $('freeCode').textContent=code?'宿題 '+code+' ・ '+free.number+'回目':'';
+ for(const id of ['practiceView','openSettings','restart','homeworkView'])if($(id))$(id).hidden=true;
+ if(false)$('freeToggle').textContent='練習に戻る';
+ $('freeView').hidden=false;$('freeDock').append($('keyboard'));
+ $('freeBoard').checked=$('showKeyboard').checked;$('freeHands').checked=$('showHands').checked;
+ freeBoard();freeRender(free.done?'提出しました。':free.id?'提出の記録を確認してください。':'');$('freeRaw').focus()
+}
+function freeBoard(){
+ $('keyboard').hidden=!$('freeBoard').checked;handGroup.style.display=$('freeHands').checked?'':'none'
+}
+$('freeBoard').onchange=$('freeHands').onchange=freeBoard;
+function freeExit(){
+ if(free.busy)return;
+ freeSave();clearTimeout(freeTimer);free=null;
+ $('practice').after($('keyboard'));$('freeView').hidden=true;$('openSettings').hidden=false;
+ document.body.classList.remove('free-print');$('freeWords').replaceChildren();
+ if(false){$('freeToggle').textContent='自由入力';$('practiceView').hidden=false;$('restart').hidden=false}
+ reset()
+}
+function freeFlash(k){
+ playTone('key');clearTimeout(freeTimer);showTarget(k);freeTimer=setTimeout(()=>showTarget(''),120)
+}
+function freeTap(k,label){
+ if(!free||$('freeEditor').hidden)return;
+ const el=$('freeRaw');el.focus();
+ if(label==='ENTER ↵')return freeAdd();
+ let a=el.selectionStart,b=el.selectionEnd;
+ if(label==='⌫'){if(a===b)a=Math.max(0,a-1);k=''}
+ else if(!k||el.value.length>=300)return;
+ el.setRangeText(k,a,b,'end');freeFlash(k);freePreview()
+}
+function freePreview(){
+ if(!free)return;
+ const {text,valid}=freeConvert($('freeRaw').value,$('freeType').value);
+ $('freePreview').textContent=text;$('freeAdd').disabled=!text||!valid||text.length>100;
+ $('freeMsg').textContent=text.length>100?'100文字までにしてください。':!valid?'「ん」は nn です。ローマ字を最後まで入力してください。':'';
+ freeSave()
+}
+function freeRender(message=''){
+ const f=free,locked=!!f.id,full=f.goal>0&&f.words.length>=f.goal;
+ $('freeEditor').hidden=locked||full&&f.edit<0;
+ $('freeCount').textContent=f.words.length+(f.goal?' / '+f.goal:'')+' こ';
+ $('freeSend').hidden=!f.code||f.done;$('freeSend').disabled=!full||f.edit>=0||f.busy;
+ $('freeSend').textContent=f.busy?'確認中…':locked?'提出を確認・再送':'提出する';
+ $('freeNew').hidden=f.code?!f.done:!f.words.length;
+ $('freePrint').disabled=!f.words.length||f.edit>=0;
+ $('freeAdd').textContent=f.edit<0?'できた':'なおす';$('freeCancel').hidden=f.edit<0;
+ $('freeList').replaceChildren();
+ f.words.forEach((word,i)=>{
+  const li=document.createElement('li'),span=document.createElement('span');span.textContent=word;li.append(span);
+  if(!locked)for(const name of ['なおす','けす']){
+   const b=document.createElement('button');b.textContent=name;b.disabled=f.edit>=0;
+   b.onclick=()=>{
+    if(name==='けす'){f.words.splice(i,1)}
+    else{f.previous=[$('freeType').value,$('freeRaw').value];f.edit=i;$('freeType').value='direct';$('freeRaw').value=word}
+    freeRender();$('freeRaw').focus()
+   };li.append(b)
+  }
+  $('freeList').append(li)
+ });
+ freePreview();if(message)$('freeMsg').textContent=message
+}
+function freeClear(){
+ [$('freeType').value,$('freeRaw').value]=free.previous||[$('freeType').value,''];delete free.previous;free.edit=-1;freeRender();$('freeRaw').focus()
+}
+function freeAdd(){
+ if(!free||$('freeEditor').hidden||$('freeAdd').disabled)return;
+ const {text,valid}=freeConvert($('freeRaw').value,$('freeType').value);
+ if(!valid||!text||text.length>100||/[\x00-\x1f]/.test(text))return;
+ if(free.edit>=0)free.words[free.edit]=text;else free.words.push(text);
+ freeClear();$('freeList').scrollTop=$('freeList').scrollHeight
+}
+$('freeRaw').oninput=freePreview;$('freeType').onchange=()=>{freePreview();$('freeRaw').focus()};
+$('freeRaw').onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Enter'){e.preventDefault();if(!e.repeat)freeAdd()}
+ else if(e.key.length===1)freeFlash(e.key.toLowerCase())
+};
+$('freeAdd').onclick=freeAdd;$('freeCancel').onclick=freeClear;
+$('freeNew').onclick=()=>{
+ if(!free.done&&!confirm('今のことばを消して、新しくつくりますか？'))return;
+ if(free.done)free.number=Math.max(free.number+1,free.next||0);
+ Object.assign(free,{words:[],id:'',done:false,edit:-1,previous:null});
+ if(free.code)$('freeCode').textContent='宿題 '+free.code+' ・ '+free.number+'回目';
+ freeClear()
+};
+$('freePrint').onclick=()=>{
+ $('freeWords').replaceChildren();
+ for(const w of free.words){const li=document.createElement('li');li.textContent=w;$('freeWords').append(li)}
+ document.body.classList.add('free-print');window.print()
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('free-print'));
+if(false)$('freeToggle').onclick=()=>{
+ if(free)return freeExit();
+ if(!started||finished||confirm('今の練習を終えて自由入力にしますか？'))freeOpen()
+};
+
+async function freeCreate(){
+ const goal=Number($('freeGoal').value),status=$('hwTeacherStatus'),button=$('hwCreate');
+ if(!Number.isInteger(goal)||goal<1||goal>50){status.textContent='1〜50こで指定してください。';return}
+ button.disabled=true;$('hwCreatedCode').hidden=true;status.textContent='宿題コードを作っています…';
+ let code='';
+ try{
+  if((await hwGet({action:'freeInfo'}))?.freeProtocol!==1)throw Error('自由入力用の Apps Script を更新してください。');
+  for(let i=0;i<12;i++){
+   const candidate=String(1000+Math.floor(Math.random()*9000));
+   if(!(await hwGet({action:'getConfig',code:candidate}))?.ok){code=candidate;break}
+  }
+  if(!code)throw Error('もう一度作成してください。');
+  const creationId=crypto.randomUUID(),practiceSettings={...hwCaptureSettings(),creationId,practiceMode:'free'};
+  await hwPost({action:'createFree',code,goal,practiceSettings});
+  const result=await hwGet({action:'getConfig',code});
+  if(result.config?.practiceMode!=='free'||result.config.practiceSettings?.creationId!==creationId||result.config.totalCount!==goal)throw Error('保存を確認できませんでした。');
+  $('hwCreatedCode').textContent=code;$('hwCreatedCode').hidden=false;$('hwCode').value=code;
+  status.textContent='自由入力 ・ '+goal+'こ。コードを生徒に伝えてください。'
+ }catch(e){status.textContent=(code?'コード '+code+'　':'')+e.message}
+ finally{button.disabled=false}
+}
+async function freeLoad(config){
+ const result=await hwGet({action:'freeInfo',code:config.code,revision:hwRevision(config)});
+ if(!result.ok||result.freeProtocol!==1||result.goal!==config.totalCount)throw Error(result.error||'自由入力の設定を確認できません。');
+ hw.active=false;hwInitialSettings(config);hwMessage('');$('hwSession').hidden=true;
+ freeOpen(config,result.count);
+ if(free.id&&!free.done)await freeSubmit(true)
+}
+async function freeSubmit(checkOnly=false){
+ const f=free;if(!f||f.done||f.busy||f.words.length!==f.goal||f.edit>=0)return;
+ f.id=f.id||crypto.randomUUID();f.busy=true;freeRender('提出の記録を確認しています…');
+ let message='提出を確認できません。少し待って「提出を確認・再送」を押してください。';
+ try{
+  const data={code:f.code,revision:f.revision,requestId:f.id,submitNumber:f.number};
+  const check=()=>hwGet({action:'freeInfo',...data});
+  let result=await check();
+  if(result.ok&&!result.saved&&result.count>=f.number){
+   f.number=result.count+1;f.id='';$('freeCode').textContent='宿題 '+f.code+' ・ '+f.number+'回目';
+   message='別の提出がありました。ことばを確認してもう一度提出してください。'
+  }else if(result.ok&&!result.saved&&!checkOnly){
+   await hwPost({action:'submitFree',...data,words:f.words});result=await check()
+  }
+  if(result.freeProtocol===1&&result.ok&&result.saved&&result.requestId===f.id&&result.number===f.number){
+   f.done=true;message='提出しました。'
+  }else if(result.error)message=result.error
+ }catch(e){}
+ finally{f.busy=false;freeRender(message)}
+}
+$('freeSend').onclick=()=>freeSubmit();
+const freeBack=$('hwHome').onclick;
+$('hwHome').onclick=()=>{
+ if(!free)return freeBack();
+ if(free.busy)return;
+ freeExit();$('homeworkView').hidden=false;hwMessage('')
+};
 
 renderRows();renderConsonants();
 loadLesson(0);recolor();initVoices();if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',initVoices);hwReady();
