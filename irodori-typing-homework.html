@@ -704,8 +704,15 @@ async function freeCreate(){
   if(!code)throw Error('もう一度作成してください。');
   const creationId=crypto.randomUUID(),practiceSettings={...hwCaptureSettings(),creationId,practiceMode:'free'};
   await hwPost({action:'createFree',code,goal,practiceSettings});
-  const result=await hwGet({action:'getConfig',code});
-  if(result.config?.practiceMode!=='free'||result.config.practiceSettings?.creationId!==creationId||result.config.totalCount!==goal)throw Error('保存を確認できませんでした。');
+  let confirmed=false;
+  for(let attempt=0;attempt<6;attempt++){
+   const result=await hwGet({action:'getConfig',code});
+   if(result.config?.practiceMode==='free'&&result.config.practiceSettings?.creationId===creationId&&result.config.totalCount===goal){confirmed=true;break}
+   const receipt=await hwGet({action:'freeCreateStatus',code,requestId:creationId});
+   if(receipt.status==='rejected')throw Error(receipt.error||'保存に失敗しました。');
+   if(attempt<5)await new Promise(resolve=>setTimeout(resolve,1500));
+  }
+  if(!confirmed)throw Error('保存結果が未確認です。少し待って、コードを読み込んでください。');
   $('hwCreatedCode').textContent=code;$('hwCreatedCode').hidden=false;$('hwCode').value=code;
   status.textContent='自由入力 ・ '+goal+'こ。コードを生徒に伝えてください。'
  }catch(e){status.textContent=(code?'コード '+code+'　':'')+e.message}
