@@ -27,7 +27,7 @@ h1{display:flex;align-items:center;gap:10px}.app-icon{width:36px;height:36px;obj
 <section class="settings" id="freeCard">
 <div class="freeLine"><h2>自由入力 <small id="freeCode"></small></h2><strong id="freeCount"></strong></div>
 <div id="freeEditor">
-<div class="freeLine"><select id="freeType" aria-label="入力方法"><option value="h">ローマ字 → ひらがな</option><option value="k">ローマ字 → カタカナ</option><option value="direct">そのまま入力</option></select>
+<div class="freeLine">
 <input id="freeRaw" aria-label="ことば" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="すきなことばを入力">
 <button class="primary" id="freeAdd">できた</button><button class="secondary" id="freeCancel" hidden>やめる</button></div>
 <div id="freePreview" aria-live="polite"></div></div>
@@ -40,7 +40,7 @@ h1{display:flex;align-items:center;gap:10px}.app-icon{width:36px;height:36px;obj
 <style>
 #freeCard{display:block;max-width:1080px;margin:auto;padding:20px 26px}#freeDock{max-width:1080px;margin:auto}
 .freeLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#freeCard h2,#freeMsg{flex:1;margin:0;min-width:150px}#freeCount,#freeMsg{color:#076d60;font-weight:bold}#freeCode{font-size:15px;color:#636878}
-#freeEditor{margin-top:14px}#freeRaw,#freeType{font:inherit;padding:12px;border-radius:12px;border:1px solid #b1bebd;background:white;color:#202127}#freeRaw{flex:1;min-width:150px;font-size:21px}
+#freeEditor{margin-top:14px}#freeRaw{font:inherit;padding:12px;border-radius:12px;border:1px solid #b1bebd;background:white;color:#202127;flex:1;min-width:150px;font-size:21px}
 #freePreview{text-align:center;font-size:36px;font-weight:bold;min-height:1.6em;overflow-wrap:anywhere;color:#126e60}
 #freeList{display:flex;flex-wrap:wrap;gap:8px;padding:0;max-height:26vh;overflow:auto;counter-reset:words}
 #freeList li{display:flex;align-items:center;gap:8px;background:#f0f7f5;border-radius:12px;padding:7px 12px;max-width:100%;overflow-wrap:anywhere;font-size:20px}
@@ -318,9 +318,8 @@ $('appIcon').src=$('appFavicon').href;
 
 const freeMap=new Map();
 for(const [letter,forms] of Object.entries({...kana,...combos,っ:['xtu','ltu','xtsu','ltsu'],しぇ:['she'],ちぇ:['che'],じぇ:['je']}))for(const form of forms)freeMap.set(form,letter);
-function freeConvert(raw,type){
+function freeConvert(raw){
  let s=raw.trim(),text='',valid=true;
- if(type==='direct')return {text:s,valid};
  s=s.normalize('NFKC').toLowerCase();
  while(s){
   if(/^([bcdfghjklmpqrstvwxyz])\1/.test(s)||s.startsWith('tch')){text+='っ';s=s.slice(1);continue}
@@ -329,11 +328,10 @@ function freeConvert(raw,type){
   if(n){text+=freeMap.get(s.slice(0,n));s=s.slice(n)}
   else{if(/[a-z]/.test(s[0]))valid=false;text+=s[0];s=s.slice(1)}
  }
- if(type==='k')text=text.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
  return {text,valid}
 }
 function freeSave(){
- try{localStorage.setItem(free.key,JSON.stringify({...free,busy:false,raw:$('freeRaw').value,type:$('freeType').value}))}
+ try{localStorage.setItem(free.key,JSON.stringify({...free,busy:false,raw:$('freeRaw').value}))}
  catch(e){$('freeMsg').textContent='この端末に下書きを保存できません。'}
 }
 function freeOpen(config=null,count=0){
@@ -345,7 +343,8 @@ function freeOpen(config=null,count=0){
   Object.assign(free,{words:saved.words,number:saved.number,edit:saved.edit,id:saved.id,done:saved.done,previous:saved.previous});
   if(saved.done)free.next=count+1;
  }else saved={};
- $('freeRaw').value=saved.raw||'';$('freeType').value=saved.type||'h';
+ $('freeRaw').value=saved.raw||'';
+ if(Array.isArray(free.previous))free.previous=free.previous[1];
  $('freeCode').textContent=code?'宿題 '+code+' ・ '+free.number+'回目':'';
  for(const id of ['practiceView','openSettings','restart'])if($(id))$(id).hidden=true;
  if($('freeToggle'))$('freeToggle').textContent='練習に戻る';
@@ -379,9 +378,9 @@ function freeTap(k,label){
 }
 function freePreview(){
  if(!free)return;
- const {text,valid}=freeConvert($('freeRaw').value,$('freeType').value);
- $('freePreview').textContent=text;$('freeAdd').disabled=!text||!valid||text.length>100;
- $('freeMsg').textContent=text.length>100?'100文字までにしてください。':!valid?'「ん」は nn です。ローマ字を最後まで入力してください。':'';
+ const {text}=freeConvert($('freeRaw').value);
+ $('freePreview').textContent=text;$('freeAdd').disabled=!text;
+ $('freeMsg').textContent='';
  freeSave()
 }
 function freeRender(message=''){
@@ -400,7 +399,7 @@ function freeRender(message=''){
    const b=document.createElement('button');b.textContent=name;b.disabled=f.edit>=0;
    b.onclick=()=>{
     if(name==='けす'){f.words.splice(i,1)}
-    else{f.previous=[$('freeType').value,$('freeRaw').value];f.edit=i;$('freeType').value='direct';$('freeRaw').value=word}
+    else{f.previous=$('freeRaw').value;f.edit=i;$('freeRaw').value=word}
     freeRender();$('freeRaw').focus()
    };li.append(b)
   }
@@ -409,16 +408,25 @@ function freeRender(message=''){
  freePreview();if(message)$('freeMsg').textContent=message
 }
 function freeClear(){
- [$('freeType').value,$('freeRaw').value]=free.previous||[$('freeType').value,''];delete free.previous;free.edit=-1;freeRender();$('freeRaw').focus()
+ $('freeRaw').value=free.previous||'';delete free.previous;free.edit=-1;freeRender();$('freeRaw').focus()
 }
 function freeAdd(){
  if(!free||$('freeEditor').hidden||$('freeAdd').disabled)return;
- const {text,valid}=freeConvert($('freeRaw').value,$('freeType').value);
- if(!valid||!text||text.length>100||/[\x00-\x1f]/.test(text))return;
+ const {text,valid}=freeConvert($('freeRaw').value);
+ if(!valid){
+  $('freeMsg').textContent='ローマ字を最後まで入力してください。';
+  $('freeRaw').focus();
+  return;
+ }
+ if(text.length>100){
+  $('freeMsg').textContent='100文字までにしてください。';
+  return;
+ }
+ if(!text||/[\x00-\x1f]/.test(text))return;
  if(free.edit>=0)free.words[free.edit]=text;else free.words.push(text);
  freeClear();$('freeList').scrollTop=$('freeList').scrollHeight
 }
-$('freeRaw').oninput=freePreview;$('freeType').onchange=()=>{freePreview();$('freeRaw').focus()};
+$('freeRaw').oninput=freePreview;
 $('freeRaw').onkeydown=e=>{
  if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Enter'){e.preventDefault();if(!e.repeat)freeAdd()}
