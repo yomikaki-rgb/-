@@ -443,7 +443,7 @@ function hwAssignment(groups){
   items[0].practiceSettings=practiceSettings;
   return {items,dailyCount,practiceSettings};
 }
-function hwLengthSummary(config){
+function hwLengthSummary(config){if(config.practiceMode==="free")return "自由入力・"+config.totalCount+"こ";
   const {limit,minutes}=hwReadLength(config);
   return limit==='time'?config.items.length+'種類・1セット'+minutes+'分':config.items.length+'問・1セット'+config.dailyCount+'問';
 }
@@ -479,7 +479,7 @@ function hwCheckProgressRevision(config,progress){if(hwRevision(config)!==hwRevi
 function hwConfigSignature(config){return JSON.stringify([hwRevision(config),Number(config.dailyCount)||5,config.groups,config.shuffle,hwModeFromConfig(config),config.items,hwReadDefaults(config)]);}
 const hwBaseAvailableGroups=hwAvailableGroups;
 hwAvailableGroups=function(){const base=hwBaseAvailableGroups();return hwEditState.config&&hwEditState.mode===hwTeacherMode()?{...base,...hwEditState.available}:base;};
-function hwEditControls(){const locked=hw.active||hwEditState.busy;$('hwEditCode').disabled=locked;$('hwEditLoad').disabled=locked;$('hwUpdate').disabled=locked;$('hwEditCancel').disabled=locked;$('hwEditPassword').disabled=locked;$('hwDaily').disabled=locked;$('hwShuffle').disabled=locked;hwGroupOptions();for(const id of ['hwPracticeMode','hwHomeOrder','hwLength','hwCount','hwMinutes','hwSelectAll','hwClearAll'])$(id).disabled=locked;for(const check of $('hwGroups').querySelectorAll('input'))check.disabled=locked;}
+function hwEditControls(){const locked=hw.active||hwEditState.busy;$("freeGoal").disabled=locked;$('hwEditCode').disabled=locked;$('hwEditLoad').disabled=locked;$('hwUpdate').disabled=locked;$('hwEditCancel').disabled=locked;$('hwEditPassword').disabled=locked;$('hwDaily').disabled=locked;$('hwShuffle').disabled=locked;hwGroupOptions();for(const id of ['hwPracticeMode','hwHomeOrder','hwLength','hwCount','hwMinutes','hwSelectAll','hwClearAll'])$(id).disabled=locked;for(const check of $('hwGroups').querySelectorAll('input'))check.disabled=locked;}
 function hwShowUpdateResult(kind,title,details){
  const panel=$('hwUpdateResult');panel.hidden=false;panel.setAttribute('data-state',kind);panel.setAttribute('aria-busy',kind==='pending'?'true':'false');$('hwUpdateResultTitle').textContent=title;$('hwUpdateResultDetails').textContent=details;panel.focus({preventScroll:true});panel.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -500,8 +500,17 @@ async function hwEditLoad(){
  hwEditCancel();hwEditState.busy=true;hwEditControls();
  try{
   const response=await hwGet({action:'getConfig',code});if(!response?.ok)throw Error(response?.error||'宿題コードが見つかりません。');
-  if(response.config.practiceMode==='free')throw Error('自由入力の個数を変えるときは、新しいコードを作ってください。');if(response.updateProtocol!==1||response.configHistory!=='append')throw Error('保存先が履歴を残す設定変更に未対応です。今回のGoogle Apps Scriptへの更新後に利用できます。既存の宿題はそのまま使えます。');
-  const config={...response.config,code},mode=hwModeFromConfig(config);hwItems(config.items,mode);
+  if(response.updateProtocol!==1||response.configHistory!=='append')throw Error('保存先が履歴を残す設定変更に未対応です。今回のGoogle Apps Scriptへの更新後に利用できます。既存の宿題はそのまま使えます。');
+  const config={...response.config,code},mode=config.practiceMode==='free'?'free':hwModeFromConfig(config);
+  if(mode==='free'){
+   hwEditState.config=config;hwEditState.available=null;hwEditState.mode=mode;
+   $('hwPracticeMode').value=mode;$('freeGoal').value=config.totalCount;
+   hwApplySettings(hwReadDefaults(config));$('hwEditCode').value=code;$('hwEditPassword').value='';$('hwEditPanel').hidden=false;
+   $('hwEditSummary').textContent='コード '+code+' を編集中（現在 '+hwLengthSummary(config)+'）';
+   $('hwTeacherStatus').textContent='設定を変更して「同じコードで更新する」を押してください。';
+   return;
+  }
+  hwItems(config.items,mode);
   const available=hwEditGroups(config.items,hwReadLength(config).limit==='count');
   hwEditState.config=config;hwEditState.available=available;hwEditState.mode=mode;
   $('hwPracticeMode').value=mode;const groups=Object.keys(available);if(mode==='kana')hw.kanaGroups=new Set(groups);else hw.groups=new Set(groups);
@@ -511,27 +520,34 @@ async function hwEditLoad(){
   $('hwTeacherStatus').textContent='設定を変更して「同じコードで更新する」を押してください。';
  }catch(error){$('hwTeacherStatus').textContent=error.message;}finally{hwEditState.busy=false;hwEditControls();}
 }
-async function hwUpdate(){if(hwTeacherMode()==="free"){$("hwTeacherStatus").textContent="自由入力は編集をやめて新しいコードを作ってください。";return}
+async function hwUpdate(){
  if(hw.active||hwEditState.busy||!hwEditState.config)return;
  const config=hwEditState.config,code=config.code,password=$('hwEditPassword').value;
  if(!password){$('hwTeacherStatus').textContent='先生用の編集パスワードを入力してください。';return;}
- const mode=hwTeacherMode(),groups=mode==='home'?['ホームポジション']:[...hwGroupSelection()].filter(g=>hwAvailableGroups()[g]?.length);
+ const mode=hwTeacherMode(),groups=mode==="free"?["自由入力"]:mode==='home'?['ホームポジション']:[...hwGroupSelection()].filter(g=>hwAvailableGroups()[g]?.length);
  if(!groups.length){$('hwTeacherStatus').textContent='出題する行を選んでください。';return;}
-  const {items,dailyCount,practiceSettings}=hwAssignment(groups);
- const requestId=crypto.randomUUID(),payload={action:'updateConfig',code,editorPassword:password,expectedRevision:hwRevision(config),requestId,groups,dailyCount,shuffle:mode==='home'?$('hwHomeOrder').value==='random':$('hwShuffle').checked,practiceMode:mode,totalCount:items.length,items,practiceSettings};
+  const goal=Number($('freeGoal').value);
+ if(mode==='free'&&(!Number.isInteger(goal)||goal<1||goal>50)){$('hwTeacherStatus').textContent='1〜50こで指定してください。';return;}
+ const {items,dailyCount,practiceSettings}=mode==='free'?{items:[],dailyCount:goal,practiceSettings:hwCaptureSettings()}:hwAssignment(groups);
+ const requestId=crypto.randomUUID(),payload={action:'updateConfig',code,editorPassword:password,expectedRevision:hwRevision(config),requestId,groups,dailyCount,shuffle:mode==='home'?$('hwHomeOrder').value==='random':$('hwShuffle').checked,practiceMode:mode,totalCount:mode==="free"?goal:items.length,items,practiceSettings};
  hwEditState.busy=true;hwEditControls();let sent=false,success=false;$('hwUpdate').textContent='更新中…';hwShowUpdateResult('pending','設定を更新しています…','宿題コード '+code+' の保存結果を確認しています。');
  try{
   $('hwTeacherStatus').textContent='コード '+code+' を更新しています…';await hwPost(payload);sent=true;
-  const confirmed=await hwGet({action:'getUpdateStatus',code,requestId});
+  let confirmed;
+  for(let attempt=0;attempt<5;attempt++){
+   confirmed=await hwGet({action:'getUpdateStatus',code,requestId});
+   if(confirmed?.status!=='unconfirmed'||attempt===4)break;
+   await new Promise(resolve=>setTimeout(resolve,1200));
+  }
   if(!confirmed?.ok||confirmed.status!=='applied')throw Error(confirmed?.error||'更新結果を確認できません。少し待って、このコードの設定を読み込み直してください。');
   const current=await hwGet({action:'getConfig',code});
-  if(!current?.ok||!confirmed.revision||hwRevision(current.config)!==String(confirmed.revision)||Number(current.config.dailyCount)!==dailyCount||JSON.stringify(current.config.items)!==JSON.stringify(items))throw Error('保存後の設定を確認できません。コードの設定を読み込み直してください。');
-  hwEditState.config={...current.config,code};hwEditState.mode=mode;hwEditState.available=hwEditGroups(items,hwReadLength(current.config).limit==='count');
+  if(!current?.ok||!confirmed.revision||hwRevision(current.config)!==String(confirmed.revision)||Number(current.config.dailyCount)!==dailyCount||current.config.practiceMode!==mode||current.config.totalCount!==payload.totalCount||JSON.stringify(current.config.items)!==JSON.stringify(items))throw Error('保存後の設定を確認できません。コードの設定を読み込み直してください。');
+  hwEditState.config={...current.config,code};hwEditState.mode=mode;hwEditState.available=mode==="free"?null:hwEditGroups(items,hwReadLength(current.config).limit==='count');
   $('hwCreatedCode').textContent=code;$('hwCreatedCode').hidden=false;$('hwCode').value=code;
   $('hwEditSummary').textContent='コード '+code+' を編集中（現在 '+hwLengthSummary(current.config)+'）';
   success=true;
   $('hwTeacherStatus').textContent='コード '+code+' の更新が完了しました。';
-  hwShowUpdateResult('success','✓ 更新が完了しました','宿題コード：'+code+'（変更なし）\n練習の長さ：'+hwLengthSummary(config)+' → '+hwLengthSummary(current.config)+'\n保存確認：'+new Date().toLocaleString('ja-JP')+'\nこのコードの進捗は1セット目からです。設定履歴と過去の提出記録は残っています。児童は宿題を開き直してください。');
+  hwShowUpdateResult('success','✓ 更新が完了しました','宿題コード：'+code+'（変更なし）\n練習の長さ：'+hwLengthSummary(config)+' → '+hwLengthSummary(current.config)+'\n保存確認：'+new Date().toLocaleString('ja-JP')+'\nこのコードの進捗は'+(mode==="free"?"1回目":"1セット目")+'からです。設定履歴と過去の提出記録は残っています。児童は宿題を開き直してください。');
  }catch(error){const message=(sent?'更新要求は送信済みです。':'')+error.message;$('hwTeacherStatus').textContent=message;hwShowUpdateResult('error','更新を確認できません',message);}finally{payload.editorPassword='';$('hwEditPassword').value='';hwEditState.busy=false;hwEditControls();$('hwUpdate').textContent=success?'同じコードで再更新する':'同じコードで更新する';}
 }
 async function hwEnsureLatest(){
@@ -737,12 +753,17 @@ async function freeSubmit(checkOnly=false){
    f.number=result.count+1;f.id='';$('freeCode').textContent='宿題 '+f.code+' ・ '+f.number+'回目';
    message='別の提出がありました。ことばを確認してもう一度提出してください。'
   }else if(result.ok&&!result.saved&&!checkOnly){
-   await hwPost({action:'submitFree',...data,words:f.words});result=await check()
+   await hwPost({action:'submitFree',...data,words:f.words});
+   for(let attempt=0;attempt<6;attempt++){
+    result=await check();
+    if(result.saved||result.error||result.submissionError)break;
+    if(attempt<5)await new Promise(resolve=>setTimeout(resolve,1500));
+   }
   }
   if(result.freeProtocol===1&&result.ok&&result.saved&&result.requestId===f.id&&result.number===f.number){
    f.done=true;message='提出しました。'
-  }else if(result.error)message=result.error
- }catch(e){}
+  }else if(result.submissionError||result.error)message=result.submissionError||result.error
+ }catch(e){message='提出の確認に失敗しました。'+(e.message||'再送してください。')}
  finally{f.busy=false;freeRender(message)}
 }
 $('freeSend').onclick=()=>freeSubmit();
