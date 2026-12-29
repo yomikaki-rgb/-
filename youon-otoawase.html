@@ -44,6 +44,88 @@ input[type=number],input[type=text],select{background:#fffdf5;color:#382c1e;bord
 .answer{background:#fff0b8}.answer h2{color:#544014}.arrow{color:#725b2c}.score small{color:#625138}
 #feedback.retry{color:#725214}.notice,.voice-status,.form-message{color:#785019}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #725214;outline-offset:4px}
+@media(min-width:641px){.modes{grid-template-columns:repeat(2,1fr)}}
+.pair{text-align:center;max-width:640px;margin:auto}
+.pair h2{font-size:clamp(18px,4vw,26px);margin:8px 0}
+.pair-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;background:#fff0b8;border-radius:16px;padding:8px}
+.pair .masked-word{font-size:clamp(26px,6vw,46px)}
+.pair .audio{font-size:16px;min-height:44px;padding:8px 12px}
+.pair-group{margin:10px 0}
+.pair-grid,.question .choices.base-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:5px}
+.pair-grid.small{grid-template-columns:repeat(3,1fr)}
+.pair .choice,.question .base-grid .choice{font-size:32px;min-height:50px;padding:0;position:relative}
+.pair .choice:last-child:nth-child(odd){grid-column:auto}
+.pair .choice[aria-pressed=true]{background:#ffda62;border-color:#65501d}
+.pair .choice[aria-pressed=true]:after{content:'✓';position:absolute;right:4px;top:1px;font-size:15px}
+.pair #feedback,.pair #feedback.retry{margin:4px 0;font-size:26px;min-height:32px}
+.pair .primary{min-height:48px;padding:8px 16px}
+.question .workarea:has(.base-grid){grid-template-columns:1fr;gap:12px}
+.question .workarea:has(.base-grid) .listenarea{min-height:0;padding:12px;gap:10px}
+@media(max-width:640px){.shell:has(.pair){padding:16px 10px}.shell:has(.pair) header{margin-bottom:8px}.shell:has(.pair) .panel{padding:10px}.shell:has(.pair) .progress{max-height:42px;margin-bottom:8px}.pair .choice{font-size:29px;min-height:46px}}
+ 
+.pair #baseSlot,.pair-grid.base .choice{color:#155a9c;border-color:currentColor}
+.pair #smallSlot,.pair-grid.small .choice{color:#a54b00;border-color:currentColor}
+.pair .choice[aria-pressed=true]{border-color:currentColor}
+.pair-grid.base .choice[aria-pressed=true]{background:#d9edff}
+.pair-grid.small .choice[aria-pressed=true]{background:#ffe6c6}
+.pair-grid.small .choice{font-size:22px}
+#wordList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;max-height:470px}
+.sound-card{display:grid;grid-template-columns:1fr auto;align-items:start;border:1px solid #decb91;border-radius:12px;background:#fff6d7;min-width:0}
+.sound-card .sound-group{grid-row:1;grid-column:1/-1;margin:0;border:0;background:transparent;min-width:0}
+.sound-card summary{font-size:20px;padding:8px 0 8px 9px;min-height:54px;width:fit-content}
+.sound-card summary small{margin-left:5px;font-size:12px}
+.sound-actions{grid-row:1;grid-column:2;z-index:1;display:flex;gap:4px;padding:6px}
+.sound-actions .secondary{font-size:13px;padding:4px 6px;min-height:40px;white-space:nowrap}
+.sound-card .sound-words{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 6px 8px;gap:5px}
+.sound-card .wordcheck{font-size:14px;min-height:42px;padding:6px;gap:5px}
+@media(max-width:970px){#wordList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#wordList{grid-template-columns:1fr}.pair-grid.small .choice{font-size:20px}}
+@media(max-width:360px){.sound-actions .secondary{font-size:12px;padding:3px}.sound-card summary{font-size:17px}}
+
+.pair-grid.small{
+ grid-template-columns:repeat(3,clamp(48px,14vw,78px));
+ justify-content:center;
+ gap:16px;
+}
+.pair-grid.small .choice{
+ min-height:42px;
+ height:42px;
+ border-width:2px;
+ border-radius:12px;
+ box-shadow:0 3px 0 #dec98f;
+}
+.sound-card:not(:has(input:checked)) [data-action="selectNone"]{
+ background:#a54b00;
+ border-color:#a54b00;
+ color:white;
+}
+.sound-card:not(:has(input:not(:checked))) [data-action="selectAll"]{
+ background:#155a9c;
+ border-color:#155a9c;
+ color:white;
+}
+#wordList.single-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}
+.single-list .wordcheck{font-size:clamp(18px,4vw,26px);justify-content:center;gap:6px;padding:8px 2px}
+.single-list .wordcheck:has(input:checked){background:#fff0b5;border-color:#90701f}
+.pair .choice[data-answer]{font-weight:500}
+@media(max-width:360px){.single-list .wordcheck input{width:17px;height:17px}}
+
+#printOrder{display:none}
+.startrow .secondary{margin:10px}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ html,body{background:white;color:black;margin:0}
+ body:before,.shell{display:none!important}
+ #printOrder{display:block;font-size:12pt}
+ .print-page{break-inside:avoid}
+ .print-page+.print-page{break-before:page}
+ .print-page h2{font-size:15pt;margin:0 0 2mm}
+ .print-page p{margin:0 0 4mm;font-size:10pt}
+ .print-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4mm}
+ .print-item{display:flex;align-items:center;min-height:10mm;border-bottom:1px solid #bbb;break-inside:avoid;overflow-wrap:anywhere}
+ .print-item b{font-size:10pt;min-width:10mm}
+ .print-item u{text-underline-offset:3px}
+}
 </style>
 <link rel="icon" href="data:image/x-icon;base64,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" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAC6ElEQVR42gXBXUhTURwA8P8599xz7+62q5v4tTJ105hbmkvsiwojisqHAok+HnqJfCiipwqihyLCBzEKoheDqIc+oC9aERElUZBSkSlKVKA1S7bmrtv03l3Pvef0+6H5Z00AIAQAwggBRggjhLFAwBG4gDBzsOO4CAEAgAAiuMASVmThMosx17SZbXPbkcwlYrl+h7nhWkv3q47DAQAhIITgkmWNzVAmR0AOKGV1nuplQvJ7ymoqgyHGpZHHZzeHJ6lH45wDAHFYaWS6Ibqrr6o25NF8hbnZhXx2RXQzAALIAXhmot1TP0faVvmtEgcEJPXXrIwfiLS0AxQAvE9u9g8l7x053fd9/HPHpu2Jrn2aHijYEgAXAhACIkmAwRGcPb4x8Pndq4KRVTza3et99c0xza9jjL16RYbJQnBAAABYU0SpmEYYC+42xxM9R8/U1oX95cGVbZ0PblzOTH8KVIYsR+GuC4CEEESlEjP/Ce46bGnqx8T4p/fWYpHZ9qtHt9dt7S4L1khUxzSIII8x5i4nlGJeyLrMdl2nsTkejrWXV1TdHDjHbGt/76mpb6OGUUjnln6n/lVXBwlRMKUyL2WFEHsPn5jLpJviibpIi0fzhuqbhpJ3hIB4x/pdvVeKkf7h39FF0yaEEOQYgosX9weHki83bNsd37Dj0LGztl3izF4ejn4bHS7ksl09veNKcPJtL0FYUrCZz6Vb13bVrrh97fxJqqpmsRRbk9hz+PjXD29uXb1Q39Qy9vFdorPTp3ICWFKIOZf5G+3YeXHwyfexj4yxZc2tPs1nZFItnTvXbhn26mU1ja0Lf4brA0Q6c7BCJezLhKGHYqqi+QOVlMoLuZnR13cYKPGNPT5di8RWt2868OX5pXjDEjKeRmQZz84WJ35RjIBCXqPMq0KgXP1jeNKL1b6qqB5qTaemdePh+o5yNJ+MCAGUSogzzoUkywhhDohzwOCUTDM/v5ibZwKkxoYKIkv/AXz6U70RYeY2AAAAAElFTkSuQmCC" sizes="16x16" type="image/png">
@@ -107,16 +189,26 @@ const SMALL = ['ゃ','ゅ','ょ'];
 const BIG = ['や','ゆ','よ'];
 const app=document.getElementById('app');
 let level=3, mode='sound', session=null, speechToken=0, speechTimer=null, questionCount=10, randomOrder=false, randomCountMode='all', wordAndSound=false;
+let choiceCount=4;
+let single=false, wordMode=mode, soundMode='pair';
+const selectedSounds=new Set(SOUND_ORDER);
+const soundQuestions=SOUND_ORDER.map(sound=>normalizedWord(sound,sound));
 const STORAGE_KEY='youon-otoawase-settings-v1';
 const wordKey=w=>w.word+'|'+w.targetSound;
 let selected=new Set(WORDS.map(wordKey)), storageMessage='';
 function validWord(w){return Boolean(w && typeof w.word==='string' && w.word.length<=40 && /^[ぁ-ゖー]+$/.test(w.word) && SOUND_ORDER.includes(w.targetSound) && w.word.includes(w.targetSound))}
 function normalizedWord(word,targetSound){return {word,targetSound,baseChar:targetSound[0],smallVowel:targetSound[1],position:word.indexOf(targetSound)===0?'start':'inside',custom:true}}
-try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved){for(const w of Array.isArray(saved.custom)?saved.custom:[]){if(validWord(w)&&!WORDS.some(x=>wordKey(x)===wordKey(w)))WORDS.push(normalizedWord(w.word,w.targetSound))}selected=new Set(Array.isArray(saved.selected)?saved.selected.filter(k=>WORDS.some(w=>wordKey(w)===k)):WORDS.map(wordKey));if([1,2,3].includes(saved.level))level=saved.level;if(['base','small','sound'].includes(saved.mode))mode=saved.mode;if(Number.isInteger(saved.count)&&saved.count>=1&&saved.count<=100)questionCount=saved.count;randomOrder=saved.randomOrder===true;randomCountMode=['all','fixed'].includes(saved.randomCountMode)?saved.randomCountMode:'fixed';wordAndSound=saved.wordAndSound===true}}
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved){for(const w of Array.isArray(saved.custom)?saved.custom:[]){if(validWord(w)&&!WORDS.some(x=>wordKey(x)===wordKey(w)))WORDS.push(normalizedWord(w.word,w.targetSound))}selected=new Set(Array.isArray(saved.selected)?saved.selected.filter(k=>WORDS.some(w=>wordKey(w)===k)):WORDS.map(wordKey));if(Array.isArray(saved.selectedSounds)){
+ selectedSounds.clear();
+ for(const sound of saved.selectedSounds)if(SOUND_ORDER.includes(sound))selectedSounds.add(sound);
+}
+if(['base','small','pair'].includes(saved.soundMode))soundMode=saved.soundMode;
+if([4,8,11].includes(saved.choiceCount))choiceCount=saved.choiceCount;if([1,2,3].includes(saved.level))level=saved.level;if(['base','small','sound','pair'].includes(saved.mode))mode=saved.mode;if(Number.isInteger(saved.count)&&saved.count>=1&&saved.count<=100)questionCount=saved.count;randomOrder=saved.randomOrder===true;randomCountMode=['all','fixed'].includes(saved.randomCountMode)?saved.randomCountMode:'fixed';wordAndSound=saved.wordAndSound===true;wordMode=mode;single=saved.single===true;if(single)mode=soundMode}}
 catch{storageMessage='保存した設定を読み込めませんでした。この画面で設定し直せます。'}
-function saveSettings(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({custom:WORDS.filter(w=>w.custom),selected:[...selected],level,mode,count:questionCount,randomOrder,randomCountMode,wordAndSound}));storageMessage=''}catch{storageMessage='このブラウザでは保存できません。追加したことばと設定は、この画面を閉じるまで使えます。'}const el=document.getElementById('storageMessage');if(el)el.textContent=storageMessage}
-const questionSpeech=w=>wordAndSound?w.word+'。'+w.targetSound+'。':w.word;
-const modeName=()=>({base:'まえの もじを えらぶ',small:'ちいさい もじを えらぶ',sound:'おとを えらぶ'}[mode]);
+function saveSettings(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({custom:WORDS.filter(w=>w.custom),selected:[...selected],level,mode:wordMode,single,soundMode,selectedSounds:[...selectedSounds],choiceCount,count:questionCount,randomOrder,randomCountMode,wordAndSound}));storageMessage=''}catch{storageMessage='このブラウザでは保存できません。追加したことばと設定は、この画面を閉じるまで使えます。'}const el=document.getElementById('storageMessage');if(el)el.textContent=storageMessage}
+const questionSpeech=w=>single?w.targetSound:wordAndSound?w.word+'。'+w.targetSound+'。':w.word;
+const answerSpeech=w=>single?w.targetSound:w.targetSound+'。'+w.word+'。';
+const modeName=()=>({base:'まえの もじを えらぶ',small:'ちいさい もじを えらぶ',sound:'おとを えらぶ',pair:'ふたつの もじを えらぶ'}[mode]);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const audioIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>';
@@ -136,23 +228,55 @@ function speak(text){
  speechTimer=setTimeout(()=>{if(token===speechToken)status.textContent='音がきこえないときは「ことばをきく」を押してね。端末の音量も確認してください。'},5000);
 }
 if('speechSynthesis' in window)speechSynthesis.getVoices();
+let prepared=null;
+const printButton='<button class="secondary" data-action="printOrder">出題順を印刷</button>';
 function home(){stopSpeech();session=null;document.getElementById('voiceStatus').textContent='';app.innerHTML=`
  <section class="hero"><h1>ようおん おとあわせ</h1></section>
- <section class="panel"><h2 class="fieldtitle"><span>1</span>レベルを えらぼう</h2><div class="levels" role="group" aria-label="レベル">${[1,2,3].map(n=>`<button class="pick" data-level="${n}" aria-pressed="${level===n}"><strong>${['','はじめの おと','なか・おわり','ぜんぶ'][n]}</strong><small>${['','ことばの はじめ','ことばの なかや おわり','いろいろな ばしょ'][n]}</small></button>`).join('')}</div>
- <h2 class="fieldtitle"><span>2</span>れんしゅうを えらぼう</h2><div class="modes" role="group" aria-label="出題モード">${['base','small','sound'].map(m=>`<button class="pick" data-mode="${m}" aria-pressed="${mode===m}"><strong>${{base:'まえの もじを えらぶ',small:'ちいさい もじを えらぶ',sound:'おとを えらぶ'}[m]}</strong><small>${{base:'〇ゃく → き',small:'き〇く → や',sound:'〇<span class="small-circle">〇</span>く → きゃ'}[m]}</small></button>`).join('')}</div>
- <section class="settings"><h2 class="fieldtitle"><span>3</span>ことばと 問題数を えらぼう</h2><div class="toolbar"><button class="secondary" data-action="selectAll">すべて選ぶ</button><button class="secondary" data-action="selectNone">すべて外す</button><span id="selectedCount"></span></div><div id="wordList" class="wordlist"></div><label class="wordcheck"><input type="checkbox" id="randomOrder" ${randomOrder?"checked":""}>ランダム出題</label><div id="randomCount" ${randomOrder?'':'hidden'}>
+ <section class="panel">
+ <h2 class="fieldtitle"><span>1</span>なにを きく？</h2>
+ <div class="modes" role="group" aria-label="聞くもの">
+  <button class="pick" data-kind="word" aria-pressed="${!single}"><strong>ことばを きく</strong><small>ちゃわん</small></button>
+  <button class="pick" data-kind="single" aria-pressed="${single}"><strong>一文字を きく</strong><small>ちゃ</small></button>
+ </div>
+ <div ${single?'hidden':''}><h2 class="fieldtitle">レベルを えらぼう</h2><div class="levels" role="group" aria-label="レベル">${[1,2,3].map(n=>`<button class="pick" data-level="${n}" aria-pressed="${level===n}"><strong>${['','はじめの おと','なか・おわり','ぜんぶ'][n]}</strong><small>${['','ことばの はじめ','ことばの なかや おわり','いろいろな ばしょ'][n]}</small></button>`).join('')}</div>
+ </div><h2 class="fieldtitle"><span>2</span>れんしゅうを えらぼう</h2><div class="modes" role="group" aria-label="出題モード">${(single?['base','small','pair']:['base','small','sound','pair']).map(m=>`<button class="pick" data-mode="${m}" aria-pressed="${mode===m}"><strong>${{base:'まえの もじを えらぶ',small:'ちいさい もじを えらぶ',sound:'おとを えらぶ',pair:'ふたつの もじを えらぶ'}[m]}${single?'（一文字）':''}</strong><small>${single?{base:'〇ゃ → ち',small:'ち◦ → ゃ',pair:'〇◦ → ち ＋ ゃ'}[m]:{base:'〇ゃく → き',small:'き〇く → や',sound:'〇<span class="small-circle">〇</span>く → きゃ',pair:'〇◦わん → ち ＋ ゃ'}[m]}</small></button>`).join('')}</div>
+ <fieldset class="voice-choice" id="choiceCount" ${['base','pair'].includes(mode)?'':'hidden'}>
+ <legend>まえの もじの せんたくし</legend>
+ ${[4,8,11].map(n=>`<label><input type="radio" name="choiceCount" value="${n}" ${n===choiceCount?'checked':''}>${n}択</label>`).join('')}
+ </fieldset>
+ <section class="settings"><h2 class="fieldtitle"><span>3</span>${single?'おと':'ことば'}と 問題数を えらぼう</h2><div class="toolbar"><button class="secondary" data-action="selectAll">すべて選ぶ</button><button class="secondary" data-action="selectNone">すべて外す</button><span id="selectedCount"></span></div><div id="wordList" class="wordlist"></div><label class="wordcheck"><input type="checkbox" id="randomOrder" ${randomOrder?"checked":""}>ランダム出題</label><div id="randomCount" ${randomOrder?'':'hidden'}>
  <fieldset class="voice-choice"><legend>ランダム出題の問題数</legend>
  <label><input type="radio" name="randomCountMode" value="all" ${randomCountMode==='all'?'checked':''}><span>選んだ問題すべて（<span id="randomAllCount"></span>問）を1回ずつ</span></label>
  <label><input type="radio" name="randomCountMode" value="fixed" ${randomCountMode==='fixed'?'checked':''}>問題数を指定する</label>
  </fieldset>
  <div id="fixedCount" ${randomCountMode==='fixed'?'':'hidden'}><div class="toolbar"><label for="questionCount">問題数（1〜100問）</label><input type="number" id="questionCount" min="1" max="100" step="1" value="${questionCount}" required><span>問</span></div>
- <p class="settings-note">選んだ問題を一巡するまで同じ問題は繰り返しません。指定した問題数が多いときは、順番を変えて繰り返します。</p></div></div><fieldset class="voice-choice"><legend>問題の読み上げ</legend><label><input type="radio" name="voiceMode" value="word" ${wordAndSound?'':'checked'}>ことばだけ</label><label><input type="radio" name="voiceMode" value="wordAndSound" ${wordAndSound?'checked':''}>ことば＋文字</label></fieldset></section>
- <details><summary>ことばを 登録する</summary><form id="registerForm" class="register"><label>ことば（ひらがな）<input type="text" id="newWord" maxlength="40" placeholder="例：おきゃくさん" required autocomplete="off"></label><label>練習するおと<select id="newSound" required><option value="">ことばを入力して選択</option></select></label><button class="secondary" type="submit">登録する</button></form><p id="registerMessage" class="form-message" role="status"></p><p class="settings-note">小さい「ゃ・ゅ・ょ」を含む音を選んで登録します。同じ音が複数あることばは、最初の音を出題します。登録したことばは自動で選択されます。登録語・選択・問題数は、このブラウザに保存します（別の端末やブラウザには引き継がれません）。</p></details>
- <p id="storageMessage" class="form-message" role="status">${escapeHTML(storageMessage)}</p><div class="startrow"><button class="primary" data-action="start"></button><p class="helper">はじめると ことばの おとが なります。</p></div></section>
- <details><summary>おうちの方・先生へ</summary><p>ことばは、練習用にひらがなで表示しています。「みゅうつー」は指定された固有名詞です。同じことばでも、練習する音が違えば別の問題です。同じ音が繰り返される場合は、最初の箇所を出題します。</p><p>「まえのもじ」「ちいさいもじ」は独立した問題です。1問につき1回の正解で答えを確認します。小さい文字の選択肢は通常の大きさの「や・ゆ・よ」で表示し、答えは小さい「ゃ・ゅ・ょ」で確認します。</p><p>まちがえたときは「？」を表示して、選択した読み上げ方で再生します。正解するまで何度でも選べます。正答数は、一度もまちがえずに答えた問題の数です。復習では、選択中のことばのうち間違えた音の問題をすべて1回ずつ出題します。ランダム出題では「選んだ問題すべてを1回ずつ」と「問題数を指定する」を選べます。復習にも同じ設定を使います。</p><p>日本語の音声は端末・ブラウザの読み上げを使用します。</p></details>`;renderWordList();window.scrollTo(0,0);}
-function renderWordList(){const list=document.getElementById('wordList');const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.sound));const pool=poolFor(level);const sounds=[...new Set(pool.map(w=>w.targetSound))].sort((a,b)=>soundRank(a)-soundRank(b)||a.localeCompare(b,'ja'));list.innerHTML=sounds.map(sound=>{const words=pool.filter(w=>w.targetSound===sound);return `<details class="sound-group" data-sound="${escapeHTML(sound)}" ${open.has(sound)?'open':''}><summary>${escapeHTML(sound)}<small>${words.length}件</small></summary><div class="sound-words">${words.map(w=>`<label class="wordcheck"><input type="checkbox" data-word="${escapeHTML(wordKey(w))}" ${selected.has(wordKey(w))?'checked':''}><span>${escapeHTML(w.word)}${w.custom?'<small>登録したことば</small>':''}</span></label>`).join('')}</div></details>`}).join('');updateStart();}
+ <p class="settings-note">選んだ問題を一巡するまで同じ問題は繰り返しません。指定した問題数が多いときは、順番を変えて繰り返します。</p></div></div><fieldset class="voice-choice" ${single?'hidden':''}><legend>問題の読み上げ</legend><label><input type="radio" name="voiceMode" value="word" ${wordAndSound?'':'checked'}>ことばだけ</label><label><input type="radio" name="voiceMode" value="wordAndSound" ${wordAndSound?'checked':''}>ことば＋文字</label></fieldset></section>
+ <details ${single?'hidden':''}><summary>ことばを 登録する</summary><form id="registerForm" class="register"><label>ことば（ひらがな）<input type="text" id="newWord" maxlength="40" placeholder="例：おきゃくさん" required autocomplete="off"></label><label>練習するおと<select id="newSound" required><option value="">ことばを入力して選択</option></select></label><button class="secondary" type="submit">登録する</button></form><p id="registerMessage" class="form-message" role="status"></p><p class="settings-note">小さい「ゃ・ゅ・ょ」を含む音を選んで登録します。同じ音が複数あることばは、最初の音を出題します。登録したことばは自動で選択されます。登録語・選択・問題数は、このブラウザに保存します（別の端末やブラウザには引き継がれません）。</p></details>
+ <p id="storageMessage" class="form-message" role="status">${escapeHTML(storageMessage)}</p><div class="startrow"><button class="primary" data-action="start"></button>${printButton}
+ <p class="helper">印刷した順番で出題します。出題設定を変えると順番が変わります。</p><p class="helper">はじめると ${single?'おと':'ことば'}が きこえます。</p></div></section>
+ <details><summary>おうちの方・先生へ</summary><p>ことばは、練習用にひらがなで表示しています。「みゅうつー」は指定された固有名詞です。同じことばでも、練習する音が違えば別の問題です。同じ音が繰り返される場合は、最初の箇所を出題します。</p><p>「ふたつの もじ」では、どちらからでも選べます。答え合わせ前の選び直しは減点せず、2文字で1問です。1問につき1回の正解で答えを確認します。「ふたつの もじ」では青い前の文字と、オレンジの「ゃ・ゅ・ょ」を選びます。「一文字」は拗音だけを聞きます。「ことばを きく」の「ちいさい もじ」では「や・ゆ・よ」から選びます。</p><p>まちがえたときは「？」を表示して、選択した読み上げ方で再生します。正解するまで何度でも選べます。正答数は、一度もまちがえずに答えた問題の数です。復習では、選択中のことばのうち間違えた音の問題をすべて1回ずつ出題します。ランダム出題では「選んだ問題すべてを1回ずつ」と「問題数を指定する」を選べます。復習にも同じ設定を使います。</p><p>日本語の音声は端末・ブラウザの読み上げを使用します。</p></details>`;renderWordList();window.scrollTo(0,0);}
+function renderWordList(){
+ const list=document.getElementById('wordList');
+ if(single){
+  list.classList.add('single-list');
+  list.innerHTML=SOUND_ORDER.map(sound=>`
+   <label class="wordcheck"><input type="checkbox" data-word="${sound}" ${selectedSounds.has(sound)?'checked':''}>${sound}</label>
+  `).join('');
+  updateStart();
+  return;
+ }
+ const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.sound));const pool=poolFor(level);const sounds=[...new Set(pool.map(w=>w.targetSound))].sort((a,b)=>soundRank(a)-soundRank(b)||a.localeCompare(b,'ja'));list.innerHTML=sounds.map(sound=>{const words=pool.filter(w=>w.targetSound===sound);return `<div class="sound-card">
+ <div class="sound-actions">
+  <button class="secondary" data-action="selectAll" data-sound="${sound}" aria-label="${sound}をすべて選ぶ">すべて選ぶ</button>
+  <button class="secondary" data-action="selectNone" data-sound="${sound}" aria-label="${sound}をすべて外す">すべて外す</button>
+ </div>
+ <details class="sound-group" data-sound="${escapeHTML(sound)}" ${open.has(sound)?'open':''}><summary>${escapeHTML(sound)}<small>${words.length}件</small></summary><div class="sound-words">${words.map(w=>`<label class="wordcheck"><input type="checkbox" data-word="${escapeHTML(wordKey(w))}" ${selected.has(wordKey(w))?'checked':''}><span>${escapeHTML(w.word)}${w.custom?'<small>登録したことば</small>':''}</span></label>`).join('')}</div></details></div>`}).join('');updateStart();}
+function selectedPool(){
+ return single?soundQuestions.filter(w=>selectedSounds.has(w.targetSound)):
+  poolFor(level).filter(w=>selected.has(wordKey(w)));
+}
 function updateStart(){
- const count=poolFor(level).filter(w=>selected.has(wordKey(w))).length;
+ const count=selectedPool().length;
  document.getElementById('selectedCount').textContent=count+'問 選択中';
  document.getElementById('randomAllCount').textContent=count;
  document.getElementById('randomCount').hidden=!randomOrder;
@@ -164,20 +288,52 @@ function updateStart(){
  const total=useFixedCount?input.value:count;
  const button=app.querySelector('[data-action="start"]');
  button.disabled=!count || !valid;
- button.textContent=!count?'ことばを 選んでね':valid?total+'もん はじめる →':'問題数を 1〜100で 指定してね';
+ const print=app.querySelector('[data-action="printOrder"]');
+ if(print)print.disabled=button.disabled;
+ button.textContent=!count?(single?'おとを 選んでね':'ことばを 選んでね'):valid?total+'もん はじめる →':'問題数を 1〜100で 指定してね';
 }
 function poolFor(l){return WORDS.filter(w=>l===3||(l===1?w.position==='start':w.position==='inside')).sort((a,b)=>soundRank(a.targetSound)-soundRank(b.targetSound)||a.targetSound.localeCompare(b.targetSound,'ja'))}
 function makeSet(pool){if(!pool.length)return [];if(!randomOrder)return [...pool];if(randomCountMode==='all')return shuffle(pool);const out=[];while(out.length<questionCount){const batch=shuffle(pool);if(batch.length>1&&out.length&&wordKey(batch[0])===wordKey(out[out.length-1]))[batch[0],batch[1]]=[batch[1],batch[0]];out.push(...batch.slice(0,questionCount-out.length))}return out;}
-function start(reviewSounds=null){const pool=poolFor(level).filter(w=>selected.has(wordKey(w))&&(!reviewSounds||reviewSounds.includes(w.targetSound)));if(!pool.length)return;
- session={questions:makeSet(pool),index:0,stage:mode,mistakes:0,results:[],reviewSounds,choices:[],phase:'question'};question();}
+function prepareQuestions(pool){
+ const key=JSON.stringify([single,mode,level,randomOrder,randomCountMode,questionCount,pool.map(wordKey)]);
+ if(prepared?.key!==key)prepared={key,questions:makeSet(pool)};
+ return prepared.questions;
+}
+function printOrder(){
+ const questions=session?session.questions:prepareQuestions(selectedPool());
+ if(!questions.length)return;
+ const title=single?'一文字を きく':'ことばを きく';
+ const pages=[];
+ for(let offset=0;offset<questions.length;offset+=60){
+  const items=questions.slice(offset,offset+60).map((w,i)=>{
+   const index=w.word.indexOf(w.targetSound);
+   const text=single?escapeHTML(w.word):escapeHTML(w.word.slice(0,index))+'<u>'+escapeHTML(w.targetSound)+'</u>'+escapeHTML(w.word.slice(index+2));
+   return `<div class="print-item"><b>${offset+i+1}</b><span>${text}</span></div>`;
+  }).join('');
+  pages.push(`<section class="print-page"><h2>ようおん おとあわせ　出題順</h2>
+   <p>${title}　${modeName()}　${session?.reviewSounds?'復習　':''}${randomOrder?'ランダム　':''}全${questions.length}問　${offset/60+1} / ${Math.ceil(questions.length/60)}ページ</p>
+   <div class="print-grid">${items}</div></section>`);
+ }
+ document.getElementById('printOrder').innerHTML=pages.join('');
+ window.print();
+}
+function start(reviewSounds=null){const pool=selectedPool().filter(w=>!reviewSounds||reviewSounds.includes(w.targetSound));if(!pool.length)return;
+ const questions=reviewSounds?makeSet(pool):prepareQuestions(pool);
+ prepared=null;
+ session={questions,index:0,stage:mode,mistakes:0,results:[],reviewSounds,choices:[],phase:'question'};question();}
 function current(){return session.questions[session.index]}
 function progress(){return `<ol class="progress" aria-label="問題の進み具合">${Array.from({length:session.questions.length},(_,i)=>`<li class="${i===session.index?'current':i<session.results.length?(session.results[i].clean?'done':'reviewed'):''}" ${i===session.index?'aria-current="step"':''} aria-label="${i+1}問目${i<session.results.length?(session.results[i].clean?' 正解':' 復習') : ''}">${i+1}</li>`).join('')}</ol>`}
-function shell(content){app.innerHTML=`${progress()}<section class="panel fade"><div class="gamehead"><span class="badge">${['','はじめの おと','なか・おわり','ぜんぶ'][level]} ${session.reviewSounds?'・ふくしゅう':''}</span><span>${modeName()}</span><button class="quiet" data-action="home">ホームへ</button></div>${content}</section>`;window.scrollTo(0,0);}
-function question(){session.phase='question';session.stage=mode;session.mistakes=0;setChoices();drawQuestion();speak(questionSpeech(current()))}
+function shell(content){app.innerHTML=`${progress()}<section class="panel fade"><div class="gamehead"><span class="badge">${single?'一文字':['','はじめの おと','なか・おわり','ぜんぶ'][level]} ${session.reviewSounds?'・ふくしゅう':''}</span><span>${modeName()}</span><button class="quiet" data-action="home">ホームへ</button>${printButton}</div>${content}</section>`;window.scrollTo(0,0);}
+function question(){session.phase='question';session.stage=mode;session.mistakes=0;
+ if(mode==='pair'){
+  session.picks={base:'',small:''};
+  session.smallChoices=shuffle(SMALL);
+ }
+ setChoices();drawQuestion();speak(questionSpeech(current()))}
 function setChoices(){
  const w=current();
  if(session.stage==='small'){
-  session.choices=shuffle(BIG);
+  session.choices=shuffle(single?SMALL:BIG);
   return;
  }
  if(session.stage==='sound'){
@@ -185,37 +341,122 @@ function setChoices(){
   return;
  }
  const alternatives=SOUND_ORDER.filter(sound=>sound[1]===w.smallVowel && sound[0]!==w.baseChar).map(sound=>sound[0]);
- session.choices=shuffle([w.baseChar,...shuffle(alternatives).slice(0,3)]);
+ session.choices=shuffle([w.baseChar,...shuffle(alternatives).slice(0,choiceCount-1)]);
 }
 function maskedWord(w,stage){const index=w.word.indexOf(w.targetSound)+(stage==='small'?1:0);const length=stage==='sound'?w.targetSound.length:1;const blank=stage==='sound'?'<span class="blank-char sound-blanks" aria-label="大きい丸と小さい丸">〇<span class="small-circle">〇</span></span>':'<span class="blank-char">〇</span>';return escapeHTML(w.word.slice(0,index))+blank+escapeHTML(w.word.slice(index+length))}
-function drawQuestion(){const w=current(),stage=session.stage;
+function drawPair(){
+ const both=mode==='pair';
+ const w=current();
+ const index=w.word.indexOf(w.targetSound);
+ const group=(part,label,options)=>`
+  <div class="pair-group" role="group" aria-label="${label}">
+   <strong>${label}</strong>
+   <div class="pair-grid ${part}">
+    ${options.map(value=>`<button class="choice" ${both?`data-part="${part}" data-value="${value}" aria-pressed="false"`:`data-answer="${value}"`}>${value}</button>`).join('')}
+   </div>
+  </div>`;
+ shell(`<div class="pair">
+  <h2>${both?'〇に はいる もじを ふたつ えらぼう':'〇に はいる もじは？'}</h2>
+  <div class="pair-prompt">
+   <div class="masked-word" aria-live="polite">${escapeHTML(w.word.slice(0,index))}<span class="sound-blanks"><span id="baseSlot">${mode==='small'?w.baseChar:'〇'}</span><span id="smallSlot" class="${mode==='base'?'':'small-circle'}">${mode==='base'?w.smallVowel:'〇'}</span></span>${escapeHTML(w.word.slice(index+2))}</div>
+   ${audioButton(single?'もういちど きく':'')}
+  </div>
+  ${mode==='small'?'':group('base','まえの もじ',session.choices)}
+  ${mode==='base'?'':group('small','ちいさい もじ',both?session.smallChoices:session.choices)}
+  <p id="feedback" role="status"></p>
+  ${both?'<button class="primary" data-action="checkPair">こたえあわせ</button>':''}
+ </div>`);
+ if(both)updatePair();
+}
+function updatePair(){
+ const {base,small}=session.picks;
+ document.getElementById('baseSlot').textContent=base||'〇';
+ const slot=document.getElementById('smallSlot');
+ slot.textContent=small||'〇';
+ slot.classList.toggle('small-circle',!small);
+ for(const button of app.querySelectorAll('[data-part]')){
+  button.setAttribute('aria-pressed',session.picks[button.dataset.part]===button.dataset.value);
+ }
+ app.querySelector('[data-action="checkPair"]').disabled=!(base&&small);
+ document.getElementById('feedback').textContent='';
+}
+function checkPair(){
+ const w=current(), picks=session.picks;
+ if(!picks.base||!picks.small)return;
+ if(picks.base!==w.baseChar)picks.base='';
+ if(picks.small!==w.smallVowel)picks.small='';
+ if(picks.base&&picks.small){reveal(false);return}
+ updatePair();
+ retry();
+}
+function drawQuestion(){
+ if(single||session.stage==='pair'){drawPair();return}
+const w=current(),stage=session.stage;
  const title=stage==='sound'?'〇に はいる おとは？':'〇に はいる もじは？';
  let hint=w.position==='start'?'ことばの はじめの おとを えらぼう。':'ことばの なか・おわりの おとを えらぼう。';
  shell(`<div class="question"><h2 id="questionTitle" tabindex="-1">${title}</h2><p class="position">${hint}</p>
  <div class="workarea"><div class="listenarea">${w.image?`<img class="wordimage" src="${escapeHTML(w.image)}" alt="ことばの絵">`:''}<div class="masked-word">${maskedWord(w,stage)}</div>${audioButton()}</div>
- <div class="choices ${mode==='sound'?'sound-choices':''} ${session.choices.length===5?'five':''}" role="group" aria-label="答えの選択肢">${session.choices.map(v=>`<button class="choice" data-answer="${v}" aria-label="${stage==='small'?'小さい':''}${v}">${v}</button>`).join('')}</div></div><p class="notice" id="feedback" role="status"></p></div>`);
+ <div class="choices ${mode==='sound'?'sound-choices':mode==='base'&&choiceCount>4?'base-grid':''} ${session.choices.length===5?'five':''}" role="group" aria-label="答えの選択肢">${session.choices.map(v=>`<button class="choice" data-answer="${v}" aria-label="${stage==='small'?'小さい':''}${v}">${v}</button>`).join('')}</div></div><p class="notice" id="feedback" role="status"></p></div>`);
  const img=app.querySelector('.wordimage');if(img)img.onerror=()=>img.hidden=true;
 }
-function answer(value){if(!session||session.phase!=='question')return;const w=current();const correct=session.stage==='base'?w.baseChar:session.stage==='small'?BIG[SMALL.indexOf(w.smallVowel)]:w.targetSound;
- if(value!==correct){session.mistakes++;const feedback=document.getElementById('feedback');feedback.classList.add('retry');feedback.textContent='？';feedback.setAttribute('aria-label','もういちど きいてみよう');speak(questionSpeech(w));return}
+function answer(value){if(!session||session.phase!=='question')return;const w=current();const correct=session.stage==='base'?w.baseChar:session.stage==='small'?(single?w.smallVowel:BIG[SMALL.indexOf(w.smallVowel)]):w.targetSound;
+ if(value!==correct){retry();return}
  reveal(false);
+}
+function retry(){
+ const w=current();
+ session.mistakes++;const feedback=document.getElementById('feedback');feedback.classList.add('retry');feedback.textContent='？';feedback.setAttribute('aria-label','もういちど きいてみよう');speak(questionSpeech(w));
 }
 function reveal(assisted){const w=current();session.phase='answer';session.results.push({word:w.word,targetSound:w.targetSound,clean:session.mistakes===0,assisted});
  const index=w.word.indexOf(w.targetSound);const marked=escapeHTML(w.word.slice(0,index))+'<mark>'+escapeHTML(w.targetSound)+'</mark>'+escapeHTML(w.word.slice(index+w.targetSound.length));
- shell(`<div class="answer"><h2 tabindex="-1" id="answerTitle">${assisted?'いっしょに たしかめよう':session.mistakes?'できたね！':'せいかい！'}</h2><div class="formula"><span>${w.baseChar}</span><span>＋</span><span class="little">${w.smallVowel}</span><span class="arrow">→</span><span>${w.targetSound}</span></div><div class="arrow" aria-hidden="true">↓</div><div class="word">${marked}</div>${audioButton('もういちど きく')}<button class="primary" data-action="next">${session.index===session.questions.length-1?'けっかを みる':'たしかめた！ つぎへ →'}</button></div>`);document.getElementById('answerTitle').focus();speak(w.targetSound+'。'+w.word+'。');
+ shell(`<div class="answer"><h2 tabindex="-1" id="answerTitle">${assisted?'いっしょに たしかめよう':session.mistakes?'できたね！':'せいかい！'}</h2><div class="formula"><span>${w.baseChar}</span><span>＋</span><span class="little">${w.smallVowel}</span><span class="arrow">→</span><span>${w.targetSound}</span></div>${single?'':`<div class="arrow" aria-hidden="true">↓</div><div class="word">${marked}</div>`}${audioButton('もういちど きく')}<button class="primary" data-action="next">${session.index===session.questions.length-1?'けっかを みる':'たしかめた！ つぎへ →'}</button></div>`);document.getElementById('answerTitle').focus();speak(answerSpeech(w));
 }
 function result(){stopSpeech();window.scrollTo(0,0);session.phase='result';document.getElementById('voiceStatus').textContent='';const clean=session.results.filter(r=>r.clean).length;const missed=[...new Set(session.results.filter(r=>!r.clean).map(r=>r.targetSound))];
- app.innerHTML=`<section class="result fade">${clean===session.questions.length?'':'<div class="hero"><h1>よく がんばったね！</h1></div>'}<div class="panel"><p>まちがえずに できた もんだい</p><div class="score">${clean}<small> / ${session.questions.length}もん</small></div>${missed.length?'<p>この おとを、もういちど れんしゅうしよう。</p>':' '}<div class="soundchips">${missed.map(s=>`<span class="chip">${s}</span>`).join('')}</div>${missed.length?'<button class="primary" data-action="review">この おとを ふくしゅう</button>':''}<div class="actions"><button class="secondary" data-action="again">もう一度</button><button class="secondary" data-action="home">ホームへ</button></div><p class="helper">「もう一度」は、いまのレベル・モード${session.reviewSounds?'・ふくしゅうする音':''}で${session.questions.length}もん。</p></div></section>`;
+ app.innerHTML=`<section class="result fade">${clean===session.questions.length?'':'<div class="hero"><h1>よく がんばったね！</h1></div>'}<div class="panel"><p>まちがえずに できた もんだい</p><div class="score">${clean}<small> / ${session.questions.length}もん</small></div>${missed.length?'<p>この おとを、もういちど れんしゅうしよう。</p>':' '}<div class="soundchips">${missed.map(s=>`<span class="chip">${s}</span>`).join('')}</div>${missed.length?'<button class="primary" data-action="review">この おとを ふくしゅう</button>':''}<div class="actions"><button class="secondary" data-action="again">もう一度</button>${printButton}<button class="secondary" data-action="home">ホームへ</button></div><p class="helper">「もう一度」は、いまのレベル・モード${session.reviewSounds?'・ふくしゅうする音':''}で${session.questions.length}もん。</p></div></section>`;
 }
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.kind){
+  single=b.dataset.kind==='single';
+  mode=single?soundMode:wordMode;
+  saveSettings();
+  home();
+  return;
+ }
  if(b.dataset.level){level=Number(b.dataset.level);app.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveSettings();if(b.dataset.level)renderWordList();return}
- if(b.dataset.mode){mode=b.dataset.mode;app.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveSettings();return}
+ if(b.dataset.mode){mode=b.dataset.mode;
+ if(single)soundMode=mode;else wordMode=mode;
+ document.getElementById('choiceCount').hidden=!['base','pair'].includes(mode);
+app.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));saveSettings();return}
+ if(b.dataset.part){
+  session.picks[b.dataset.part]=b.dataset.value;
+  updatePair();
+  return;
+ }
+ if(b.dataset.action==='checkPair'){checkPair();return}
  if(b.dataset.answer){answer(b.dataset.answer);return}
- switch(b.dataset.action){case'selectAll':poolFor(level).forEach(w=>selected.add(wordKey(w)));saveSettings();renderWordList();break;case'selectNone':poolFor(level).forEach(w=>selected.delete(wordKey(w)));saveSettings();renderWordList();break;case'home':home();break;case'start':start();break;case'listen':if(session)speak(session.phase==='answer'?current().targetSound+'。'+current().word+'。':questionSpeech(current()));break;case'next':if(session?.phase!=='answer')return;session.index++;if(session.index===session.questions.length)result();else question();break;case'review':start([...new Set(session.results.filter(r=>!r.clean).map(r=>r.targetSound))]);break;case'again':start(session.reviewSounds);break}
+ switch(b.dataset.action){case'selectAll':
+ case'selectNone':
+  if(single){
+   selectedSounds.clear();
+   if(b.dataset.action==='selectAll')SOUND_ORDER.forEach(sound=>selectedSounds.add(sound));
+  }
+  for(const word of single?[]:poolFor(level)){
+   if(b.dataset.sound && word.targetSound!==b.dataset.sound)continue;
+   if(b.dataset.action==='selectAll')selected.add(wordKey(word));
+   else selected.delete(wordKey(word));
+  }
+  for(const box of app.querySelectorAll('[data-word]')){
+   box.checked=(single?selectedSounds:selected).has(box.dataset.word);
+  }
+  saveSettings();
+  updateStart();
+  break;
+ case'printOrder':printOrder();break;case'home':home();break;case'start':start();break;case'listen':if(session)speak(session.phase==='answer'?answerSpeech(current()):questionSpeech(current()));break;case'next':if(session?.phase!=='answer')return;session.index++;if(session.index===session.questions.length)result();else question();break;case'review':start([...new Set(session.results.filter(r=>!r.clean).map(r=>r.targetSound))]);break;case'again':start(session.reviewSounds);break}
 });
-app.addEventListener('change',e=>{if(e.target.name==='randomCountMode'){randomCountMode=e.target.value;saveSettings();updateStart();return}if(e.target.name==='voiceMode'){wordAndSound=e.target.value==='wordAndSound';saveSettings();return}if(e.target.id==='randomOrder'){randomOrder=e.target.checked;saveSettings();updateStart();return}if(e.target.matches('[data-word]')){if(e.target.checked)selected.add(e.target.dataset.word);else selected.delete(e.target.dataset.word);saveSettings();updateStart();}});
+app.addEventListener('change',e=>{if(e.target.name==='choiceCount'){choiceCount=Number(e.target.value);saveSettings();return}if(e.target.name==='randomCountMode'){randomCountMode=e.target.value;saveSettings();updateStart();return}if(e.target.name==='voiceMode'){wordAndSound=e.target.value==='wordAndSound';saveSettings();return}if(e.target.id==='randomOrder'){randomOrder=e.target.checked;saveSettings();updateStart();return}if(e.target.matches('[data-word]')){const choices=single?selectedSounds:selected;if(e.target.checked)choices.add(e.target.dataset.word);else choices.delete(e.target.dataset.word);saveSettings();updateStart();}});
 app.addEventListener('input',e=>{if(e.target.id==='questionCount'){if(e.target.checkValidity()){questionCount=Number(e.target.value);saveSettings()}updateStart()}if(e.target.id==='newWord'){const word=e.target.value.trim().normalize('NFKC');const sounds=[...new Set(word.match(/[きぎしじちにひびぴみり][ゃゅょ]/g)||[])].filter(s=>SOUND_ORDER.includes(s));document.getElementById('newSound').innerHTML=sounds.length?sounds.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join(''):'<option value="">小さい「ゃ・ゅ・ょ」を含むことば</option>';}});
 app.addEventListener('submit',e=>{if(e.target.id!=='registerForm')return;e.preventDefault();const word=document.getElementById('newWord').value.trim().normalize('NFKC');const targetSound=document.getElementById('newSound').value;const w=normalizedWord(word,targetSound);const message=document.getElementById('registerMessage');if(!validWord(w)){message.textContent='ひらがなのことばと、その中にある「ゃ・ゅ・ょ」を含む音を指定してください。';return}if(WORDS.some(x=>wordKey(x)===wordKey(w))){message.textContent='このことばとおとは、すでに登録されています。';return}WORDS.push(w);selected.add(wordKey(w));saveSettings();renderWordList();message.textContent=word+'（'+targetSound+'）を登録しました。'+(poolFor(level).includes(w)?'': '「'+(w.position==='start'?'はじめの おと':'なか・おわり')+'」または「ぜんぶ」で出題できます。');e.target.reset();document.getElementById('newSound').innerHTML='<option value="">ことばを入力して選択</option>';});
+window.addEventListener('afterprint',()=>{document.getElementById('printOrder').innerHTML=''});
 window.addEventListener('pagehide',stopSpeech);
 home();
-</script></body></html>
+</script><section id="printOrder"></section></body></html>
