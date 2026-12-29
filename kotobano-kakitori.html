@@ -22,7 +22,7 @@
   }
   #qrPrintSheet svg {
     display: block;
-    width: 110mm;
+    width: var(--qr-print-size, 30mm);
     max-width: 100%;
     height: auto;
     margin: 0 auto 5mm;
@@ -2547,7 +2547,9 @@ async function makeQR(plan) {
     $('qrSettings').textContent = `1回${plan.batch}${itemUnit(plan.words)} ／ 全${plan.words.length}${itemUnit(plan.words)} ／ ${plan.shuffle?'シャッフル':'元の順番'}`;
     $('printTitle').textContent = $('qrTitle').textContent;
     $('printSettings').textContent = $('qrSettings').textContent;
-    $('printCode').replaceChildren($('qr').firstElementChild.cloneNode(true));
+    const printSVG = $('qr').firstElementChild.cloneNode(true);
+    printSVG.style.setProperty('--qr-print-size', Math.max(30, Math.ceil((qr.getModuleCount()+8)*0.35)) + 'mm');
+    $('printCode').replaceChildren(printSVG);
     $('qrPrintSheet').hidden = false;
     $('shareLink').value = currentQR;
     $('qrActions').classList.remove('hidden');
